@@ -116,7 +116,8 @@ def draw(series, budget, out, title, note, n_games, colours):
         left.text(i, max(max(totals), means[i]) + ymax * 0.035, f"{means[i]:.1f}", ha="center", va="bottom",
                   fontsize=11, fontweight="bold", color=INK)
     left.set_xticks(range(len(series)))
-    left.set_xticklabels([two_lines(label) for label, _, _ in series], color=INK2, fontsize=9)
+    left.set_xticklabels([two_lines(label) for label, _, _ in series], color=INK2,
+                         fontsize=9 if len(series) < 6 else 8)       # six columns: one-word labels would touch at 9
     left.set_ylabel(f"Levels completed by {budget:,} actions\n(sum over {n_games} games, one seed)")
     left.set_title("By the end of the budget", loc="left", fontsize=11, color=INK, pad=10)
 

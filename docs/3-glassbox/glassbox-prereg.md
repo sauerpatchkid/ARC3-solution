@@ -1111,3 +1111,32 @@ started.)*
     are reported by tier. After it, the held-out games are no longer unseen
     for the explorer. For `SOT-KP` they were already played at seeds 11 and 12
     (entry 11): the test's two control arms are a repeat on new seeds.
+13. **21 Nov 2026, sections 2 and 7 (no change to a registered text or
+    number), written before any run of it.** A test at Matt's word (20 Nov,
+    evening, asked which GPU runs the night may hold: first the ten dev and
+    seen games, then all 25 games on new seeds if the repairs gain on
+    recordings and in that sweep; the test's own page,
+    `docs/4-knowledge-planner/kp-fixes-test.md`, holds its rule): `SOT-KP21`
+    (Goose with upgrade screen 3's three upgrades, the Knowledge Planner and
+    the groupmate's explorer E21, entry 12's arm), the same with six repairs
+    to the planner and the explorer (`custom_agents/kp_fixes.py`, switched on
+    by `experiments/kp/kp_fix.toml`; the groupmate's files are not edited),
+    and `SOT-KP21` again, on all 25 games x seeds 18 and 19 x 5,000 actions,
+    150 runs. It plays the A/B-offline and untouched tiers outside a confirm,
+    which section 2 keeps for G3 and G4. As for entries 10 to 12, that is
+    allowed because every Glassbox gate has been run. The repairs were found
+    and checked on dev and seen games only (`kp-fixes.md`): from the
+    recordings of those ten games, with the offline tool, which refuses the
+    other 15 games outside a registered test. No recording of a held-out game
+    was read for them, and no held-out game's source. What was read of the
+    held-out games is the results page of entry 12's test (its levels per
+    game, and that the explorer cleared no later level on ten games), which
+    is what prompted the look at the recordings of the dev and seen games.
+    The test uses no Glassbox code (`EVAL_GB` unset), no LLM and no
+    cross-game artifact: every run starts with an empty knowledge store.
+    Nothing is changed after its results are seen, nothing is adopted from it
+    and no preset is created. No registered text or number is changed. Its
+    results are reported by tier. For `SOT-KP21` the held-out games were
+    already played at seeds 16 and 17 (entry 12): the test's two control arms
+    are a repeat on new seeds. After it, the held-out games are no longer
+    unseen for the repairs.

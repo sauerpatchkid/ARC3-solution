@@ -9,7 +9,11 @@ clicks). The explorer's two repairs add one level in 35 recordings (64
 against 63). With them the explorer playing alone from the first move clears
 tu93's four levels and ls20's level 1 from every recording, but never dc22's
 or g50t's level 1, so "the explorer on level 1 too" is a separate arm with a
-hand-back rule. The GPU runs are at the end of the page.
+hand-back rule. **On the GPU, on the ten dev and seen games at seeds 11 and
+12, the repaired arm ended on 51 levels against 48 without the repairs: lp85
+won in every run (8 and 8 levels where it was 5 and 7), the same count on
+eight games, one level fewer on vc33, which is Goose's.** The explorer on
+level 1 ended on 50.
 
 **Status: exploratory.** Built and checked on dev and seen games only. No
 game's source was read for a held-out game, and no recording of one was used.
@@ -202,7 +206,68 @@ the settings file that met "more levels, none lost" on recordings.
 `SOT-KP21X` is run here to see what the explorer on level 1 does with the
 real Goose behind it.
 
-DEVRESULTS
+**Results** (20 Nov 23:14 to 21 Nov 00:36;
+`results/kp/dev_fix/20261120_231444/`). 40 of 40 runs, none failed, no error
+in the planner's files and no move unseen. A run took 546.5 seconds at
+the median (551.5 for `SOT-KP21X`).
+
+![The ten dev and seen games, six agents](figures/repairs_dev_games.png)
+
+Levels by 5,000 actions, written `seed 11, seed 12`:
+
+| Game | `SOT-KP21` (run 20 Nov) | `SOT-KP21F` | `SOT-KP21X` | |
+|---|---|---|---|---|
+| **lp85** | 5, 7 | **8, 8** | **8, 8** | won at action 1,072 and 916 (`SOT-KP21X`: 975 and 922): level 1 by Goose, seven levels by the planner |
+| ft09 | 6, 6 | 6, 6 | 6, 6 | won in every run |
+| tu93 | 4, 4 | 4, 4 | 4, 4 | level 4 at action 3,181 and 2,956; 3,016 and 2,335; 1,691 and 1,691 |
+| cd82 | 2, 2 | 2, 2 | 2, 2 | |
+| ls20 | 1, 1 | 1, 1 | 1, 1 | level 1 at 601 and 1,189; 2,818 and 1,789; 612 and 612 |
+| m0r0 | 1, 1 | 1, 1 | 1, 1 | |
+| dc22 | 1, 1 | 1, 1 | 1, 1 | `SOT-KP21X`: Goose's level 1 after the explorer ran out of moves, at 4,743 and 1,975 |
+| g50t | 0, 1 | 0, 1 | 0, 0 | `SOT-KP21X` has no level 1 at seed 12, where Goose cleared it in the two other arms |
+| vc33 | 3, 2 | 2, 2 | 2, 2 | Goose's game: the planner starts there in no arm |
+| tr87 | 0, 0 | 0, 0 | 0, 0 | |
+| **All ten** | **23, 25 = 48** | **25, 26 = 51** | **25, 25 = 50** | |
+
+| Levels completed by | `SOT-KP21` | `SOT-KP21F` | Difference | Pairs better / same / worse | 95% interval, games resampled |
+|---|---|---|---|---|---|
+| 1,000 actions | 27 | 33 | +6 | 3 / 14 / 3 | [-5, +22] |
+| 2,000 actions | 41 | 44 | +3 | 5 / 11 / 4 | [-6, +14] |
+| **5,000 actions** | **48** | **51** | **+3** | **2 / 17 / 1** | [-3, +12] |
+
+- **lp85 is won in every run:** 8 levels in 4 of 4, by action 916 to 1,072,
+  where the arm without the repairs had 5 and 7. With the smoke run that is
+  5 GPU runs of 5, as the recordings said (19 of 19).
+- **The rest of the +3 is chance.** +4 on lp85, -1 on vc33, where every level
+  is Goose's own in every arm.
+- **Who cleared the levels** in `SOT-KP21F`: the planner 24 (ft09 10, lp85
+  14), the explorer 8 (cd82 2, tu93 6), Goose 19. Without the repairs: 18, 8
+  and 22.
+- **The explorer's two repairs ran and changed no count.** Its clock took 12
+  bar lines from Goose in the 20 runs, and 506 of 976 game overs were not
+  booked against a move. The explorer's levels are the ones it had before.
+- **The explorer on level 1 (`SOT-KP21X`) is not better: 50 against 51.** It
+  clears level 1 sooner where the recordings said it would (tu93 at action
+  408 against 1,660 and 894; ls20 at 612 against 2,818 and 1,789), and that
+  buys no level at this budget: it does not clear tu93's level 5 in the 3,300
+  actions it then has, or ls20's level 2 in 4,400. It costs g50t's level 1 at
+  one seed, and dc22's came at action 4,743 at one seed.
+
+**How to read it.** +3 on ten games is inside what chance moves these totals
+by. What carries weight is lp85, which repeats exactly: won from every
+recording and in every GPU run. The registered test asks whether that, and
+whatever the repairs do on the 15 other games, shows in the 25-game total.
+
+```bash
+G=tu93,tr87,dc22,g50t,vc33,ft09,m0r0,cd82,ls20,lp85; L=results/kp/ladder/20261120_102540/manifest.tsv
+T=results/kp/test/20261119_181131/manifest.tsv; E=results/kp/dev_e21/20261120_112115/manifest.tsv
+F=results/kp/dev_fix/20261120_231444/manifest.tsv
+uv run python experiments/kp/ladder_chart.py --out results/kp/dev_fix/chart_dev_games --games $G \
+    --series "Baseline=$L:goose" "Adopted=$L:adopted" "SOT=$T:SOT+$T:SOT2" "SOT + E20=$T:SOT-KP+$E:SOT-KP" \
+    "SOT + E20 + E21=$E:SOT-KP21" "SOT + E20 + E21 + repairs=$F:SOT-KP21F"
+uv run python experiments/kp/sweep_table.py --by-game --games $G --arms "SOT-KP21=$E:SOT-KP21" "SOT-KP21F=$F:SOT-KP21F" "SOT-KP21X=$F:SOT-KP21X"
+uv run python tools/levels_by_budget.py --base $E:SOT-KP21 --new $F:SOT-KP21F --budgets 1000,2000,5000 --by-game
+```
 
 ## Limits
 
@@ -222,7 +287,7 @@ DEVRESULTS
 |---|---|
 | The repairs | `custom_agents/kp_fixes.py`; where they are put in place: `custom_agents/kp_bridge.py` |
 | Settings | `experiments/kp/kp_fix.toml`, `experiments/kp/kp_fix_l1.toml` |
-| Tests | `tests/test_kp_fixes.py` (20), `tests/test_kp_fix_verdict.py` (4) |
+| Tests | `tests/test_kp_fixes.py` (18), `tests/test_kp_fix_verdict.py` (4): 387 live tests pass |
 | The checks on recordings | `results/kp/fixes/` (one folder per settings file tried; `takeover.md` in each) |
 
 ```bash
