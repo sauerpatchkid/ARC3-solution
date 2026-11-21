@@ -43,6 +43,10 @@ seeds (`kp-ladder.md`) and the groupmate's explorer for games with keys, E21,
 behind a switch that is off by default (`kp-explorer.md`). The explorer's
 registered test on all 25 games, run the same day, stayed inside the noise on
 both of its rules (59 levels against 58 and 57; `kp-explorer-results.md`).
+On 20-21 Nov nine repairs to the planner and the explorer were made from
+outside the groupmate's files (`custom_agents/kp_fixes.py`, each behind its
+own setting, off by default; `kp-fixes.md`), on a separate local branch,
+`kp-fixes`. Their registered test: see "Now".
 
 **Simplicity and readability come first** (Matt, 16 Oct). A reader should be
 able to see what each step changed and why: one problem per stage, one stage
@@ -144,7 +148,7 @@ Always run with `PYTHONHASHSEED=0`. Removed on 2026-10-06, each stops the run
 with a pointer to its git tag: `EVAL_MASK_TRIED` and the upgrades `graded`,
 `map_objects`, `map_diverse`.
 
-## Where things stand (20 Nov 2026)
+## Where things stand (21 Nov 2026)
 
 **Goose upgrades: done** (`mb_gated_att` adopted 28 Sep, 112 levels; the carry
 upgrade was tested 12-13 Nov and **failed**, so it is not adopted).
@@ -157,8 +161,12 @@ was built and its registered test passed** (62 levels against 44 and 47 at
 two exploratory additions**, the four agents on the same seeds and an
 explorer for keyboard games (see "Now"). **20 Nov, evening: the explorer's
 registered test stayed inside the noise on both rules** (59 levels against 58
-and 57; nothing adopted). The history is in `docs/`; this section holds only
-what a new session needs.
+and 57; nothing adopted). **20-21 Nov, overnight: nine repairs to the planner
+and the explorer, on the local branch `kp-fixes`; their registered test
+cleared the noise** (67 levels against 59 and 60, +8 against a bar of 6; six
+of the eight are lp85's, which the repaired planner wins; a narrow pass on
+one tuned-tier game; nothing adopted; see "Now"). The history is in `docs/`;
+this section holds only what a new session needs.
 
 ### Glassbox's results
 
@@ -210,7 +218,7 @@ exploratory and did not repeat. Write-up:
 ### What is built
 
 `custom_agents/gb/`, one file per stage. `gb/README.md` has each file's full
-status, `make gb-help` each command. 365 live tests (47 of them the Knowledge Planner's).
+status, `make gb-help` each command. 387 live tests on `kp-fixes` (69 of them the Knowledge Planner's; 365 and 47 on `kp`).
 
 | Piece | File | State |
 |---|---|---|
@@ -252,8 +260,83 @@ Nov** (Matt, 3 Nov), then 2-3 weeks of write-up. Course: final report Mon 7 Dec.
 Cut: the online ablations (±2.6 levels of noise per 16 runs makes 8-run arms
 uninformative) and the frontier showcase (only if the buffer allows).
 
-### Now (20 Nov)
+### Now (21 Nov)
 
+- **20-21 Nov, overnight: THE REPAIRS (Matt, 20 Nov evening: "implement all
+  the changes you found ... run everything you need now ... keep this as a
+  completely separate part that can be pushed if it works").** On branch
+  **`kp-fixes`**, cut from `kp` at `0ab12b2`, **local only: not pushed, not
+  merged** (Matt decides). Commits: `35fe3d1` (the code, the checks on
+  recordings), `7c46619` (the dev sweep's results, the test's registration).
+  Write-up: `docs/4-knowledge-planner/kp-fixes.md`; the test's page:
+  `kp-fixes-test.md` (entry 13 of section 11 of the pre-registration).
+  - **What was built:** `custom_agents/kp_fixes.py`, nine repairs, each one
+    defect found in the recordings of dev and seen games, each behind its own
+    setting in `[see]`, `[planner]` or `[explore]`, all off in `kp.toml` and
+    `kp_e21.toml` (their hashes are unchanged, and the offline check gives
+    the rows it gave before, 28 of 28). The groupmate's files are not edited.
+    `experiments/kp/kp_fix.toml` (arm `SOT-KP21F`) switches six on;
+    `kp_fix_l1.toml` (arm `SOT-KP21X`) adds the explorer on level 1.
+  - **The planner's four (B1, B3, B4, B6), on recordings:** lp85 goes from 4
+    planned levels to a win (8 levels) from 19 of 19 recordings; ft09 is the
+    same on 20 of 20. B1: an object along a whole screen edge is not a piece
+    (level 5). B3: a rule refuted once is tried last, not never (level 6).
+    B6: a kind never clicked is probed (level 6). B4: a mark rule is also
+    tried on one size of mark (level 8, which ends on a search step, not a
+    plan).
+  - **The explorer's two (A1, A2), on recordings:** 64 levels against 63 on
+    35 recordings, none lost. A1: its clock takes the bars Goose has found
+    (it missed the bar on dc22, g50t, m0r0 and half of ls20's). A2: a game
+    over at the level's longest life is the clock's, not the move's.
+  - **Tried and left off:** A3, the explorer on level 1 with a hand-back to
+    Goose after 1,500 moves (alone it clears tu93's four levels by action
+    1,690 and ls20's level 1 at 611, and never dc22's or g50t's level 1); A5
+    (no level changed); B2 (a setting, not tried).
+  - **The dev sweep** (`results/kp/dev_fix/20261120_231444/`; exploratory):
+    `SOT-KP21F` and `SOT-KP21X` x the ten dev and seen games x seeds 11, 12 x
+    5,000 actions = 40 runs, 23:14 to 00:36, none failed, no error. **51
+    levels against `SOT-KP21`'s 48: lp85 won in every run (8, 8 against 5,
+    7), eight games the same, vc33 one fewer (Goose's).** `SOT-KP21X` 50 (it
+    lost g50t's level 1 at one seed). Figure:
+    `docs/4-knowledge-planner/figures/repairs_dev_games.png` (25.5 levels a
+    seed against 24.0).
+  - **The registered test is finished: THE REPAIRS CLEAR THE NOISE.**
+    `SOT-KP21`, `SOT-KP21F` and `SOT-KP21B` (`SOT-KP21` again) x all 25
+    games x seeds 18, 19 x 5,000 actions = 150 runs, 21 Nov 00:39 to 06:09,
+    none failed or retried, no error (`results/kp/test_fix/20261121_003919/`;
+    commit `7c46619`, code hash `0ef1066272311b79`). The verdict was run
+    once, at 06:10. **67 levels against 59 and 60: +8 against a bar of 6.**
+    Write-up: `docs/4-knowledge-planner/kp-fixes-results.md`.
+    - **Where the +8 is:** +6 on lp85 (8 and 8 levels, won at action 1,094
+      and 1,025, where all four control runs ended on 5), +2 on the games
+      with keys, which is two more of Goose's level 1s (20 runs against 18
+      and 17): chance. Every GPU run with the planner's repairs has won
+      lp85, 7 of 7.
+    - **The repairs reached no other game.** The planner clicked on ft09 and
+      lp85 only, in every arm. The explorer's levels: 9 against 9 and 10; its
+      repairs cost sp80's level 2 at one seed (cleared at action 4,675 in
+      both controls). Held-out tiers: 17 against 16 and 16. Tuned: 50
+      against 43 and 44.
+    - **A narrow pass on one game.** lp85's six levels alone equal the bar.
+      The bar was 6 where it was 10 and 9, because no two control runs came
+      more than one level apart. The interval with games resampled is
+      [-3, +23].
+    - **The written expectation:** +6 on lp85 (right); the bar near 10, so
+      more likely inside the noise (wrong).
+    - **`FIXTEST=1 uv run python experiments/kp/kp_test.py verdict`** prints
+      the page again.
+  - **Not built, left as notes (Matt, 20 Nov):** the two items in Goose
+    itself (the return map marking a move dead on any game over; a random key
+    on a frame of the wrong shape); also A4 (Goose's map and the explorer),
+    A6 (E22), B5 (Goose's mask for the planner). `kp-fixes.md` says why.
+  - **Open, Matt's:** whether `kp-fixes` is pushed or merged into `kp`;
+    whether the explorer's two repairs stay on in `kp_fix.toml` (no level
+    added, one lost; the planner's four alone were not run on the GPU); how
+    the report names the repaired agents (they are no longer "E20 and E21
+    unmodified": the groupmate's files are, the behaviour is not); what the
+    pass leads to (no preset; the base is not adopted).
+  - **Commits on `kp-fixes`:** `35fe3d1` (the code), `7c46619` (the dev
+    sweep, the test's registration), and the results (the commit after).
 - **20 Nov, evening: THE EXPLORER'S TEST is finished: INSIDE THE NOISE on
   both rules. Nothing adopted, no preset.** (Matt, 20 Nov: "commit and push,
   then run the registered test on all 25 games".) `SOT-KP`, `SOT-KP21` (the

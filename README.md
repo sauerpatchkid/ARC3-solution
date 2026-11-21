@@ -144,6 +144,23 @@ no level on any other game, the held-out ones included
 ([`kp-explorer-results.md`](docs/4-knowledge-planner/kp-explorer-results.md)).
 Not adopted.
 
+**The repairs (20-21 Nov, on the local branch `kp-fixes`).** The recordings of
+the two tests show where the planner and the explorer stop. Nine small
+repairs were made from outside the groupmate's files, each behind its own
+setting, off by default (`custom_agents/kp_fixes.py`). On recordings the
+planner's four take lp85 from 4 planned levels to a win from 19 of 19, with
+ft09 unchanged, and the explorer's two add one level in 35 recordings. On the
+GPU, on the ten dev and seen games, the repaired arm ended on 51 levels
+against 48: lp85 won in every run, 8 and 8 levels where it was 5 and 7
+([`kp-fixes.md`](docs/4-knowledge-planner/kp-fixes.md), exploratory).
+**Their registered test on all 25 games cleared the noise:** 67 levels against
+59 and 60 for the two control runs, +8 against a bar of 6. Six of the eight
+are lp85's, won at both seeds; the other two are Goose's level 1, which is
+chance. The repairs reached no other game, and on the held-out tiers the arms
+ended on 17, 16 and 16
+([`kp-fixes-results.md`](docs/4-knowledge-planner/kp-fixes-results.md)).
+Nothing is adopted.
+
 ## Previously tried methods (`legacy/`)
 
 Finished work, kept for the record and frozen. Nothing live imports it

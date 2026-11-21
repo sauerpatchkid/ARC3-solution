@@ -13,12 +13,15 @@ hand-back rule. **On the GPU, on the ten dev and seen games at seeds 11 and
 12, the repaired arm ended on 51 levels against 48 without the repairs: lp85
 won in every run (8 and 8 levels where it was 5 and 7), the same count on
 eight games, one level fewer on vc33, which is Goose's.** The explorer on
-level 1 ended on 50.
+level 1 ended on 50. **Their registered test on all 25 games cleared the
+noise: 67 levels against 59 and 60, +8 against a bar of 6; six of the eight
+are lp85's** ([`kp-fixes-results.md`](kp-fixes-results.md)).
 
 **Status: exploratory.** Built and checked on dev and seen games only. No
 game's source was read for a held-out game, and no recording of one was used.
 Nothing is adopted and there is no preset. The registered test of the repairs
-on all 25 games is [`kp-fixes-test.md`](kp-fixes-test.md).
+on all 25 games is [`kp-fixes-test.md`](kp-fixes-test.md), and its results
+are [`kp-fixes-results.md`](kp-fixes-results.md).
 
 Asked by Matt on 20 Nov, after the explorer's test: implement the changes
 found in the review of that day, and run what is needed overnight. The two

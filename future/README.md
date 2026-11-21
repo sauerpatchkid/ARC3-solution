@@ -87,6 +87,18 @@ The rest is not built, and each needs Matt's word:
 | A planner for games whose pieces move (the groupmate's E22) | not sized | E22 learned a piece it controls, its moves and goal rules from Goose's level 1 on four of six games, and still ended no level on a planned move. On tu93 it cost levels |
 | The explorer on click-only games where the planner does nothing (r11l, s5i5, su15, vc33) | small | On vc33 it lost levels (14 against 17 on 7 recordings): not as it is |
 
+**After the repairs (21 Nov).** Nine repairs to the planner and the explorer
+were built on the local branch `kp-fixes`
+([`kp-fixes.md`](../docs/4-knowledge-planner/kp-fixes.md)). What they leave
+open, none of it built:
+
+| Idea | Work | What the repairs' checks say about it |
+|---|---|---|
+| The explorer on level 1 (built behind `[explore] level1 = "e21"`, with a hand-back to Goose after 1,500 moves; not in the tested arm) | a longer budget, or a better hand-back rule | It clears level 1 sooner on tu93 (action 408 against 900 to 2,200) and ls20 (612 against 600 to 2,900) and buys no level by 5,000 actions; it cost g50t's level 1 at one seed of two. It may pay in a longer run, where the level after gets the time saved |
+| The explorer where it runs out of moves (dc22, g50t) or of time (ls20, m0r0, cd82's level 3, tu93's level 5) | not sized | With the step bar out of its screens it tries everything it can reach on dc22 and g50t without clearing the level: the moves it never makes (it clicks at most 24 pieces of a screen) or a search deeper than one life are what is missing. On the others the space is too large for a breadth-first search at this budget |
+| The two items in Goose itself: the return map marks a first-tried move dead on any game over; a random key is sent on a frame of the wrong shape | each its own switch, CPU check and test | Left as notes (Matt, 20 Nov). The explorer's repair A2 is the same idea as the first, on the explorer's side |
+| Goose's bar mask for the planner, frozen per level | small | By estimate it brings dc22 from 42% to 73% of level-1 screens on the slots; the planner needs 95% |
+
 ## Small fixes
 
 Found while reading the code on 10 Nov. None changes what an agent does.
