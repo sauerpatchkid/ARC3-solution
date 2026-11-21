@@ -52,6 +52,12 @@ own until it has nothing left to try. E21 books the move either way, so it
 learns from Goose's level 1 as it would from its own. The reference is then
 called on every game, with clicks or without.
 
+The repairs (added 20 Nov, after the explorer's test; docs/4-knowledge-planner/kp-fixes.md).
+The problem they fix: nine defects that the recordings show in the planner and
+the explorer. Each is a function in kp_fixes.py, switched on by its own setting
+in [see], [planner] or [explore]; with every setting at its default this file
+does what it did in the two tests.
+
 A run writes <run folder>/kp/: store.json (the reference's own knowledge file,
 rewritten at each level clear), events.jsonl (the reference's two logs with
 the step each line came at, and the bridge's own lines) and kp_stats.json
@@ -75,16 +81,27 @@ from collections import Counter, OrderedDict
 
 import numpy as np
 
+import kp_fixes
 from eval_common import env_flag
 from gridtools import GRID
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REF = os.path.join(HERE, "kp_ref")
 DEFAULT_CONFIG = os.path.join(os.path.dirname(HERE), "experiments", "kp", "kp.toml")
-DEFAULTS = {"bridge": {"plan": True, "parse_cache": 4096}, "see": {"mask": "none"}, "explore": {"keys": "none"}}
-MASKS = ("none", "agent")
-EXPLORERS = ("none", "e21")
-LATER = ("explore",)        # sections added after the planner's test of 19 Nov (see digest)
+DEFAULTS = {"bridge": {"plan": True, "parse_cache": 4096},
+            "see": {"mask": "none", "edge_objects": "keep"},
+            "planner": {"verify_cap": 12, "refuted_rules": "never", "mark_sizes": "together", "probe": "known"},
+            "explore": {"keys": "none", "clock": "e21", "deaths": "all", "level1": "goose", "level1_moves": 1500,
+                        "level_end": "learn"}}
+CHOICES = {("see", "mask"): ("none", "agent"), ("see", "edge_objects"): ("keep", "drop"),
+           ("planner", "refuted_rules"): ("never", "last"), ("planner", "mark_sizes"): ("together", "apart"),
+           ("planner", "probe"): ("known", "unclicked"),
+           ("explore", "keys"): ("none", "e21"), ("explore", "clock"): ("e21", "agent"),
+           ("explore", "deaths"): ("all", "not_clock"), ("explore", "level1"): ("goose", "e21"),
+           ("explore", "level_end"): ("learn", "skip")}
+LATER = ("explore", "planner")      # sections added after the planner's test of 19 Nov (see digest)
+ADDED = {"see": ("edge_objects",), "explore": ("clock", "deaths", "level1", "level1_moves", "level_end")}   # settings added to a
+                                    # section after a test ran with it (20 Nov, kp_fixes.py; see digest)
 CLICK = "ACTION6"
 MOVES = ("ACTION1", "ACTION2", "ACTION3", "ACTION4", "ACTION5", CLICK)      # what Goose can send, in its own order
 GOOSE = object()            # what the stand-in explorer returns: "this move is Goose's"
@@ -138,10 +155,12 @@ class ParseCache:
     Speed only: the objects of a screen are the ones the reference would build,
     and it never changes an object after building it. With `[see] mask =
     "agent"` the cells under Goose's decoration mask are painted with the
-    screen's commonest colour first, so a bar or a counter is not an object."""
+    screen's commonest colour first, so a bar or a counter is not an object.
+    With `[see] edge_objects = "drop"` an object that runs the whole length of
+    a screen edge is left out (kp_fixes.py, B1)."""
 
-    def __init__(self, parse, size):
-        self.parse, self.size, self.seen, self.mask = parse, size, OrderedDict(), None
+    def __init__(self, parse, size, drop_edges=False):
+        self.parse, self.size, self.seen, self.mask, self.drop_edges = parse, size, OrderedDict(), None, drop_edges
         self.calls = self.parsed = 0
         self.seconds = 0.0
 
@@ -154,7 +173,10 @@ class ParseCache:
         hit = self.seen.get(key)
         if hit is None:
             t0 = time.perf_counter()
-            hit = self.seen[key] = self.parse(grid, big_frac)
+            hit = self.parse(grid, big_frac)
+            if self.drop_edges:
+                hit = (kp_fixes.without_edge_objects(hit[0], grid.shape), hit[1])
+            self.seen[key] = hit
             self.seconds += time.perf_counter() - t0
             self.parsed += 1
             if len(self.seen) > self.size:
@@ -168,12 +190,12 @@ class ParseCache:
 _REPLACED = {}              # what install() took out, so uninstall() can put it back
 
 
-def install(e18, cache_size):
+def install(e18, cache_size, drop_edges=False):
     """The three replacements (module doc). Returns the parse memory."""
     if not _REPLACED:
         _REPLACED.update(act=e18.StochasticGooseAgent.act, model=e18.StochasticGooseAgent._new_level_model,
                          parse=e18.parse_objects)
-    cache = ParseCache(_REPLACED["parse"], cache_size)
+    cache = ParseCache(_REPLACED["parse"], cache_size, drop_edges)
     e18.StochasticGooseAgent.act = goose_moves
     e18.StochasticGooseAgent._new_level_model = no_model
     e18.parse_objects = cache
@@ -247,14 +269,24 @@ def plain(entry):
 class Bridge:
     def __init__(self, out_dir, settings=None, plan=True, game_id="", seed=None):
         self.out_dir, self.plan, self.game_id, self.seed = out_dir, plan, game_id, seed
-        self.settings = settings or load_settings()
+        self.settings = fill(settings) if settings else load_settings()
         self.e18, _, e20 = load_reference()
-        self.cache = install(self.e18, self.settings["bridge"]["parse_cache"])
-        self.explorer = self.settings["explore"]["keys"] == "e21"
+        see, planner, self.explore = (self.settings[k] for k in ("see", "planner", "explore"))
+        self.cache = install(self.e18, self.settings["bridge"]["parse_cache"], see["edge_objects"] == "drop")
+        self.explorer = self.explore["keys"] == "e21"
         self.e21 = load_explorer() if self.explorer else None       # E21 is E20 on a game with clicks only
         self.agent = (self.e21.ObjectExplorerAgent if self.explorer else e20.LearnedKnowledgeAgent)(
-            seed=0, knowledge_path=os.path.join(out_dir, "store.json"))
+            seed=0, knowledge_path=os.path.join(out_dir, "store.json"), verify_cap=planner["verify_cap"])
         self.agent.reset()
+        if planner["refuted_rules"] == "last":          # the repairs (kp_fixes.py), each for this one agent
+            self.agent.store.ranked = lambda: kp_fixes.ranked_refuted_last(self.agent.store)
+        if planner["mark_sizes"] == "apart":
+            self.agent._ground_goal = kp_fixes.ground_goal_by_size(self.agent, e20.Candidate)
+        if planner["probe"] == "unclicked":
+            self.agent._init_planning = kp_fixes.probe_unclicked(self.agent)
+        if self.explorer and self.explore["level_end"] == "skip":
+            self.agent._learn_transition = kp_fixes.skip_level_end_moves(self.agent)
+        self.lives = kp_fixes.Lives()
         if self.explorer:
             self.agent._pick = self.pick        # E21's one place where a move is chosen
         if not plan:                            # it watches and learns, and never proposes
@@ -279,6 +311,11 @@ class Bridge:
             self.clicks = self.clicks or any(a.is_complex() for a in self.legal)
             if self.settings["see"]["mask"] == "agent":
                 self.cache.mask = mask
+            if mask is not None and self.keys() and self.explore["clock"] == "agent":
+                added = kp_fixes.add_clock_lines(self.agent, mask)
+                if added:                       # the explorer's screens are named without Goose's bars from here on
+                    self.n["clock_lines"] += added
+                    self.event("the explorer's clock took Goose's bar", lines=sorted(self.agent.clock.lines))
             if self.sent is not None and counter != self.sent + 1 and not self.game_over:
                 self.agent.pending = None       # a move went by that no hook saw: this screen is not the pending click's result
                 if self.explorer:
@@ -328,6 +365,7 @@ class Bridge:
         try:
             self.sent = self.counter
             if self.keys():
+                self.lives.move()
                 if sent != self.planned:        # E21 booked a move that was not the one sent: it learns nothing from it
                     self.agent.last = None
                     self.n["planned_not_sent"] += 1
@@ -347,6 +385,8 @@ class Bridge:
         if not (self.on and self.clicks):
             return
         try:
+            if self.keys() and self.explore["deaths"] == "not_clock" and self.lives.game_over(self.agent):
+                self.n["clock_deaths"] += 1     # the bar ran out: E21 books nothing against the last move
             self.agent.note("GAME_OVER")
             self.game_over = True
             self.n["game_overs"] += 1
@@ -360,10 +400,13 @@ class Bridge:
 
     def pick(self, node, parts, grid, legal):
         """In place of E21's _pick, where it chooses a move. Level 1 is Goose's, and so is a step on
-        which the explorer has nothing left to try; a later level is the explorer's. What this
-        returns E21 books as the move made, in its own words: a key's name, or
+        which the explorer has nothing left to try; a later level is the explorer's. With
+        `[explore] level1 = "e21"` (kp_fixes.py, A3) the explorer has level 1 too, for its first
+        `level1_moves` moves there; if the level is not cleared by then, the rest of it is Goose's.
+        What this returns E21 books as the move made, in its own words: a key's name, or
         click:<the clicked piece's kind>@x,y."""
-        if self.plan and self.agent.level >= 1:
+        first = self.explore["level1"] == "e21" and self.level["moves"].get("explorer", 0) < self.explore["level1_moves"]
+        if self.plan and (self.agent.level >= 1 or first):
             akey = type(self.agent)._pick(self.agent, node, parts, grid, legal)
             if akey is not None:
                 self.chose = True
@@ -421,6 +464,7 @@ class Bridge:
                 before = (self.agent.layout, self.agent.store.ranked()[:1], len(self.agent.knowledge_log))
         self.level = dict(level=self.score + 1, entered_at=self.counter, screens=0, screens_that_fit=0,
                           clicks={}, gave_up="", gave_up_at=None, ended="", left_at=None)
+        self.lives.new_level()
         if self.explorer:
             self.level["moves"] = {}            # on a game with keys: how many moves were the explorer's, how many Goose's
         return before
@@ -492,6 +536,8 @@ class Bridge:
         explorer = dict(explorer="e21", keys=self.keys(),
                         levels_by_explorer=sum(v["ended"] == "cleared by the explorer" for v in levels),
                         moves={k: self.n[k + "_moves"] for k in ("explorer", "goose")},
+                        clock_lines=self.n["clock_lines"], clock_deaths=self.n["clock_deaths"],
+                        clock=sorted(self.agent.clock.lines) if self.keys() else [],
                         explorer_learned=self.agent.xk.to_json() if self.keys() else None) if self.explorer else {}
         return dict(explorer, game=self.game_id, plan=self.plan, config_hash=digest(self.settings),
                     kp_errors=self.n["kp_errors"], dormant=not self.clicks,
@@ -530,25 +576,36 @@ def load_settings(path=DEFAULT_CONFIG):
     """kp.toml over DEFAULTS. A setting this file does not read is refused, so every setting in the
     file is read by code."""
     with open(path, "rb") as f:
-        given = tomllib.load(f)
+        return fill(tomllib.load(f), path)
+
+
+def fill(given, path="the settings"):
+    """`given` (sections of settings) over DEFAULTS, checked."""
     settings = {section: dict(values) for section, values in DEFAULTS.items()}
     for section, values in given.items():
         for key, value in values.items():
             if key not in settings.get(section, {}):
                 raise SystemExit(f"{path}: [{section}] {key} is not a setting kp_bridge.py reads")
             settings[section][key] = value
-    if settings["see"]["mask"] not in MASKS:
-        raise SystemExit(f"{path}: [see] mask must be one of {', '.join(MASKS)}")
-    if settings["explore"]["keys"] not in EXPLORERS:
-        raise SystemExit(f"{path}: [explore] keys must be one of {', '.join(EXPLORERS)}")
+    for (section, key), choices in CHOICES.items():
+        if settings[section][key] not in choices:
+            raise SystemExit(f"{path}: [{section}] {key} must be one of {', '.join(choices)}")
+    if not isinstance(settings["planner"]["verify_cap"], int) or settings["planner"]["verify_cap"] < 3:
+        raise SystemExit(f"{path}: [planner] verify_cap must be a whole number, 3 or more")
+    if not isinstance(settings["explore"]["level1_moves"], int) or settings["explore"]["level1_moves"] < 1:
+        raise SystemExit(f"{path}: [explore] level1_moves must be a whole number, 1 or more")
     return settings
 
 
 def digest(settings):
     """A short, stable hash of the settings, for run_config.json. A section added after the planner's
-    test (LATER) is hashed only where it departs from its default, so the settings that test ran
-    with keep the hash it recorded (d468480ec9387b71)."""
-    settings = {k: v for k, v in settings.items() if k not in LATER or v != DEFAULTS[k]}
+    test (LATER), and a setting added to a section after a test ran with it (ADDED), are hashed
+    only where they depart from their defaults. So the settings the two tests ran with keep the
+    hashes they recorded (kp.toml d468480ec9387b71, kp_e21.toml 991f479318fce2d0)."""
+    old = lambda section, values: {k: v for k, v in values.items()
+                                   if k not in ADDED.get(section, ()) or v != DEFAULTS[section][k]}
+    settings = {k: old(k, v) for k, v in settings.items()}
+    settings = {k: v for k, v in settings.items() if k not in LATER or v != old(k, DEFAULTS[k])}
     text = json.dumps(settings, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(text.encode()).hexdigest()[:16]
 

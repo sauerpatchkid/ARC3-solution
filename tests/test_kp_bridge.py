@@ -298,7 +298,7 @@ def test_from_env_reads_the_settings_and_the_plan_switch(tmp_path, monkeypatch):
 def test_the_settings_the_planners_test_ran_with_keep_their_hash(tmp_path):
     assert K.digest(K.load_settings()) == "d468480ec9387b71"         # docs/4-knowledge-planner/kp-test.md, "What is frozen"
     with_explorer = K.load_settings(os.path.join(ROOT, "experiments", "kp", "kp_e21.toml"))
-    assert with_explorer == E21 and K.digest(with_explorer) != K.digest(K.DEFAULTS)
+    assert with_explorer == K.fill(E21) and K.digest(with_explorer) == "991f479318fce2d0"     # kp-explorer-test.md
     other = tmp_path / "other.toml"
     other.write_text('[explore]\nkeys = "e22"\n')
     with pytest.raises(SystemExit, match="keys"):                    # only an explorer that is here can be asked for

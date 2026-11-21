@@ -44,6 +44,20 @@ again (SOT-KP2, to measure chance) x all 25 games x seeds 16 and 17 = 150
 runs, under results/kp/test_e21/. Like the planner's test it starts only from
 committed code; its rule is experiments/kp/kp_explorer_verdict.py.
 
+With FIX=1 (20 Nov, evening; exploratory, no rule) they act on the repairs'
+dev sweep: SOT-KP21F (SOT-KP21 with the repairs of custom_agents/kp_fixes.py,
+experiments/kp/kp_fix.toml) and SOT-KP21X (the same with the explorer on level
+1 too, experiments/kp/kp_fix_l1.toml) x the ten dev and seen games x seeds 11
+and 12 = 40 runs, under results/kp/dev_fix/. The seeds are the ladder's, so
+the new arms stand beside the arms already run on them; SOT-KP21 itself is not
+run again.
+
+With FIXTEST=1 they act on THE REPAIRS' TEST (registered 20 Nov,
+docs/4-knowledge-planner/kp-fixes-test.md): SOT-KP21, SOT-KP21F and SOT-KP21
+again (SOT-KP21B, to measure chance) x all 25 games x seeds 18 and 19 = 150
+runs, under results/kp/test_fix/. It starts only from committed code; its rule
+is experiments/kp/kp_fix_verdict.py.
+
 The arms, all on Goose with upgrade screen 3's three upgrades (`SOT`), set by
 flags as screen 3 set them (no preset exists, and a preset refuses other flags):
 
@@ -107,10 +121,15 @@ ADOPTED = {"EVAL_LABEL": "novel", "EVAL_RETURN_MAP": "1", "EVAL_UPGRADES": "bars
            "PYTHONHASHSEED": "0"}                                   # presets.MB_GATED_ATT, as screen 3's `base` set it
 KP_CONFIG = "experiments/kp/kp.toml"
 KP_E21_CONFIG = "experiments/kp/kp_e21.toml"                        # kp.toml with the explorer on
+KP_FIX_CONFIG = "experiments/kp/kp_fix.toml"                        # kp_e21.toml with the repairs on
+KP_FIX_L1_CONFIG = "experiments/kp/kp_fix_l1.toml"                  # kp_fix.toml with the explorer on level 1 too
 ARMS = {"SOT": {}, "SOT-KP": {"EVAL_KP": "1", "EVAL_KP_CONFIG": KP_CONFIG}, "SOT2": {},  # in the order they run
         "goose": {}, "adopted": {},                                 # the ladder's two
         "SOT-KP21": {"EVAL_KP": "1", "EVAL_KP_CONFIG": KP_E21_CONFIG},
-        "SOT-KP2": {"EVAL_KP": "1", "EVAL_KP_CONFIG": KP_CONFIG}}   # SOT-KP again, in the explorer's test
+        "SOT-KP2": {"EVAL_KP": "1", "EVAL_KP_CONFIG": KP_CONFIG},   # SOT-KP again, in the explorer's test
+        "SOT-KP21F": {"EVAL_KP": "1", "EVAL_KP_CONFIG": KP_FIX_CONFIG},     # the repairs (custom_agents/kp_fixes.py)
+        "SOT-KP21X": {"EVAL_KP": "1", "EVAL_KP_CONFIG": KP_FIX_L1_CONFIG},  # ... and the explorer on level 1 too
+        "SOT-KP21B": {"EVAL_KP": "1", "EVAL_KP_CONFIG": KP_E21_CONFIG}}     # SOT-KP21 again, in the repairs' test
 BASES = {"goose": PLAIN, "adopted": ADOPTED}                        # arms that are not built on SOT
 
 DEV = os.getenv("DEV", "0") == "1"
@@ -118,6 +137,8 @@ DEV_GAMES = ("vc33", "ft09", "cd82", "dc22", "m0r0", "lp85", "tu93")    # the ca
 LADDER = os.getenv("LADDER", "0") == "1"
 E21 = os.getenv("E21", "0") == "1"
 E21TEST = os.getenv("E21TEST", "0") == "1"
+FIX = os.getenv("FIX", "0") == "1"
+FIXTEST = os.getenv("FIXTEST", "0") == "1"
 if DEV:
     NAME, OUT_ROOT, SEEDS, ARM_NAMES = "the dev sweep", "results/kp/dev", (14, 15), ("SOT", "SOT-KP")
 elif LADDER:
@@ -127,6 +148,11 @@ elif E21:
     DEV_GAMES = tuple(tiers.BUILD_FROM)     # every game the method may be built on: dev and seen
 elif E21TEST:
     NAME, OUT_ROOT, SEEDS, ARM_NAMES = "THE EXPLORER'S TEST", "results/kp/test_e21", (16, 17), ("SOT-KP", "SOT-KP21", "SOT-KP2")
+elif FIX:
+    NAME, OUT_ROOT, SEEDS, ARM_NAMES = "the repairs' dev sweep", "results/kp/dev_fix", (11, 12), ("SOT-KP21F", "SOT-KP21X")
+    DEV_GAMES = tuple(tiers.BUILD_FROM)     # dev and seen
+elif FIXTEST:
+    NAME, OUT_ROOT, SEEDS, ARM_NAMES = "THE REPAIRS' TEST", "results/kp/test_fix", (18, 19), ("SOT-KP21", "SOT-KP21F", "SOT-KP21B")
 else:
     NAME, OUT_ROOT, SEEDS, ARM_NAMES = "THE TEST", "results/kp/test", (11, 12), ("SOT", "SOT-KP", "SOT2")
 SMOKE_ROOT, SMOKE_GAMES, SMOKE_SEED, SMOKE_ARMS = "results/kp/smoke", ("ft09", "lp85", "tu93"), 14, ("SOT", "SOT-KP")
@@ -136,7 +162,7 @@ if TRIAL:
     OUT_ROOT, SMOKE_ROOT = OUT_ROOT.replace("results/kp/", "results/kp/trial/"), "results/kp/trial/smoke"
 # what a run's result depends on: a resume refuses to go on if any of it changed since the start
 CODE = ["custom_agents", "run_local.py", "compute_metrics.py", "eval_common.py", "metrics_common.py", "utils.py",
-        "experiments/kp/kp_test.py", KP_CONFIG, KP_E21_CONFIG]
+        "experiments/kp/kp_test.py", KP_CONFIG, KP_E21_CONFIG, KP_FIX_CONFIG, KP_FIX_L1_CONFIG]
 TRANSITIONS = re.compile(r"^\[run_local\] transitions: (.+)$", re.M)
 
 Job = namedtuple("Job", "game seed arm cap")
@@ -153,7 +179,7 @@ def game_order():
 
 
 def sweep_jobs():
-    games = [g for g in game_order() if g in DEV_GAMES] if DEV or E21 else game_order()
+    games = [g for g in game_order() if g in DEV_GAMES] if DEV or E21 or FIX else game_order()
     return [Job(g, s, a, CAP) for g in games for s in SEEDS for a in ARM_NAMES]
 
 
@@ -372,7 +398,7 @@ def launch(out):
     print(f"started detached (pid {worker_pid(out)}); log: {rel(out)}/worker.log")
     print("  status, pause and resume: the same command with that word"
           + ("  (keep DEV=1)" if DEV else "  (keep LADDER=1)" if LADDER else "  (keep E21=1)" if E21
-             else "  (keep E21TEST=1)" if E21TEST else ""))
+             else "  (keep E21TEST=1)" if E21TEST else "  (keep FIX=1)" if FIX else "  (keep FIXTEST=1)" if FIXTEST else ""))
 
 
 # ---- the commands ----------------------------------------------------------------------------------
@@ -477,13 +503,17 @@ def cmd_status(a):
 
 def cmd_verdict(a):
     """The rule lives in kp_verdict.py, which is not among CODE: a fix to a table never blocks a resume."""
-    if LADDER or E21:
+    if LADDER or E21 or FIX:
         sys.exit("the rule and its tables are the test's and the first dev sweep's (SOT, SOT-KP, SOT2). For this "
                  "sweep: tools/levels_by_budget.py --base <manifest>:<arm> --new <manifest>:<arm> --by-game")
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     if E21TEST:                             # the explorer's test has its own rule
         import kp_explorer_verdict
         print(kp_explorer_verdict.write(current(), a.partial))
+        return
+    if FIXTEST:                             # and so has the repairs' test
+        import kp_fix_verdict
+        print(kp_fix_verdict.write(current(), a.partial))
         return
     import kp_verdict
     print(kp_verdict.write(current(), a.partial))
