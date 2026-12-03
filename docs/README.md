@@ -21,9 +21,18 @@ flowchart LR
     end
     C --> H["3 · Glassbox<br/>Goose + checked LLM rules"]
     G --> H
+    C --> K["4 · Knowledge Planner<br/>Goose + a groupmate's planner<br/>for the levels after the first"]
 ```
 
 Levels are counted on all 25 public games × 3 seeds × 100,000 actions each.
+
+**The whole project in three figures**, drawn from finished runs by
+[`reports/make_impact_charts.py`](reports/make_impact_charts.py):
+[the levels at each step](reports/impact_levels.png),
+[how soon they come](reports/impact_efficiency.png) and
+[where they are, game by game](reports/impact_by_game.png). The numbers behind
+them: [`impact_seed_totals.csv`](reports/impact_seed_totals.csv) and
+[`impact_by_game.csv`](reports/impact_by_game.csv).
 
 ## 1. Goose upgrades: the agent, step by step
 
@@ -138,7 +147,7 @@ no rule, no plan or too many wrong predictions. No LLM.
 The planner is a groupmate's agent (their E20), run unedited through a small
 bridge (`custom_agents/kp_bridge.py`, `EVAL_KP=1`, off by default). Every run
 is Goose with upgrade screen 3's three upgrades (`SOT`), at 5,000 actions. All
-of it is from 19 and 20 Nov 2026.
+of it is from 19 to 21 Nov 2026.
 
 - [The plan](4-knowledge-planner/kp-plan.md): the method, the decisions, the phases and the test's draft.
 - [Phase 0, three checks before anything was built](4-knowledge-planner/kp-phase0.md): the planner gives its report's numbers on this machine; 180 recordings replay on the engine move for move; and the go/no-go passed: from Goose's own level 1 the planner won ft09 from 20 of 20 recordings and reached level 4 of lp85 from 15 of 15.
@@ -151,22 +160,25 @@ of it is from 19 and 20 Nov 2026.
 - [An explorer for keyboard games](4-knowledge-planner/kp-explorer.md) (20 Nov, exploratory): the planner does nothing on games played with keys. The groupmate's explorer E21, after Goose's level 1, got 63 levels against Goose's 52 on 35 recordings (cd82 and tu93), never fewer; their planner E22 and explorer E24 lost levels. E21 runs behind a switch, off by default. GPU sweep on the ten dev and seen games: 48 levels against 46. Not adopted.
 - [The explorer's test, written before its first run](4-knowledge-planner/kp-explorer-test.md) (registered 20 Nov): `SOT-KP`, the same with the explorer, and `SOT-KP` again on all 25 games x seeds 16 and 17 x 5,000 actions. Two rules: more levels (the planner's test's rule), and sooner on the levels after the first of the 18 games with keys.
 - [The explorer's test's results](4-knowledge-planner/kp-explorer-results.md): **inside the noise on both rules.** 59 levels against 58 and 57 (+1 against a bar of 9); on the levels after the first of the games with keys it was sooner in 4 level races of 5 (+3 against a bar of 4). The explorer cleared 8 levels, all on cd82 and tu93, where it was chosen. On ten other games with keys, five of them held-out, it entered 14 later levels and cleared none, and Goose cleared none there either. Nothing is adopted.
-- [Nine repairs to the planner and the explorer](4-knowledge-planner/kp-fixes.md) (20-21 Nov, exploratory, on the local branch `kp-fixes`): where the two tests' recordings show the planner and the explorer stop, and one small repair for each defect, made from outside the groupmate's files (`custom_agents/kp_fixes.py`). On recordings lp85 goes from 4 planned levels to a win from 19 of 19, with ft09 unchanged; the explorer's two repairs add one level in 35 recordings. GPU sweep on the ten dev and seen games: 51 levels against 48, lp85 won in every run.
+- [Nine repairs to the planner and the explorer](4-knowledge-planner/kp-fixes.md) (20-21 Nov, exploratory, on the branch `kp-fixes`): where the two tests' recordings show the planner and the explorer stop, and one small repair for each defect, made from outside the groupmate's files (`custom_agents/kp_fixes.py`). On recordings lp85 goes from 4 planned levels to a win from 19 of 19, with ft09 unchanged; the explorer's two repairs add one level in 35 recordings. GPU sweep on the ten dev and seen games: 51 levels against 48, lp85 won in every run.
 - [The repairs' test, written before its first run](4-knowledge-planner/kp-fixes-test.md) (registered 21 Nov): `SOT-KP21`, the same with the repairs, and `SOT-KP21` again on all 25 games x seeds 18 and 19 x 5,000 actions. One rule: more levels.
 - [The repairs' test's results](4-knowledge-planner/kp-fixes-results.md): **the repairs clear the noise.** 67 levels against 59 and 60 (+8 against a bar of 6). Six of the eight are lp85's, which the repaired planner wins at both seeds (8 levels where both controls had 5); the other two are Goose's level 1 on games with keys. The planner made no click outside ft09 and lp85, the explorer's two repairs added no level and cost one (sp80, one seed), and the held-out tiers show nothing (17 against 16 and 16). A narrow pass on one tuned-tier game. Nothing adopted.
 - The code: `custom_agents/kp_bridge.py`, `custom_agents/kp_fixes.py`, `custom_agents/kp_ref/` (the groupmate's files, never edited), `experiments/kp/`, `tools/kp_offline.py`.
 
 ## 5. What may come next
 
-[`future/README.md`](../future/README.md): this week's items (to 17 Nov), the nine
+[`future/README.md`](../future/README.md): the items of the week to 17 Nov, the nine
 ideas from the review of 10 Nov 2026
 ([`future/improvement-lists-2026-11-10.md`](../future/improvement-lists-2026-11-10.md))
 with their cost, and how an idea moves from there into the live code.
 
 ## Notes
 
-- `reports/` holds the progress documents written for the advisor, and the
-  scripts that drew their charts.
+- `reports/` holds the three figures of the whole project (`impact_*.png`,
+  with the tables behind them), the progress documents written for the advisor
+  in September, and the scripts that drew each of them.
+- `2-llm-history/plan update.docx` is the outside review of 14 Oct 2026 that
+  `rulebook-v2.md` answers in its section 10.5. It keeps the name it was given.
 - **Paths inside the history documents are as they were when written.** Until
   16 Oct 2026 every plan lived in `docs/plans/`; it is now in one of the three
   numbered folders under the same file name. Code paths moved too:

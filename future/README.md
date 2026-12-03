@@ -8,7 +8,7 @@ live code (`custom_agents/`) only ever contains what has been tested.
   Glassbox's LLM adds little, and nine ideas in three lists. Every idea below
   points into it.
 
-## This week (to Tue 17 Nov 2026)
+## The week to Tue 17 Nov 2026 (closed)
 
 Chosen by Matt on 10 Nov and changed by him on 12 Nov (item 4 replaced, item 5
 put on hold). Taken one at a time, in this order. GPU runs are asked for one by
@@ -48,7 +48,7 @@ now read that way.
 
 ## All nine ideas
 
-| Idea | In the review | Work | GPU-hours | This week? |
+| Idea | In the review | Work | GPU-hours | In that week? |
 |---|---|---|---|---|
 | ACTION7 (undo) and a reset watchdog | List 1, item 1 | 1 day | 6 to 7 | no: taken off the list on 12 Nov, the probes found little to act on |
 | Carry colour no-ops and goal hints inside Goose; keep the network across levels | List 1, item 2 | 1 to 2 days | about 11 | **yes** (item 4): the carry was built and tested, **FAIL, not adopted** (13 Nov); "keep the network" is not built |
@@ -88,7 +88,7 @@ The rest is not built, and each needs Matt's word:
 | The explorer on click-only games where the planner does nothing (r11l, s5i5, su15, vc33) | small | On vc33 it lost levels (14 against 17 on 7 recordings): not as it is |
 
 **After the repairs (21 Nov).** Nine repairs to the planner and the explorer
-were built on the local branch `kp-fixes`
+were built on the branch `kp-fixes`
 ([`kp-fixes.md`](../docs/4-knowledge-planner/kp-fixes.md)). What they leave
 open, none of it built:
 

@@ -21,8 +21,19 @@ is the full map, with every step and its result.
 **Also here, since 19 Nov: the [Knowledge Planner](#knowledge-planner).** A
 groupmate's planner, run unedited behind Goose. Its registered test passed:
 **62 levels against 44 and 47** by 5,000 actions, all of the gain on two
-games. Not adopted. Whether it becomes a fifth part, and under what name, is
-not decided.
+games. Repairs to it, made from outside the groupmate's files, passed their
+own test: **67 against 59 and 60**, most of the gain on one of those two games. Not
+adopted. Whether it becomes a fifth part, and under what name, is not decided.
+
+**The project in one figure.** Levels completed on the 25 games at each step,
+with the full budget and in the first 5,000 actions of a game:
+
+![Levels completed on the 25 public games, from the baseline to today](docs/reports/impact_levels.png)
+
+Two more: [how soon the levels come](docs/reports/impact_efficiency.png)
+(levels against actions spent) and [where they are](docs/reports/impact_by_game.png)
+(every game at every step). All three are drawn from finished runs by
+`docs/reports/make_impact_charts.py`.
 
 **Everything new is off by default.** An unflagged `--agent goose` run is the
 semester-1 baseline, verified move for move. Each feature's lines in
@@ -46,7 +57,6 @@ one switch.
 | Upgrade screens | Nine small candidates in two rounds. Winners: `bars` (progress bars masked), `map_gated` (walk back only while it pays), `attempt` (half credit for a screen new this attempt) | `upgrades.py` (`EVAL_UPGRADES=...`) | | winners bundled |
 | **`mb_gated_att`** | Novelty label + return map + the three winners, as one agent | `presets.py` (`--agent mb_gated_att`) | **112** | **adopted 28 Sep** |
 | Carry | Colours that do nothing when clicked, and what shrank before a win, carried to the next level. No LLM | `carry.py` (`EVAL_UPGRADES=...,carry_noops,carry_hints`) | 87 vs 81 on 7 games | **not adopted** (13 Nov): [its registered test](docs/1-goose-upgrades/carry-results.md) failed. Later levels came no sooner (23 level races against 22); no levels lost |
-
 | Upgrade screen 3 | Three more candidates, alone and combined, at a short budget: `map_sched` (a bandit over five map schedules), `objclick` (clicks chosen by shape), train more on fresher data | `upgrades.py` (`EVAL_UPGRADES=...,map_sched` / `objclick`), `train_more.py` (`EVAL_TRAIN_EVERY`, `EVAL_TRAIN_RECENT`) | 22 vs 15 by 5,000 actions, 25 games x 1 seed (all three together) | **not adopted**: an exploratory screen, 16-17 Nov ([plan](docs/1-goose-upgrades/upgrade-screen3.md), [results](docs/1-goose-upgrades/upgrade-screen3-results.md)). All three together ranked first and clear the noise on one seed; a candidate for a confirm, not a result |
 
 `mb_gated_att` is **A0**, the reference every later result is compared with.
@@ -109,7 +119,7 @@ small bridge, `custom_agents/kp_bridge.py` (`EVAL_KP=1`, off by default); its
 files are kept byte for byte in `custom_agents/kp_ref/`. Every run here
 is Goose with upgrade screen 3's three upgrades (`SOT`), at 5,000 actions.
 
-| Step (19 and 20 Nov) | Question | Result |
+| Step (19 to 21 Nov) | Question | Result |
 |---|---|---|
 | Phase 0 (CPU) | Does the planner work from Goose's own level 1? | Yes: from recordings it won ft09 20 times of 20 and reached level 4 of lp85 15 times of 15 |
 | The bridge (CPU) | Does it leave Goose alone when off, and make the planner's own clicks when on? | Off: the same moves as before, on every move. On: the same 178 planned clicks as the planner in its own harness |
@@ -119,8 +129,10 @@ is Goose with upgrade screen 3's three upgrades (`SOT`), at 5,000 actions.
 | Four agents on the test's seeds (exploratory) | The baseline, the adopted Goose, `SOT` and `SOT` with the planner, side by side | 8.5, 16.0, 22.0 and 31.0 levels a seed |
 | The explorer (exploratory) | Can the groupmate's explorer for games with keys (E21) take the levels after the first there? | From recordings: 63 levels against Goose's 52, never fewer. GPU sweep on the ten dev and seen games: 48 against 46 |
 | **The explorer's test (registered)** | `SOT` with the planner, with and without the explorer, on all 25 games x 2 new seeds, with the control run twice | **Inside the noise on both rules: 59 vs 58 and 57** (+1 against a bar of 9); sooner in 4 level races of 5 (+3 against a bar of 4) |
+| The repairs (exploratory) | Where do the planner and the explorer stop, and does one small repair for each defect help? | From recordings lp85 goes from 4 planned levels to a win, 19 times of 19, with ft09 unchanged; the explorer's two repairs add one level in 35 recordings. GPU sweep on the ten dev and seen games: 51 levels against 48 |
+| **The repairs' test (registered)** | `SOT` with the planner and the explorer, with and without six of the repairs, on all 25 games x 2 new seeds, with the control run twice | **Clears the noise: 67 vs 59 and 60** (+8 against a bar of 6); six of the eight are lp85's, which is now won |
 
-**How to read the test.** All of the gain is on ft09 (+9) and lp85 (+10), the
+**How to read the planner's test.** All of the gain is on ft09 (+9) and lp85 (+10), the
 two games the planner was built on, so it is a tuned-tier result at 5,000
 actions and two seeds. There it turns later levels from thousands of actions
 into tens: ft09 is won in under 800 actions. On the other 23 games it made no
@@ -129,37 +141,28 @@ adopted and there is no preset; the base it ran on is not adopted either.
 Results: [`kp-results.md`](docs/4-knowledge-planner/kp-results.md); plan and
 every write-up: [`docs/4-knowledge-planner/`](docs/4-knowledge-planner/).
 
-**Since the test (20 Nov).** The four agents on the same seeds, with a
-figure and a table of every game (exploratory):
-[`kp-ladder.md`](docs/4-knowledge-planner/kp-ladder.md). And an explorer for
-the games the planner cannot play, those with keys: the groupmate's E21,
-behind a switch that is off by default. After Goose's level 1 it clears
-level 2 of cd82, which Goose does not, and reaches the later levels of tu93
-sooner; it changes nothing on the other games it was tried on
-([`kp-explorer.md`](docs/4-knowledge-planner/kp-explorer.md), exploratory).
-**Its registered test on all 25 games stayed inside the noise on both
-rules:** 59 levels against 58 and 57, and sooner in 4 level races of 5, which
-is under that rule's bar. It did the same again on cd82 and tu93 and cleared
-no level on any other game, the held-out ones included
-([`kp-explorer-results.md`](docs/4-knowledge-planner/kp-explorer-results.md)).
-Not adopted.
+**Since the test (20 and 21 Nov).** Three more steps, none adopted:
 
-**The repairs (20-21 Nov, on the local branch `kp-fixes`).** The recordings of
-the two tests show where the planner and the explorer stop. Nine small
-repairs were made from outside the groupmate's files, each behind its own
-setting, off by default (`custom_agents/kp_fixes.py`). On recordings the
-planner's four take lp85 from 4 planned levels to a win from 19 of 19, with
-ft09 unchanged, and the explorer's two add one level in 35 recordings. On the
-GPU, on the ten dev and seen games, the repaired arm ended on 51 levels
-against 48: lp85 won in every run, 8 and 8 levels where it was 5 and 7
-([`kp-fixes.md`](docs/4-knowledge-planner/kp-fixes.md), exploratory).
-**Their registered test on all 25 games cleared the noise:** 67 levels against
-59 and 60 for the two control runs, +8 against a bar of 6. Six of the eight
-are lp85's, won at both seeds; the other two are Goose's level 1, which is
-chance. The repairs reached no other game, and on the held-out tiers the arms
-ended on 17, 16 and 16
-([`kp-fixes-results.md`](docs/4-knowledge-planner/kp-fixes-results.md)).
-Nothing is adopted.
+- **The four agents on the same seeds**, with a figure and a table of every
+  game (exploratory): [`kp-ladder.md`](docs/4-knowledge-planner/kp-ladder.md).
+- **An explorer for the games the planner cannot play**, those with keys: the
+  groupmate's E21, behind a switch that is off by default. After Goose's
+  level 1 it clears level 2 of cd82, which Goose does not, and reaches the
+  later levels of tu93 sooner
+  ([`kp-explorer.md`](docs/4-knowledge-planner/kp-explorer.md), exploratory).
+  In its registered test it did the same again on those two games and cleared
+  no level on any other, the held-out ones included
+  ([`kp-explorer-results.md`](docs/4-knowledge-planner/kp-explorer-results.md)).
+- **Repairs to the planner and the explorer** (branch `kp-fixes`). The
+  recordings of the two tests show where each stops. Nine small repairs were
+  made from outside the groupmate's files, each behind its own setting, off by
+  default (`custom_agents/kp_fixes.py`;
+  [`kp-fixes.md`](docs/4-knowledge-planner/kp-fixes.md)). Their registered
+  test is a narrow pass on one game: six of the eight extra levels are
+  lp85's, which the repaired planner wins at both seeds, and the other two
+  are Goose's level 1, which is chance. The repairs reached no other game, and
+  the held-out tiers ended on 17, 16 and 16
+  ([`kp-fixes-results.md`](docs/4-knowledge-planner/kp-fixes-results.md)).
 
 ## Previously tried methods (`legacy/`)
 
@@ -180,8 +183,9 @@ upgrades themselves are live code). Index: [`legacy/README.md`](legacy/README.md
 
 ## Future methods (`future/`)
 
-Ideas that are not built. [`future/README.md`](future/README.md) lists this
-week's items, the nine ideas from the 10 Nov review with their cost, and how an
+Ideas that are not built. [`future/README.md`](future/README.md) lists the
+items of the week to 17 Nov, the nine ideas from the 10 Nov review with their
+cost, what each test since has left open, and how an
 idea moves from there into the live code. An idea is built in its real home
 (`custom_agents/` or `custom_agents/gb/`), off by default behind its own flag,
 and only then tested.
@@ -306,10 +310,14 @@ uv run python compute_metrics.py results/runs/<ts>/ft09/transitions \
 - The Knowledge Planner: `EVAL_KP=1` on a `--agent goose` run. Its test:
   `uv run python experiments/kp/kp_test.py plan` (also `status`, `verdict`);
   what it does on recordings, on the CPU: `uv run python tools/kp_offline.py takeover`.
-  With `LADDER=1`, `E21=1` or `E21TEST=1` in front, `kp_test.py` acts on the
-  four-agent comparison's runs, on the explorer's sweep or on the explorer's
-  registered test. Their figure and tables:
-  `experiments/kp/ladder_chart.py` and `experiments/kp/sweep_table.py`.
+  A word in front of `kp_test.py` picks another run set (`LADDER=1`, `E21=1`,
+  `E21TEST=1`, `FIX=1`, `FIXTEST=1`: the table in
+  [`experiments/README.md`](experiments/README.md)). Figures and tables of
+  several agents at one budget: `experiments/kp/ladder_chart.py` and
+  `experiments/kp/sweep_table.py`.
+- The three figures of the whole project:
+  `uv run python docs/reports/make_impact_charts.py` (it reads finished runs
+  under `results/`).
 - Hosted API path (unchanged, slower): `make action`. It needs
   `git -C ARC-AGI-3-Agents apply ../harness_patches.patch` once. Don't mix API
   and local numbers: the game seed differs.
@@ -330,7 +338,7 @@ uv run python compute_metrics.py results/runs/<ts>/ft09/transitions \
 | `EVAL_UPGRADES` | comma list from `bars`, `attempt`, `map_gated`, `deadclick`, `carry_noops`, `carry_hints`, `map_sched` (in `map_gated`'s place), `objclick` | unset |
 | `EVAL_TRAIN_EVERY` / `EVAL_TRAIN_RECENT` | train every N actions / this many of the newest stored moves in every batch (`train_more.py`) | `5` / `0` |
 | `EVAL_GB` / `EVAL_GB_BOOK` | Glassbox's guide in the agent; the offline run whose book it carries (unset: no LLM rules) | off / unset |
-| `EVAL_KP` / `EVAL_KP_PLAN` / `EVAL_KP_CONFIG` | the Knowledge Planner behind Goose (`kp_bridge.py`); `EVAL_KP_PLAN=0` = watch and learn only; its settings file (`experiments/kp/kp_e21.toml`: with the explorer for games with keys). Refused together with `EVAL_GB` | off / on / `experiments/kp/kp.toml` |
+| `EVAL_KP` / `EVAL_KP_PLAN` / `EVAL_KP_CONFIG` | the Knowledge Planner behind Goose (`kp_bridge.py`); `EVAL_KP_PLAN=0` = watch and learn only; its settings file (`experiments/kp/kp_e21.toml`: with the explorer for games with keys; `kp_fix.toml`: and the repairs). Refused together with `EVAL_GB` | off / on / `experiments/kp/kp.toml` |
 
 `--agent mb_gated_att` fixes `EVAL_LABEL=novel EVAL_RETURN_MAP=1
 EVAL_UPGRADES=bars,map_gated,attempt`. Always run with `PYTHONHASHSEED=0`.
@@ -359,13 +367,14 @@ ARC3-solution/
 │   ├── carry.py               #   Goose upgrade: colour no-ops and goal hints carried between levels
 │   ├── train_more.py          #   Goose upgrade: train more often, on fresher data
 │   ├── presets.py             #   --agent mb_gated_att, the adopted Goose
-│   ├── kp_bridge.py, kp_ref/  #   KNOWLEDGE PLANNER: the bridge, and the groupmate's files (never edited)
+│   ├── kp_bridge.py, kp_fixes.py, kp_ref/   # KNOWLEDGE PLANNER: the bridge, the repairs, the groupmate's files (never edited)
 │   ├── gridtools.py, random_agent.py, view_utils.py   # shared helpers, the random floor
 │   └── gb/                    #   GLASSBOX: one file per stage (README.md inside)
 ├── legacy/                    # PREVIOUSLY TRIED METHODS, frozen (README.md inside)
 ├── future/                    # FUTURE METHODS, not built (README.md inside)
 ├── docs/                      # every write-up: README.md (the map), 1-goose-upgrades/,
-│                              #   2-llm-history/, 3-glassbox/, 4-knowledge-planner/, reports/
+│                              #   2-llm-history/, 3-glassbox/, 4-knowledge-planner/,
+│                              #   reports/ (the figures of the whole project, the advisor's documents)
 │
 ├── run_local.py               # run one agent on one game (the local engine)
 ├── run_curriculum.py          # several games in a row, one persistent brain
@@ -385,16 +394,16 @@ ARC3-solution/
 ├── check_repo.py              # make check: isolation, registry, deps, suites
 ├── tiers.py, registry.py      # game tiers (dev / seen / held-out); the frozen-artifact registry
 ├── artifacts/                 # registry.json and the frozen artifacts it names
-├── tools/                     # paired_compare.py (verdicts), levels_by_budget.py (when levels came),
-│                              #   cpu_check.py (did it change?), frozen_moves.py, probe_engine.py
-│                              #   (probes), artifacts.py, gb_offline.py, gb_sweep.py, gb_gate.py,
-│                              #   gb_funnel.py (Glassbox), kp_offline.py (Knowledge Planner)
-├── experiments/goose/         # carry_test.sh (the carry test), screen3.py (upgrade screen 3)
-├── experiments/kp/            # the Knowledge Planner: kp.toml, kp_e21.toml, kp_test.py (its runs), kp_verdict.py,
-│                              #   run_reference.py, explorer_probe.py, ladder_chart.py, sweep_table.py
-├── experiments/glassbox/      # glassbox.toml (every setting) and gb.mk (make gb-help)
-├── experiments/llm/           # the local LLM server and its environment
-├── tests/                     # pytest
+├── tools/                     # checks, verdicts and offline drivers (README.md inside): cpu_check.py
+│                              #   (did it change?), paired_compare.py (verdicts), levels_by_budget.py
+│                              #   (when levels came), gb_*.py (Glassbox), kp_offline.py (Knowledge Planner)
+├── experiments/               # launchers and settings, one folder per part (README.md inside)
+│   ├── goose/                 #   carry_test.sh (the carry test), screen3.py (upgrade screen 3)
+│   ├── glassbox/              #   glassbox.toml (every setting) and gb.mk (make gb-help)
+│   ├── kp/                    #   the Knowledge Planner: its settings (kp*.toml), kp_test.py (every run
+│   │                          #   set), the tests' rules, ladder_chart.py and sweep_table.py (figures, tables)
+│   └── llm/                   #   the local LLM server and its environment
+├── tests/                     # pytest, one file per module (387 tests)
 │
 ├── custom_agent.py, harness_patches.patch   # the hosted-API path only (make action)
 ├── ARC-AGI-3-Agents/          # git submodule (arcprize harness) - do not edit
