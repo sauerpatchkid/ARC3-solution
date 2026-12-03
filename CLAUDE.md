@@ -287,14 +287,17 @@ commit and its settings hash; run folders are under `results/`.
 `goose-screen3`, `kp`, `kp-fixes` (each cut from the tip of the one before)
 was merged into it at Matt's word ("merge kp-fixes into glassbox and push"): a
 fast-forward of 14 commits, from `dc022d2` to `4c9524f`, with no merge
-commit. Work goes on `glassbox`. The three branches are still on origin, each
-contained in `glassbox`. `main` stays far behind and there is no PR.
+commit. The three branches were then deleted, here and on origin (Matt, 3
+Dec: delete them if they are not necessary any more): every commit of theirs
+is in `glassbox`, no code names them and no pull request used them. Work goes
+on `glassbox`. `main` stays far behind and there is no PR. Where an older
+page names one of the branches, it means these commits:
 
-| Merged branch | Held | Its last commit |
+| Deleted branch | Held | Its commits in `glassbox` |
 |---|---|---|
-| `goose-screen3` | upgrade screen 3 | `170d117` |
-| `kp` | the planner, the explorer and their tests | `0ab12b2` |
-| `kp-fixes` | the repairs and their test, the tidy-up and the figures | `4c9524f` |
+| `goose-screen3` | upgrade screen 3 | `dc022d2..170d117` |
+| `kp` | the planner, the explorer and their tests | `170d117..0ab12b2` |
+| `kp-fixes` | the repairs and their test, the tidy-up and the figures | `0ab12b2..4c9524f` |
 
 **What the merge changes for a teammate: nothing, until a switch is set.** Of
 the 14 commits, two touch a file that a plain `goose` or `mb_gated_att` run
@@ -343,19 +346,18 @@ run, before any commit or push, and on any miss or surprise.
 
 **Open, Matt's. Nothing below is decided:**
 
-1. Whether the three merged branches are deleted on origin.
-2. Whether the explorer's two repairs stay on in `kp_fix.toml`: they added no
+1. Whether the explorer's two repairs stay on in `kp_fix.toml`: they added no
    level and cost one (sp80, one seed), and the planner's four alone were not
    run on the GPU.
-3. How the report names the method and the repaired agents and credits the
+2. How the report names the method and the repaired agents and credits the
    groupmate (their files are unedited; on lp85 the behaviour is no longer
    theirs), and whether the four parts become five.
-4. What the two passes lead to. No preset exists; one would carry `SOT`'s
+3. What the two passes lead to. No preset exists; one would carry `SOT`'s
    three switches, and `SOT` is not adopted. Its own confirm is proposed in
    the screen 3 results page (`base`, `SO`, `SOT` x seeds 1-3 x 5,000
    actions) and not run.
-5. Whether the explorer's switch stays in the code (off by default).
-6. The planner's Phase 5 (an LLM proposes goal rules) and Phase 6 (a clean
+4. Whether the explorer's switch stays in the code (off by default).
+5. The planner's Phase 5 (an LLM proposes goal rules) and Phase 6 (a clean
    port): pages in `future/README.md`, not built.
 
 **Older items, still true:** the list of the week to 17 Nov is closed, every
