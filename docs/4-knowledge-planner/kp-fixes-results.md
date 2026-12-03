@@ -13,8 +13,8 @@ explorer's two repairs added no level and cost one. Nothing is adopted.
 ([`kp-fixes-test.md`](kp-fixes-test.md)). Run 21 Nov, 00:39 to 06:09: 150 of
 150 runs, none failed. Verdict by the registered command, run once, on 21 Nov
 at 06:10. Runs: `results/kp/test_fix/20261121_003919/` (`verdict.md`,
-`runs.csv`). No preset is created. All of it is on the branch `kp-fixes`
-(pushed on 21 Nov, not merged).
+`runs.csv`). No preset is created. All of it was built on the branch
+`kp-fixes` (pushed on 21 Nov, merged into `glassbox` on 3 Dec).
 
 The three arms: **`SOT-KP21`** is Goose with upgrade screen 3's three
 upgrades, the planner (the groupmate's E20) and the explorer (their E21), the
@@ -282,10 +282,11 @@ One row per game with the action of each run's last level:
 
 ## Open, Matt's
 
-Nothing below is decided or done.
+Items 2 to 4 are not decided or done.
 
-1. **Whether the branch `kp-fixes` is merged into `kp`.** It was pushed on
-   21 Nov at Matt's word and is not merged.
+1. ~~Whether the branch `kp-fixes` is merged.~~ **Decided 3 Dec:** at Matt's
+   word it was merged into `glassbox`, with `kp` and `goose-screen3` under
+   it.
 2. **Whether the explorer's two repairs stay switched on in `kp_fix.toml`.**
    They added no level and cost one on sp80 at one seed. The planner's four
    could be kept alone; that file was not run on the GPU.

@@ -68,7 +68,9 @@ not be casually changed:
   agent imports; every third-party import is declared. Run it before pushing.
 - Also kept for teammates: `run_curriculum.py`, `compare.py`, `sweep.sh`.
 
-Branch: `glassbox` (cut from `refactor/shared-baselines` on 16 Oct). `main` is
+Branch: `glassbox` (cut from `refactor/shared-baselines` on 16 Oct). Since 3
+Dec it also holds upgrade screen 3, the Knowledge Planner and the repairs,
+all behind switches that are off by default (see "Now"). `main` is
 deliberately far behind; do not merge or open a PR into it unless asked.
 
 ## The agents
@@ -149,7 +151,7 @@ Always run with `PYTHONHASHSEED=0`. Removed on 2026-10-06, each stops the run
 with a pointer to its git tag: `EVAL_MASK_TRIED` and the upgrades `graded`,
 `map_objects`, `map_diverse`.
 
-## Where things stand (21 Nov 2026)
+## Where things stand (3 Dec 2026)
 
 - **Goose upgrades: done.** `mb_gated_att` was adopted on 28 Sep (112
   levels). The carry upgrade failed its test (13 Nov) and upgrade screen 3
@@ -162,6 +164,8 @@ with a pointer to its git tag: `EVAL_MASK_TRIED` and the upgrades `graded`,
   explorer's stayed inside it (59 against 58 and 57), the repairs' cleared it
   (67 against 59 and 60; a narrow pass on one tuned-tier game). Nothing is
   adopted.
+- **3 Dec: everything is on `glassbox`.** The three branches of 16-21 Nov
+  were merged into it by fast-forward ("Now").
 - **Next: the report** (final Mon 7 Dec).
 
 The history is in `docs/`; this section holds only what a new session needs.
@@ -217,7 +221,7 @@ exploratory and did not repeat. Write-up:
 ### What is built
 
 `custom_agents/gb/`, one file per stage. `gb/README.md` has each file's full
-status, `make gb-help` each command. 387 live tests on `kp-fixes` (69 of them the Knowledge Planner's; 365 and 47 on `kp`).
+status, `make gb-help` each command. 387 live tests (69 of them the Knowledge Planner's).
 
 | Piece | File | State |
 |---|---|---|
@@ -259,7 +263,7 @@ Nov** (Matt, 3 Nov), then 2-3 weeks of write-up. Course: final report Mon 7 Dec.
 Cut: the online ablations (±2.6 levels of noise per 16 runs makes 8-run arms
 uninformative) and the frontier showcase (only if the buffer allows).
 
-### Now (21 Nov)
+### Now (3 Dec)
 
 The newest work is the Knowledge Planner line of 19-21 Nov. Every run in it is
 Goose with upgrade screen 3's three upgrades (`SOT`) at 5,000 actions. **None
@@ -279,15 +283,27 @@ commit and its settings hash; run folders are under `results/`.
 | **The repairs' registered test** | 21 Nov | **clears the noise:** `SOT-KP21F` 67 levels against 59 and 60 (+8 against a bar of 6) on 25 games x seeds 18, 19. +6 is lp85, won at both seeds; +2 is Goose's level 1, which is chance; the held-out tiers 17 against 16 and 16. A narrow pass on one tuned-tier game | `kp-fixes-test.md`, `kp-fixes-results.md` | `kp/test_fix/20261121_003919/` |
 | Three figures of the whole project | 21 Nov | drawn from the finished runs above and the 100,000-action runs: no new run | `docs/reports/` (`make_impact_charts.py`) | |
 
-**Branches.** Each is cut from the tip of the one before, so `kp-fixes` holds
-everything. All four are pushed; none is merged and there is no PR.
+**Branches.** `glassbox` holds everything again. On 3 Dec the stack
+`goose-screen3`, `kp`, `kp-fixes` (each cut from the tip of the one before)
+was merged into it at Matt's word ("merge kp-fixes into glassbox and push"): a
+fast-forward of 14 commits, from `dc022d2` to `4c9524f`, with no merge
+commit. Work goes on `glassbox`. The three branches are still on origin, each
+contained in `glassbox`. `main` stays far behind and there is no PR.
 
-| Branch | Holds | Pushed |
+| Merged branch | Held | Its last commit |
 |---|---|---|
-| `glassbox` | everything to the carry test | `dc022d2`, 13 Nov |
-| `goose-screen3` | upgrade screen 3 | `170d117`, 19 Nov |
-| `kp` | the planner, the explorer and their tests | `0ab12b2`, 20 Nov |
-| `kp-fixes` | the repairs and their test, then the tidy-up and the figures of 21 Nov | `6812424` (the repairs' test), 21 Nov; the tidy-up and the figures, 3 Dec |
+| `goose-screen3` | upgrade screen 3 | `170d117` |
+| `kp` | the planner, the explorer and their tests | `0ab12b2` |
+| `kp-fixes` | the repairs and their test, the tidy-up and the figures | `4c9524f` |
+
+**What the merge changes for a teammate: nothing, until a switch is set.** Of
+the 14 commits, two touch a file that a plain `goose` or `mb_gated_att` run
+loads: `eefcde8` (16 Nov: `action.py`, `upgrades.py`, `train_more.py`) and
+`b34051e` (19 Nov: `action.py`). Each was checked move for move on the CPU
+with its switches off (`results/cpu_check/2026-11-16_screen3/`,
+`2026-11-19_kp/`: identical on every move). `requirements.txt`, the registry,
+`benchmark.py` and `run_local.py` are unchanged. The check was not run again
+on 3 Dec.
 
 **The Knowledge Planner's code** (indexes: `custom_agents/README.md`,
 `experiments/README.md`, `tools/README.md`):
@@ -327,8 +343,7 @@ run, before any commit or push, and on any miss or surprise.
 
 **Open, Matt's. Nothing below is decided:**
 
-1. Whether the branches are merged (`kp-fixes` into `kp`, the stack into
-   `glassbox`).
+1. Whether the three merged branches are deleted on origin.
 2. Whether the explorer's two repairs stay on in `kp_fix.toml`: they added no
    level and cost one (sp80, one seed), and the planner's four alone were not
    run on the GPU.

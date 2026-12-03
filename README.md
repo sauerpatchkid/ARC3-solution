@@ -153,7 +153,7 @@ every write-up: [`docs/4-knowledge-planner/`](docs/4-knowledge-planner/).
   In its registered test it did the same again on those two games and cleared
   no level on any other, the held-out ones included
   ([`kp-explorer-results.md`](docs/4-knowledge-planner/kp-explorer-results.md)).
-- **Repairs to the planner and the explorer** (branch `kp-fixes`). The
+- **Repairs to the planner and the explorer.** The
   recordings of the two tests show where each stops. Nine small repairs were
   made from outside the groupmate's files, each behind its own setting, off by
   default (`custom_agents/kp_fixes.py`;

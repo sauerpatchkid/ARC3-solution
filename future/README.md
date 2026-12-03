@@ -88,7 +88,7 @@ The rest is not built, and each needs Matt's word:
 | The explorer on click-only games where the planner does nothing (r11l, s5i5, su15, vc33) | small | On vc33 it lost levels (14 against 17 on 7 recordings): not as it is |
 
 **After the repairs (21 Nov).** Nine repairs to the planner and the explorer
-were built on the branch `kp-fixes`
+were built
 ([`kp-fixes.md`](../docs/4-knowledge-planner/kp-fixes.md)). What they leave
 open, none of it built:
 
