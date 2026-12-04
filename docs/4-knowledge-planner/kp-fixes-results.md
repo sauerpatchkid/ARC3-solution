@@ -103,6 +103,16 @@ The action at which each level was completed.
   control runs, and 10 of the 13 runs before this test.
 - **With them** levels 5 to 8 are the planner's, in 73, 56, 71 and 186
   actions: the same counts as on the recordings and in the dev sweep.
+- **Added 3 Dec 2026, on the benchmark's own scale** (exploratory, not part of
+  the registered test; the method is in [`kp-results.md`](kp-results.md)). By
+  the scorer in the installed `arc_agi` package, lp85's game score with the
+  repairs is 46.95% at both seeds, against 4.76% and 4.92% for `SOT-KP21`.
+  There level 8 counts 187 actions, the winning move included (the 186 above
+  leaves it out). Under the technical report's 5x cut-off all four runs score
+  0: Goose's level 1 is over 5 x 17 = 85 (331 and 262 actions; 335 and 310 in
+  `SOT-KP21`), and so is the planner's level 4 in every run (227 against 80)
+  and, in `SOT-KP21`, Goose's level 5 (2,990 and 382 against 205). Command:
+  `uv run python experiments/kp/rhae_table.py`.
 - **Every GPU run so far with the planner's repairs has won lp85:** 7 of 7
   (the smoke run, four in the dev sweep, two here), and 19 of 19 recordings.
 - Level 8 ends on a step of the planner's fallback search, not on a plan

@@ -1213,6 +1213,8 @@ gantt
 
 ## 11. What goes into the report
 
+*Added 3 Dec 2026: this section dates from 16 Oct and was not changed after. The carry test, upgrade screen 3 and the Knowledge Planner came later, and the outline the report follows now is in [`docs/reports/report-notes.md`](../reports/report-notes.md). The table below is left as written.*
+
 | Report section | Content | Source | In the 30 Oct draft? |
 |---|---|---|---|
 | Introduction | ARC-AGI-3; Goose; the level-2/3 ceiling | semester-1 results | yes |

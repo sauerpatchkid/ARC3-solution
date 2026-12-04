@@ -20,6 +20,20 @@ EVAL_LABEL=novel EVAL_RETURN_MAP=1 EVAL_UPGRADES=bars,map_gated,attempt
 | 1. Levels ≥ novelty and paired wins > losses | **112 vs 79**; 31 better, 36 same, 8 worse: pass |
 | 2. No game worse on every seed | none: pass |
 
+*Added 3 Dec 2026:* the same tool gives the +33 a 95% interval over games of
+[+8, +60] (31 better / 36 same / 8 worse); the interval is descriptive, not
+part of the rule. The same agent was run again on 7-8 Nov as G4's same-day
+arm (A0-fresh; every change to its code in between was checked move for move
+on the CPU, [`g4-confirm.md`](../3-glassbox/g4-confirm.md)) and made 101
+levels. That still passes this rule against the novelty agent's 79: +22
+[+1, +46], 19 / 49 / 7, no game worse on every seed. 112 against 101 is -11
+[-21, -2] (4 / 57 / 14): one agent, the same games and seeds, two runs.
+Commands: `tools/paired_compare.py --base
+results/sweeps/sweep_20260917_224431.manifest:A1 --new
+results/confirm_upgrade/20260927_221915/manifest.tsv:mb_gated_att --expect 75`;
+for the 7-8 Nov runs, `--new results/glassbox/g4/online/manifest.tsv:A0-fresh`
+against either base.
+
 ## Headline
 
 | | novelty agent (adopted until now) | mb_gated_att |

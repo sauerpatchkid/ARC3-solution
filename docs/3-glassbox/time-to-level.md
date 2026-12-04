@@ -130,6 +130,12 @@ G4, GB against the same-day A0, levels 2 and up:
 1. **For the report.** State G4 as registered (ADOPT, within noise). Add this
    as an exploratory finding: the guide's LLM-free carry makes levels after the
    first come sooner.
+   *Added 3 Dec 2026:* the registered carry test of 13 Nov did not repeat it:
+   on levels 2 and up of six click games the carry arm was faster on 23 levels
+   and the plain Goose on 22, +1 with a 95% interval of [-15, +18], FAIL
+   ([`carry-results.md`](../1-goose-upgrades/carry-results.md)). So the report
+   does not state it as a finding: it is a lead that a registered test did not
+   confirm.
 2. **For what to build.** It supports moving the LLM-free carry (colour no-ops,
    goal hints) into Goose itself: the review's List 1, item 2, which is not on
    this week's list.

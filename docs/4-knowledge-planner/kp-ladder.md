@@ -94,6 +94,38 @@ The first three rows repeat what earlier runs gave at action 5,000.
 | Adopted Goose | 13, 19 | 16, 15, 16 (27 Sep) and 15, 18, 16 (7-8 Nov), read the same way; 15 and 15 (upgrade screen 3, seed 0) |
 | `SOT` Goose | 24, 20 and 22, 25 | 22 (upgrade screen 3, seed 0) |
 
+*Added 3 Dec 2026 (exploratory, post hoc): `SOT` against the adopted Goose,
+paired by game and seed* with `tools/paired_compare.py` (the 95% interval
+resamples games):
+
+- **Seeds 11 and 12** (this page's runs): `SOT` 44 against 32, +12 [+3, +22],
+  15 better / 31 same / 4 worse, no game worse on both seeds. With `SOT2` in
+  place of `SOT`: 47 against 32, +15 [+6, +24], 15 / 32 / 3.
+- **Seed 0 alone**, the screen that chose `SOT` as the best of seven arms
+  (`upgrade-screen3-results.md`): 22 against 15, +7 [+1, +13].
+- **Seeds 0, 11 and 12 pooled**, taking the first run of each arm (`base` and
+  `SOT` at seed 0), a choice fixed before the number was computed: 66 against
+  47, +19 [+5, +34], 22 / 48 / 5. The pooled manifest was built for this check
+  and is not kept: the seed-0 rows of `base` and `SOT` from
+  `results/screen3/20261116_235041/manifest.tsv`, and at seeds 11 and 12
+  `adopted` from this page's manifest and `SOT` from the planner's test, one
+  arm name a side, `--expect 75`.
+- **The same agent run twice**: `SOT2` against `SOT` +3 [-5, +13] (47
+  against 44); `base2` against `base` +0 [-5, +5].
+
+The tool prints "ADOPT" for seeds 11 and 12 and for the pool, but no rule was
+registered for this comparison, so it is exploratory. It is 5,000 actions
+only. `SOT` runs about 4 times slower per action (9.3 against 37.6 actions a
+second, the mean over the pooled runs, four sharing the GPU). The runs cross
+days: `SOT` at seeds 11 and 12 is from 19 Nov, the adopted Goose from 20 Nov,
+seed 0 from 16-17 Nov.
+
+```bash
+uv run python tools/paired_compare.py --expect 50 \
+    --base results/kp/ladder/20261120_102540/manifest.tsv:adopted \
+    --new results/kp/test/20261119_181131/manifest.tsv:SOT     # or :SOT2
+```
+
 ## How to read it
 
 - **It is a short budget.** At 100,000 actions the baseline and the adopted

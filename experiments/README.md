@@ -41,6 +41,7 @@ minutes** (`CLAUDE.md`).
 | `explorer_probe.py` | The groupmate's keyboard agents after Goose's level 1, from recordings (CPU) | [`kp-explorer.md`](../docs/4-knowledge-planner/kp-explorer.md) |
 | `ladder_chart.py` | One figure of several agents at the same budget: a column per agent, a line per agent | [`kp-ladder.md`](../docs/4-knowledge-planner/kp-ladder.md) |
 | `sweep_table.py` | The same runs as tables; `--by-game` gives one row per game | [`kp-ladder.md`](../docs/4-knowledge-planner/kp-ladder.md) |
+| `rhae_table.py` | The planner's levels on the benchmark's own scale: each level min(115%, (h/a)²), the game weighted by level number, by the installed `arc_agi` package's scorer, with and without the technical report's cut-off at 5 x h actions on a level (CPU, reads finished runs) | [`kp-results.md`](../docs/4-knowledge-planner/kp-results.md) |
 
 The run sets of `kp_test.py`, all at 5,000 actions a run:
 

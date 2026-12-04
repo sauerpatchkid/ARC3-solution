@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""make_impact_charts.py - three figures of what the project has changed so far, from the baseline to today.
+"""make_impact_charts.py - four figures of what the project has changed so far, from the baseline to today.
 
 The problem it fixes: every result sits in its own write-up, about one test at one budget. Nothing shows on
-one page how far the agent has come, how soon its levels come, and on which games. This reads the finished
-runs through their manifests and draws:
+one page how far the agent has come, how soon its levels come, on which games, and whether the gains reach
+the games the methods were not built on. This reads the finished runs through their manifests and draws:
 
   impact_levels.png      levels completed with the full budget (100,000 actions a game) and in the first
                          5,000 actions, a column per step of the project and a dot per seed
   impact_efficiency.png  levels completed against actions taken (a log scale), a line per agent
   impact_by_game.png     the same levels game by game: a table with a shade per cell
+  impact_tiers.png       impact_levels.png in two rows on one scale: the 10 dev and seen games, which
+                         Glassbox and the planner were built and tuned on, and the 15 held-out games (tiers.py)
 
-and the numbers behind them as tables: impact_seed_totals.csv and impact_by_game.csv.
+each also as a PDF beside it, for print (written with no creation date, so drawing it again gives the same
+bytes), and the numbers behind them as tables: impact_seed_totals.csv and impact_by_game.csv.
 
     uv run python docs/reports/make_impact_charts.py [--out docs/reports]
 
@@ -72,6 +75,12 @@ FULL = ("baseline", "novelty", "adopted", "glassbox")                           
 FIRST = ("baseline", "adopted", "sot", "planner", "explorer", "repairs")        # the steps measured at 5,000
 TIER_NAMES = {"dev": "Dev games\n(built on)", "seen": "Seen", "ab_offline": "Held out:\nA/B-offline",
               "untouched": "Held out:\nuntouched"}
+# figure 4's two rows: (the games, the levels they hold, the row's title). A game holds a level per human baseline
+# in its environment_files/<game>/*/metadata.json; 68 + 115 = the 183 of figure 1.
+TIER_ROWS = ((tiers.BUILD_FROM, 68, "The 10 dev and seen games: Glassbox and the planner were built and tuned on "
+                                    "these"),
+             (tiers.HELD_OUT, 115, "The 15 held-out games (tiers.py, drawn 7 Oct): never used to build Glassbox or "
+                                   "the planner"))
 
 
 # ----------------------------------------------------------------------------------------------- the runs
@@ -108,6 +117,11 @@ def levels(run, budget, game=None):
     return sum(sum(1 for a in ups if a <= budget) for ups, _, _ in games)
 
 
+def levels_on(run, budget, games):
+    """Levels a 25-game run had completed by a budget on some of its games (a tier)."""
+    return sum(levels(run, budget, g) for g in games)
+
+
 def mean(values):
     values = list(values)
     return sum(values) / len(values)
@@ -133,6 +147,23 @@ def plain(ax, grid="y"):
     ax.grid(axis=grid, color=GRID, linewidth=0.8)
     ax.set_axisbelow(True)
     ax.tick_params(length=0)
+
+
+def column(ax, i, totals, colour, ymax):
+    """One agent's column at x = i: the mean of its runs' totals, a dot per run, and the mean printed above. Call it
+    once the axes have their final limits (rounded_column sizes its corners from them)."""
+    rounded_column(ax, i, mean(totals), 0.46, colour)
+    step = min(0.11, 0.62 / max(1, len(totals) - 1))            # the dots stay inside their column's slot
+    xs = [i + (k - (len(totals) - 1) / 2) * step for k in range(len(totals))]
+    ax.scatter(xs, sorted(totals), s=34, color=INK, edgecolor=SURFACE, linewidth=1.3, zorder=5)
+    ax.text(i, max(max(totals), mean(totals)) + ymax * 0.03, f"{mean(totals):.1f}", ha="center",
+            va="bottom", fontsize=11, fontweight="bold", color=INK)
+
+
+def save_pdf(fig, out, name):
+    """The figure again as a PDF beside its PNG, for print. It carries no creation date, so drawing it again gives
+    the same bytes."""
+    fig.savefig(os.path.join(out, name), facecolor=SURFACE, metadata={"CreationDate": None})
 
 
 def apart(ys, gap):
@@ -166,7 +197,7 @@ def draw_levels(data, out):
     fig, (left, right) = plt.subplots(1, 2, figsize=(12.4, 5.5), dpi=170, sharey=True,
                                       gridspec_kw={"width_ratios": [len(FULL), len(FIRST)]})
     fig.patch.set_facecolor(SURFACE)
-    fig.subplots_adjust(left=0.075, right=0.985, top=0.83, bottom=0.26, wspace=0.07)
+    fig.subplots_adjust(left=0.075, right=0.985, top=0.83, bottom=0.285, wspace=0.07)
     ymax = 46
     panels = ((left, FULL, LONG, "With the full budget: 100,000 actions a game"),
               (right, FIRST, SHORT, "In the first 5,000 actions of a game"))
@@ -177,14 +208,7 @@ def draw_levels(data, out):
         ax.set_title(title, loc="left", fontsize=11, color=INK, pad=10)
     for ax, keys, budget, _ in panels:
         for i, key in enumerate(keys):
-            _, two_lines, colour, _, _ = AGENTS[key]
-            totals = [levels(run, budget) for _, run in data[key][budget]]
-            rounded_column(ax, i, mean(totals), 0.46, colour)
-            step = min(0.11, 0.62 / max(1, len(totals) - 1))            # the dots stay inside their column's slot
-            xs = [i + (k - (len(totals) - 1) / 2) * step for k in range(len(totals))]
-            ax.scatter(xs, sorted(totals), s=34, color=INK, edgecolor=SURFACE, linewidth=1.3, zorder=5)
-            ax.text(i, max(max(totals), mean(totals)) + ymax * 0.03, f"{mean(totals):.1f}", ha="center",
-                    va="bottom", fontsize=11, fontweight="bold", color=INK)
+            column(ax, i, [levels(run, budget) for _, run in data[key][budget]], AGENTS[key][2], ymax)
         ax.set_xticks(range(len(keys)))
         ax.set_xticklabels([AGENTS[key][1] for key in keys], color=INK2, fontsize=9)
     left.set_ylabel("Levels completed in one seed\n(sum over the 25 games, which hold 183)")
@@ -200,12 +224,14 @@ def draw_levels(data, out):
              "seeds; a dot is one seed (25 games), and a seed run twice is two dots.", ha="left", fontsize=9,
              color=INK2)
     fig.text(0.012, 0.012,
-             "Adopted: the novelty label, the adopted Goose and the Glassbox guide (its gain is inside the noise). "
-             "The steps after the adopted Goose are not adopted: they were tested at 5,000 actions only.\n"
-             "The explorer's gain is inside the noise. The levels the planner and the repairs add are on two "
-             "games, ft09 and lp85, which the planner was built on.",
+             "Adopted by a registered rule: the novelty label, the adopted Goose and the Glassbox guide (G4, inside "
+             "the noise: 110 levels against 101 for the same Goose run beside it).\n"
+             "Not adopted: SOT and the three steps after it, run to 5,000 actions only. The explorer's gain is "
+             "inside the noise. The planner's gain is on ft09 and lp85,\nand six of the repairs' eight levels are "
+             "on lp85 (the other two are Goose's level 1, chance): the games the planner was built on.",
              ha="left", va="bottom", fontsize=8, color=MUTED, linespacing=1.5)
     fig.savefig(os.path.join(out, "impact_levels.png"), facecolor=SURFACE)
+    save_pdf(fig, out, "impact_levels.pdf")
     plt.close(fig)
 
 
@@ -275,6 +301,7 @@ def draw_efficiency(data, out):
              "games the planner was built on and now wins: a result at two seeds, not adopted.",
              ha="left", va="bottom", fontsize=8, color=MUTED, linespacing=1.5)
     fig.savefig(os.path.join(out, "impact_efficiency.png"), facecolor=SURFACE)
+    save_pdf(fig, out, "impact_efficiency.pdf")
     plt.close(fig)
     return reach
 
@@ -371,10 +398,58 @@ def draw_by_game(data, out):
              "levels; an empty one is none.  ★ = every run won the game.", ha="left", fontsize=9, color=INK2)
     fig.text(0.012, 0.012,
              "Tiers as in tiers.py: Glassbox, the planner and the repairs were built and tuned on the ten dev and "
-             "seen games only. Each step is added to the one on its left.\nThe planner plays ft09 and lp85, the "
-             "explorer cd82 and tu93; on every other game the levels are Goose's.",
+             "seen games only. Each step is added to the one on its left.\nHeld out: tiers.py's split, for the LLM "
+             "work and the planner; 7 of the 15 (ar25 bp35 cn04 re86 sp80 su15 wa30) were in Goose's dev sweeps and "
+             "screens.\nThe planner plays ft09 and lp85; the explorer cd82, tu93 and sp80's level 2 (in the repairs' "
+             "test); every other level is Goose's.",
              ha="left", va="bottom", fontsize=8, color=MUTED, linespacing=1.5)
     fig.savefig(os.path.join(out, "impact_by_game.png"), facecolor=SURFACE)
+    save_pdf(fig, out, "impact_by_game.pdf")
+    plt.close(fig)
+
+
+# -------------------------------------------------------- figure 4: the games the methods were built on, and the rest
+
+def draw_tiers(data, out):
+    import matplotlib.pyplot as plt
+    fig, axes = plt.subplots(2, 2, figsize=(12.4, 10.3), dpi=170, sharey=True,
+                             gridspec_kw={"width_ratios": [len(FULL), len(FIRST)]})
+    fig.patch.set_facecolor(SURFACE)
+    fig.subplots_adjust(left=0.075, right=0.985, top=0.880, bottom=0.135, wspace=0.07, hspace=0.425)
+    panels = ((0, FULL, LONG, "With the full budget: 100,000 actions a game"),
+              (1, FIRST, SHORT, "In the first 5,000 actions of a game"))
+    totals = {(games, key, budget): [levels_on(run, budget, games) for _, run in data[key][budget]]
+              for games, _, _ in TIER_ROWS for _, keys, budget, _ in panels for key in keys}
+    ymax = 1.18 * max(max(t) for t in totals.values())     # both rows on one scale: held out as flat as it is
+    for (games, hold, title), row in zip(TIER_ROWS, axes):
+        for c, keys, budget, head in panels:
+            plain(row[c])
+            row[c].set_ylim(0, ymax)
+            row[c].set_xlim(-0.6, len(keys) - 0.4)
+            row[c].set_title(head, loc="left", fontsize=10, color=INK2, pad=8)
+        for c, keys, budget, _ in panels:
+            for i, key in enumerate(keys):
+                column(row[c], i, totals[games, key, budget], AGENTS[key][2], ymax)
+            row[c].set_xticks(range(len(keys)))
+            row[c].set_xticklabels([AGENTS[key][1] for key in keys], color=INK2, fontsize=9)
+        row[0].set_ylabel(f"Levels completed in one seed\n(sum over the {len(games)} games, which hold {hold})")
+        fig.text(0.012, row[0].get_position().y1 + 0.39 / fig.get_figheight(), title, ha="left", va="baseline",
+                 fontsize=11.5, fontweight="bold", color=INK)
+    fig.suptitle("Where the levels are: the games the methods were built on, and the 15 held out", x=0.012,
+                 y=0.986, ha="left", fontsize=13, fontweight="bold", color=INK)
+    fig.text(0.012, 0.948, "Each step is added to the one on its left. A column is the mean over an agent's runs of "
+             "the levels summed over the row's games; a dot is one run (one seed). Both rows share one scale.",
+             ha="left", fontsize=9, color=INK2)
+    fig.text(0.012, 0.012,
+             "The bottom row is held out from Glassbox and the planner only, not from Goose's steps: 7 of the 15 "
+             "(ar25 bp35 cn04 re86 sp80 su15 wa30) were in Goose's\nSeptember dev sweeps and screens, the other 8 "
+             "were read when its upgrades were designed, and SOT was chosen on all 25 games at seed 0 (one of its "
+             "dots here).\nE21's author had run it on 5 of the 15. The 5,000-action columns mix seeds (each "
+             "agent's own tests).\nThe paired comparisons, with their intervals, are in "
+             "docs/reports/report-notes.md, section 6.",
+             ha="left", va="bottom", fontsize=8, color=MUTED, linespacing=1.5)
+    fig.savefig(os.path.join(out, "impact_tiers.png"), facecolor=SURFACE)
+    save_pdf(fig, out, "impact_tiers.pdf")
     plt.close(fig)
 
 
@@ -415,14 +490,22 @@ def main():
     draw_levels(data, a.out)
     reach = draw_efficiency(data, a.out)
     draw_by_game(data, a.out)
+    draw_tiers(data, a.out)
     write_tables(data, a.out)
-    print(f"wrote impact_levels.png, impact_efficiency.png, impact_by_game.png and two tables to {a.out}/")
+    print(f"wrote impact_levels, impact_efficiency, impact_by_game and impact_tiers (each .png and .pdf) and two "
+          f"tables to {a.out}/")
     for budget, keys in ((LONG, FULL), (SHORT, FIRST)):
         print(f"  by {budget:,} actions, levels a seed on 25 games:")
         for key in keys:
             totals = [levels(run, budget) for _, run in data[key][budget]]
             print(f"    {AGENTS[key][0]:<26} {mean(totals):5.1f}   {totals}")
     print(f"  the adopted Goose's mean reaches the last agent's levels at action {reach:,}")
+    for budget, keys in ((LONG, FULL), (SHORT, FIRST)):
+        print(f"  by {budget:,} actions, levels a seed on the 10 dev and seen games | on the 15 held-out games:")
+        for key in keys:
+            built, held = [[levels_on(run, budget, games) for _, run in data[key][budget]]
+                           for games, _, _ in TIER_ROWS]
+            print(f"    {AGENTS[key][0]:<26} {mean(built):5.1f}   {str(built):<28} | {mean(held):5.1f}   {held}")
 
 
 if __name__ == "__main__":

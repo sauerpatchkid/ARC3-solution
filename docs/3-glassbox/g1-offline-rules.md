@@ -48,7 +48,7 @@ and "memory" with their 95% intervals, and the wrong share of changing cases.
 "memory", both intervals above zero): no game (G0b: dc22 and ft09).
 
 **The LLM's work:** 245 calls after the first round, 385 candidates, 6.27M
-tokens (CP1: 9.66M). 134 of 385 answers ran out of room (35%; CP1: 44%), and
+tokens (CP1: 7.66M) (corrected 3 Dec 2026; was 9.66M). 134 of 385 answers ran out of room (35%; CP1: 44%), and
 every one of them then wrote code in its code-only retry. 304 of the 309 graded
 candidates call an H1 primitive, and so do 29 of the 30 trusted rules S2 wrote.
 **Guards:** inside the loop the fitter never found a guard; after it, it rescued

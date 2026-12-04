@@ -4,7 +4,7 @@ The docs folders are numbered in the order things happened:
 
 1. **[Goose upgrades](1-goose-upgrades/)**: improvements to the exploring agent itself. No LLM.
 2. **[LLM history](2-llm-history/)**: the previously tried methods, and why each one stopped. Their code is frozen in `legacy/`.
-3. **[Glassbox](3-glassbox/)**: the current method, built on what parts 1 and 2 taught.
+3. **[Glassbox](3-glassbox/)**: Goose plus checked LLM rules, built on what parts 1 and 2 taught.
 4. **[Knowledge Planner](4-knowledge-planner/)**: a groupmate's planner, run unedited behind Goose, for the levels after the first. No LLM.
 
 What may come next is not here: it is in [`future/`](../future/README.md) until it
@@ -14,7 +14,7 @@ is built and tested, and its write-up then joins folder 1 or 3. The root
 ```mermaid
 flowchart LR
     subgraph P1["1 · Goose upgrades (no LLM)"]
-        A["Goose, semester 1<br/>54 levels"] --> B["+ novelty label<br/>79 levels"] --> C["+ return map, bars,<br/>map_gated, attempt<br/>= mb_gated_att, 112 levels"]
+        A["Goose, semester 1<br/>54 levels"] --> B["+ novelty label<br/>79 levels"] --> C["+ return map, bars,<br/>map_gated, attempt<br/>= mb_gated_att, 112 levels<br/>(101 when run again)"]
     end
     subgraph P2["2 · LLM history"]
         D["Judge, heuristics<br/>(semester 1)"] --> E["Coach"] --> F["Rulebook v1"] --> G["Rulebook v2"]
@@ -26,13 +26,17 @@ flowchart LR
 
 Levels are counted on all 25 public games × 3 seeds × 100,000 actions each.
 
-**The whole project in three figures**, drawn from finished runs by
-[`reports/make_impact_charts.py`](reports/make_impact_charts.py):
+**The whole project in four figures**, drawn from finished runs by
+[`reports/make_impact_charts.py`](reports/make_impact_charts.py), each with a
+PDF beside it:
 [the levels at each step](reports/impact_levels.png),
-[how soon they come](reports/impact_efficiency.png) and
+[the 10 dev and seen games against the 15 held-out games](reports/impact_tiers.png),
+[how soon the levels come](reports/impact_efficiency.png) and
 [where they are, game by game](reports/impact_by_game.png). The numbers behind
 them: [`impact_seed_totals.csv`](reports/impact_seed_totals.csv) and
-[`impact_by_game.csv`](reports/impact_by_game.csv).
+[`impact_by_game.csv`](reports/impact_by_game.csv). The report's outline,
+evidence table, cost table and limits:
+[`reports/report-notes.md`](reports/report-notes.md).
 
 ## 1. Goose upgrades: the agent, step by step
 
@@ -46,7 +50,7 @@ and switch, off by default. The adopted bundle is `--agent mb_gated_att`.
 | Plan B | **Novelty label:** learn "did this move reach a screen not seen before on this level?", with blinking cells and progress bars masked out | `canon.py` (`EVAL_LABEL=novel`) | **adopted:** 79 levels, 18 games | [plan](1-goose-upgrades/plan-B-goose-novelty.md), [dev](1-goose-upgrades/plan-B-dev-sweep-results.md), [confirm](1-goose-upgrades/plan-B-confirm-sweep-results.md) |
 | Option 1 | **Return map:** remember which move leads from which screen to which, and walk back to untried places when stuck | `return_map.py` (`EVAL_RETURN_MAP=1`) | dev pass (45 vs 32); not adopted alone (hurt ar25, tr87) | [plan](1-goose-upgrades/option-1-return-map.md), [dev](1-goose-upgrades/option-1-dev-results.md), [confirm](1-goose-upgrades/option-1-confirm-results.md) |
 | Upgrade screen | Nine small candidate upgrades screened in two rounds | `upgrades.py` (`EVAL_UPGRADES=...`) | winner: map + bars + map_gated + attempt | [round 1](1-goose-upgrades/upgrade-screen.md) ([results](1-goose-upgrades/upgrade-screen-results.md)), [round 2](1-goose-upgrades/upgrade-screen2.md) ([results](1-goose-upgrades/upgrade-screen2-results.md)) |
-| Upgrade confirm | The winner as one agent | `presets.py` (`--agent mb_gated_att`) | **adopted:** 112 levels, 22 games; 31 better / 36 same / 8 worse | [plan](1-goose-upgrades/upgrade-confirm.md), [results](1-goose-upgrades/upgrade-confirm-results.md) |
+| Upgrade confirm | The winner as one agent | `presets.py` (`--agent mb_gated_att`) | **adopted:** 112 levels, 22 games; 31 better / 36 same / 8 worse; run again on 7-8 Nov: 101 ([g4-confirm.md](3-glassbox/g4-confirm.md)) | [plan](1-goose-upgrades/upgrade-confirm.md), [results](1-goose-upgrades/upgrade-confirm-results.md) |
 
 After the adoption, on 10 Nov 2026: [three probes before building](1-goose-upgrades/input-probes.md)
 (no agent changed, no GPU). A reset watchdog has nothing to act on (179 of 7.39
@@ -86,8 +90,12 @@ the time per action. One seed: a candidate for a registered confirm. One row
 per run: [`upgrade-screen3-runs.csv`](1-goose-upgrades/upgrade-screen3-runs.csv).
 
 `mb_gated_att` is **A0**, the reference every Glassbox result is compared
-against. Its 75 confirm runs (`results/confirm_upgrade/20260927_221915/`) are
-reused, never re-run.
+against. Its 75 confirm runs (`results/confirm_upgrade/20260927_221915/`) were
+that reference until 19 Oct, and their recordings are what Glassbox's offline
+stages read. From then on the adopted Goose was run again: after G2
+([A0 run again](3-glassbox/a0-fresh.md), 19 Oct), and beside
+[dev sweep 2](3-glassbox/dev-sweep-2.md) (4-5 Nov), G4 (7-8 Nov: 101 levels,
+where the 27 Sep runs made 112) and the carry test (its `A5` arm, 12-13 Nov).
 
 ## 2. LLM history: what was tried, and why it stopped
 
@@ -100,7 +108,7 @@ reused, never re-run.
 
 The code for each attempt is frozen in `legacy/` (see `legacy/README.md`).
 
-## 3. Glassbox: the current plan
+## 3. Glassbox: Goose with checked LLM rules
 
 Glassbox keeps what worked (replay checking, re-fitting rules to each new
 level, pre-registered gates) and attacks v2's bottleneck, too few exact rules.
@@ -132,7 +140,7 @@ It is split into stages that each fix one problem and can be tested alone:
 - [G3, templates on held-out games](3-glassbox/g3-templates.md) (3 Nov, prereg 6): **FAIL**, as expected: no template was adopted on any of the 8 held-out games (0 of 792 tries; none got a changed cell right), so GB+T equals GB. GB's first held-out numbers: mean cell coverage 13.8% (32.0% on the dev games), 16 trusted rules; s5i5's book beats both baselines at T1.
 - [S5 v2, colour no-ops judged at the level's end](3-glassbox/s5-v2.md) (3 Nov, exploratory, tuned on dev games): a replay that rebuilds the agent's own mask reproduces what G2's online runs carried; with v2 it carries what the counterfactual carries on all 10 recordings (m0r0 7 and 3 colours instead of 1 and 0) and gives prereg 5a's numbers exactly. Dev sweep 2's candidate.
 - [Dev sweep 2: GB against the same-day A0](3-glassbox/dev-sweep-2.md) (5 Nov, prereg 7a): **PASS**, GB (S5 v2) 72 levels vs A0-fresh 67 on 8 dev games x 4 seeds (6 / 24 / 2), no game worse on all seeds; small against the noise (~1.6 standard deviations), all on vc33, dc22 and cd82. Online, S5 v2 carried exactly the colours its replay says (87 of 87). So G4 runs, against a same-day A0 arm (prereg §7 registered 7 Nov).
-- [G4, the confirm on all 25 games](3-glassbox/g4-confirm.md) (8 Nov, prereg §7): **ADOPT**, Goose with S5 v2 110 levels vs 101 for the adopted Goose run beside it on 25 games x 3 seeds (12 better, 57 same, 6 worse), no game worse on every seed; untouched tier 14 vs 13. Weak evidence: +9 is about one standard deviation of chance, the same-day A0 came in 11 below A0's 27 Sep runs, and GB ties those (110 vs 112). Outside the dev tier the guide used no LLM output; its gains there sit where its goal hints changed the most moves.
+- [G4, the confirm on all 25 games](3-glassbox/g4-confirm.md) (8 Nov, prereg §7): **ADOPT**, Goose with S5 v2 110 levels vs 101 for the adopted Goose run beside it on 25 games x 3 seeds (12 better, 57 same, 6 worse), no game worse on every seed; untouched tier 14 vs 13. Weak evidence: +9 is about one standard deviation of chance, the same-day A0 came in 11 below A0's 27 Sep runs, and GB ties those (110 vs 112). Outside the dev tier the guide used no LLM output; its gains there sit where its goal hints changed the most moves. No effect of the guide on levels was shown, with or without the LLM's rules: its LLM-free part, tested alone with a registered rule, did not make later levels come sooner ([the carry test](1-goose-upgrades/carry-results.md), 13 Nov: 23 level races against 22).
 - [Time to level: what the guide changes](3-glassbox/time-to-level.md) (10 Nov, exploratory, finished runs re-scored): by action budget nothing shows early (GB against the same-day A0: +1 by 2,000 actions, +2 by 10,000, +6 by 30,000, +9 by 100,000, where two unguided arms differ by 11). Level by level, GB finished levels after the first in fewer actions on 36 against 17 in G4 and 23 against 16 in dev sweep 2; two unguided arms split 24 against 27, and level 1, where nothing is carried, splits evenly. G2's LLM-free arm does as well as the guided one. **This did not repeat** in the registered [carry test](1-goose-upgrades/carry-results.md) of 13 Nov (23 against 22 on new seeds).
 - [The funnel](3-glassbox/funnel.md) (12 Nov, the report's table, from finished runs): of a dev game's changing cases S1 describes 83%, an admitted rule gets 57% and the book gets the whole screen on 28% (pooled book, mean over 8 games); 78%, 40% and 5% on the held-out games. Seeing is not the main loss; writing exact, trusted rules is. Online, rule survival is 92% and what steers Goose is almost all the LLM-free colour rule. Also there: G4's replay check (the replay carries the 66 colours the runs carried, 65 at the same level).
 - The code: [`custom_agents/gb/`](../custom_agents/gb/README.md).
@@ -146,21 +154,22 @@ no rule, no plan or too many wrong predictions. No LLM.
 
 The planner is a groupmate's agent (their E20), run unedited through a small
 bridge (`custom_agents/kp_bridge.py`, `EVAL_KP=1`, off by default). Every run
-is Goose with upgrade screen 3's three upgrades (`SOT`), at 5,000 actions. All
-of it is from 19 to 21 Nov 2026.
+with the planner is Goose with upgrade screen 3's three upgrades (`SOT`), at
+5,000 actions; the four-agent ladder adds the baseline and the adopted Goose.
+All of it is from 19 to 21 Nov 2026.
 
 - [The plan](4-knowledge-planner/kp-plan.md): the method, the decisions, the phases and the test's draft.
 - [Phase 0, three checks before anything was built](4-knowledge-planner/kp-phase0.md): the planner gives its report's numbers on this machine; 180 recordings replay on the engine move for move; and the go/no-go passed: from Goose's own level 1 the planner won ft09 from 20 of 20 recordings and reached level 4 of lp85 from 15 of 15.
 - [The bridge, checked](4-knowledge-planner/kp-bridge-check.md): with `EVAL_KP` unset both standard agents take the same moves as before (1,970 of 1,970 and 1,960 of 1,960 on the CPU). With it on, the bridge makes the planner's own clicks (178 of 178 on ft09, 721 of 721 on lp85). Also the GPU smoke.
 - [Where it works and where it does not](4-knowledge-planner/kp-offline-dev.md) (exploratory, the ten games it may be built on): it reaches ft09 and lp85. On cd82, dc22, m0r0 and vc33 it never starts, because pieces move and the screen leaves the level's slots. One setting was tried and none adopted, so the planner is E20 unmodified.
-- [The dev sweep](4-knowledge-planner/kp-dev-sweep.md) (exploratory): 36 levels against 20 on seven dev games x 2 seeds. +13 is the planner, +3 is chance.
+- [The dev sweep](4-knowledge-planner/kp-dev-sweep.md) (exploratory): 36 levels against 20 on seven dev and seen games (lp85 the seen one) x 2 seeds. +13 is the planner, +3 is chance.
 - [The test, written before its first run](4-knowledge-planner/kp-test.md): `SOT`, `SOT-KP` and `SOT` again on all 25 games x seeds 11 and 12 x 5,000 actions. The planner clears the noise if it is above both baselines and its lead is above the 97.5th percentile of the chance gap.
 - [The test's results](4-knowledge-planner/kp-results.md): **clears the noise**, 62 levels against 44 and 47 (+18 against a bar of 10). ft09 +9 and lp85 +10, the two games the planner was built on; no click on any other game; the 15 held-out games 18 against 17 and 18. A tuned-tier result at 5,000 actions and two seeds. Nothing is adopted.
 - [Four agents at the same budget and on the same seeds](4-knowledge-planner/kp-ladder.md) (20 Nov, exploratory): the baseline Goose 8.5 levels a seed, the adopted Goose 16.0, `SOT` 22.0, `SOT` with the planner 31.0, on 25 games x seeds 11 and 12 x 5,000 actions. With a figure and a table of every game.
 - [An explorer for keyboard games](4-knowledge-planner/kp-explorer.md) (20 Nov, exploratory): the planner does nothing on games played with keys. The groupmate's explorer E21, after Goose's level 1, got 63 levels against Goose's 52 on 35 recordings (cd82 and tu93), never fewer; their planner E22 and explorer E24 lost levels. E21 runs behind a switch, off by default. GPU sweep on the ten dev and seen games: 48 levels against 46. Not adopted.
 - [The explorer's test, written before its first run](4-knowledge-planner/kp-explorer-test.md) (registered 20 Nov): `SOT-KP`, the same with the explorer, and `SOT-KP` again on all 25 games x seeds 16 and 17 x 5,000 actions. Two rules: more levels (the planner's test's rule), and sooner on the levels after the first of the 18 games with keys.
 - [The explorer's test's results](4-knowledge-planner/kp-explorer-results.md): **inside the noise on both rules.** 59 levels against 58 and 57 (+1 against a bar of 9); on the levels after the first of the games with keys it was sooner in 4 level races of 5 (+3 against a bar of 4). The explorer cleared 8 levels, all on cd82 and tu93, where it was chosen. On ten other games with keys, five of them held-out, it entered 14 later levels and cleared none, and Goose cleared none there either. Nothing is adopted.
-- [Nine repairs to the planner and the explorer](4-knowledge-planner/kp-fixes.md) (20-21 Nov, exploratory): where the two tests' recordings show the planner and the explorer stop, and one small repair for each defect, made from outside the groupmate's files (`custom_agents/kp_fixes.py`). On recordings lp85 goes from 4 planned levels to a win from 19 of 19, with ft09 unchanged; the explorer's two repairs add one level in 35 recordings. GPU sweep on the ten dev and seen games: 51 levels against 48, lp85 won in every run.
+- [Nine repairs to the planner and the explorer](4-knowledge-planner/kp-fixes.md) (20-21 Nov, exploratory): where the two tests' recordings show the planner and the explorer stop, and one small repair for each defect, made from outside the groupmate's files (`custom_agents/kp_fixes.py`). On recordings lp85 goes from 4 levels (3 of them planned) to a win from 19 of 19, with ft09 unchanged; the explorer's two repairs add one level in 35 recordings. GPU sweep on the ten dev and seen games: 51 levels against 48, lp85 won in every run.
 - [The repairs' test, written before its first run](4-knowledge-planner/kp-fixes-test.md) (registered 21 Nov): `SOT-KP21`, the same with the repairs, and `SOT-KP21` again on all 25 games x seeds 18 and 19 x 5,000 actions. One rule: more levels.
 - [The repairs' test's results](4-knowledge-planner/kp-fixes-results.md): **the repairs clear the noise.** 67 levels against 59 and 60 (+8 against a bar of 6). Six of the eight are lp85's, which the repaired planner wins at both seeds (8 levels where both controls had 5); the other two are Goose's level 1 on games with keys. The planner made no click outside ft09 and lp85, the explorer's two repairs added no level and cost one (sp80, one seed), and the held-out tiers show nothing (17 against 16 and 16). A narrow pass on one tuned-tier game. Nothing adopted.
 - The code: `custom_agents/kp_bridge.py`, `custom_agents/kp_fixes.py`, `custom_agents/kp_ref/` (the groupmate's files, never edited), `experiments/kp/`, `tools/kp_offline.py`.
@@ -174,9 +183,12 @@ with their cost, and how an idea moves from there into the live code.
 
 ## Notes
 
-- `reports/` holds the three figures of the whole project (`impact_*.png`,
-  with the tables behind them), the progress documents written for the advisor
-  in September, and the scripts that drew each of them.
+- `reports/` holds the four figures of the whole project (`impact_*.png`, a
+  PDF beside each, with the tables behind them), the report's notes
+  (`report-notes.md`), one row per run of the 12 registered online tests, the
+  runs the figures read and A0 run again (`runs.csv`), the
+  progress documents written for the advisor in September, and the scripts
+  that made each of them.
 - `2-llm-history/plan update.docx` is the outside review of 14 Oct 2026 that
   `rulebook-v2.md` answers in its section 10.5. It keeps the name it was given.
 - **Paths inside the history documents are as they were when written.** Until

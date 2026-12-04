@@ -63,6 +63,21 @@ rule: [`upgrade-screen3.md`](upgrade-screen3.md). All 225 runs finished (16 Nov
 
 ### What I would confirm next (not run)
 
+*Added 3 Dec 2026: still not run.* `SOT` was played again at seeds 11 and 12
+in the planner's test (19 Nov), and the adopted Goose at the same seeds in the
+ladder (20 Nov): 44 levels against 32, +12 with a 95% interval over games of
+[+3, +22], 15 better / 31 same / 4 worse (`tools/paired_compare.py --base
+results/kp/ladder/20261120_102540/manifest.tsv:adopted --new
+results/kp/test/20261119_181131/manifest.tsv:SOT --expect 50`). That is
+exploratory and post hoc: no rule was registered for it, and neither run set
+was used to choose `SOT`. [`kp-ladder.md`](../4-knowledge-planner/kp-ladder.md)
+has the paired numbers. No 100,000-action run of `SOT` exists: one takes about
+3 hours with four sharing the GPU, so 25 games x 3 seeds (75 runs, four at a
+time) would take about 56 hours on the GPU. Its gain at the full budget is not
+known. The confirm below would also need its launcher changed first
+(`experiments/goose/screen3.py` is fixed at seed 0), a registration and a
+commit.
+
 **`SOT` against the adopted Goose on new seeds, with `SO` beside it.**
 
 - 25 games x seeds 1, 2, 3 x 5,000 actions, three arms (`base`, `SO`, `SOT`):

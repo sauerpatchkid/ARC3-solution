@@ -220,3 +220,13 @@ Repo files, branch `glassbox` at `c9f59df`:
 - Code read: `custom_agents/action.py`, `upgrades.py`, `return_map.py`, `gb/s5_act.py`, `gb/s0_mask.py`, `gb/core/llm.py`, `run_local.py`.
 
 The connected WSL folder could not be mounted, so raw run outputs under `results/` were not read. Every repo number here is as published in the repo's own write-ups.
+
+## Read again on 3 Dec 2026
+
+*Added 3 Dec 2026.* The outside numbers above are left as they were read on 10 Nov. The pages below were read again on 3 Dec through a web fetch; check them once more before quoting.
+
+- **The official ARC-AGI-3 leaderboard** ([arcprize.org/leaderboard](https://arcprize.org/leaderboard)) scores frontier models on the semi-private set, 55 games ([technical report](https://arxiv.org/html/2603.24621), Table 1), by RHAE ([methodology](https://docs.arcprize.org/methodology)). With the Standard harness (the model keeps its own notes) the best model of each of the three leading providers is Claude Fable 5.2 at 81.2% (listed 9 Nov), GPT-6.2 Astra at 70.3% (17 Nov) and Gemini 4 Carbon at 65.1% (10 Nov). The two read on 10 Nov, GPT-6 Astra 62.7% and Gemini 4 Argon 49.8%, are still listed.
+- **The same board's Provider adapter harness** (the provider's own context handling) has seven entries at 96.4% to 100.0%: GPT-6.2 Astra 100.0%, GPT-6 Astra 99.9%, Gemini 4 Carbon 99.1%, GPT-6.2 Sol 98.2%, Claude Fable 5.2 97.7%, Gemini 4 Argon 97.5%, GPT-6.1 Sol 96.4%. [arcprize.org/results](https://arcprize.org/results) shows these as six rows, one per release (GPT-6.2's Astra and Sol share one), at 96.37% to 100.00%, without naming the harness.
+- **The ARC Prize 2026 Kaggle competition** ([arcprize.org/competitions/2026](https://arcprize.org/competitions/2026/); no internet during evaluation, open-sourced code to be eligible for a prize) closed on 2 Nov. Its results are announced on 4 Dec. The Kaggle 75.56 above was read through a search index, never on Kaggle itself: replace it with the announced results after 4 Dec, or drop it.
+- **Qwen3.8-27B**, the one model behind every LLM result this semester, has no ARC-AGI-3 score on arcprize.org (the leaderboard lists it with a dash in the ARC-AGI-3 columns).
+- **This project's numbers are on neither board.** It measures levels completed on the 25 public games within a fixed budget: 100,000 actions a game over 3 seeds for Goose's upgrades and Glassbox, 5,000 actions over 2 seeds an arm for the Knowledge Planner line. It uses no LLM (Goose, the planner) or the local Qwen3.8-27B (Glassbox). At 100,000 actions RHAE is about 0 for every arm run here, so the two kinds of number are not ranked against each other.

@@ -183,6 +183,45 @@ compare `SOT` with the adopted Goose.
   median, 36 at most. The slowest run was lp85 at seed 12 (698 seconds, 211 of
   them inside the planner).
 
+### On the benchmark's own scale (added 3 Dec 2026; not part of the registered test)
+
+Exploratory. A completed level scores min(115%, (h/a)²), h its human baseline
+(the game's `metadata.json`), a its own actions, resets included; a level not
+completed scores 0. A game scores the mean of its levels weighted by level
+number, capped at the weighted share completed (docs.arcprize.org/methodology;
+the installed `arc_agi` package's `scorecard.py`, whose calculator gives the
+scores below). The technical report's leaderboard protocol also ends a run
+after 5 x h actions on a level (arXiv 2603.24621, section 4.3). It does not say
+how a stopped run is scored; we read it as: that level and every later one are
+not completed, and score 0.
+
+| ft09 level | Cleared by | Human h | Actions a, seeds 11 and 12 | Score |
+|---:|---|---:|---:|---:|
+| 1 | Goose | 43 | 615 and 585 | 0.49% and 0.54% |
+| 2 | the planner | 12 | 23 | 27.22% |
+| 3 | the planner | 23 | 37 | 38.64% |
+| 4 | the planner | 28 | 34 | 67.82% |
+| 5 | the planner | 65 | 47 | 115.00% (the cap: (65/47)² is 191%) |
+| 6 | the planner | 37 | 37 | 100.00% |
+| **The game** | | | | **77.01% at both seeds** |
+
+- **`SOT` on the same seeds:** 0.04% and 0.05% (two levels and one; level 1
+  in 451 and 424 actions).
+- **Under the 5x cut-off all four runs score 0.** Goose's level 1 took 615
+  and 585 actions against a limit of 5 x 43 = 215, so the run ends before the
+  planner plays. Each planned level is inside its limit; levels 2 to 6 took
+  178 actions against 165 for the human baselines.
+- **Caveats.** ft09 is a tuned-tier game, built on with its source code read
+  (Limits, item 1). ARC says public-set scores are not a measure of progress
+  (`analyze_curves.py` has the quote). Its `--human-baselines` RHAE is not this
+  measure: it divides by the actions since the start of the run, with no cap,
+  weights or game score (on levels 2 to 6 it gives 0.0004 to 0.008, where the
+  scores above are 0.27 to 1.15; on level 1 the two agree). The 616 and 586 above
+  are level-up times, which `compute_metrics.py` records one move later.
+
+Command: `uv run python experiments/kp/rhae_table.py` (it also scores lp85 in
+the repairs' test, [`kp-fixes-results.md`](kp-fixes-results.md)).
+
 ### At the level clears
 
 | Game | Clears the planner learned from | Solved board fits the slots | At least one rule consistent | Rule carried in: confirmed again |

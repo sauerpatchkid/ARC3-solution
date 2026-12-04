@@ -22,6 +22,18 @@ never fired.
 | paired (game, seed) wins / ties / losses | — | **23 / 51 / 1** |
 | throughput (act/s, mean) | 140.2 | 139.3 |
 
+*Added 3 Dec 2026:* paired by game and seed with `tools/paired_compare.py`,
+54 → 79 is +25, with a 95% interval over games of [+12, +39] (23 better / 51
+same / 1 worse). The tool was committed on 24 Sep, two days after this page,
+and got its interval on 3 Oct, so this is the first recorded run of it on A0
+against A1, not a rerun of the verdict below. The interval resamples games,
+not runs, so it does not include drift between days (the adopted Goose made
+112 and then 101 levels on the same games and seeds:
+`upgrade-confirm-results.md`).
+Command: `tools/paired_compare.py --base
+results/sweeps/sweep_20260917_224431.manifest:A0 --new
+results/sweeps/sweep_20260917_224431.manifest:A1 --expect 75`.
+
 ## Per game (levels per seed)
 
 | game | A0 | A1 | W/T/L | note |

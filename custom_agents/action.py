@@ -14,10 +14,22 @@ Training:
 - Action head always trained, click head only trained when ACTION6 is selected
 - Experience buffer cleared when score increases (new level)
 
-Sampling:
-- Hierarchical: first sample action type using softmax over action logits
-- If ACTION6 selected, then sample click position using softmax over click logits
+Sampling (_sample_from_combined_output, called from choose_action):
+- One draw over all 4,101 entries (5 actions + 4,096 click cells), not a
+  softmax: an action weighs the sigmoid of its logit, a cell the sigmoid of its
+  click logit divided by 4,096, and the 4,101 weights are normalised to sum
+  to 1. So all clicks together weigh as much as the mean click sigmoid, and a
+  click lands on a cell in proportion to its sigmoid
+- An action the game does not allow weighs 0, and so does every cell when
+  ACTION6 is not allowed
+- If every weight is 0, or any is not a number, the draw is uniform over the
+  allowed entries (each allowed action, and each of the 4,096 cells when
+  ACTION6 is allowed)
 - Stochastic exploration biased toward actions predicted to cause changes
+- Switched-on features may then replace the drawn move, each on its own
+  tagged lines in choose_action, in this order: the upgrades (EVAL_UPGRADES),
+  Glassbox's guide, the return map, and the Knowledge Planner's bridge, which
+  has the last word
 
 This enables more efficient exploration than random, especially for coordinate-based actions.
 """
@@ -406,7 +418,16 @@ class Action(Agent):
         return h.intdigest()
 
     def _train_action_model(self):
-        """Train the action model on collected experiences with hierarchical click selection."""
+        """One optimizer step on 64 stored experiences; nothing until the buffer
+        holds 64. The 64 are drawn uniformly without replacement from the
+        buffer (unique frame + move pairs, each with its label: 1 or 0, and 0.5
+        too under the `attempt` upgrade); with EVAL_TRAIN_RECENT the newest
+        stored moves are in every batch (train_more.py). The loss is binary
+        cross-entropy on the logit of the move each experience took, minus a
+        small bonus for high mean sigmoids over the 5 action outputs
+        (x 0.0001) and the 4,096 click outputs (x 0.00001). choose_action
+        calls this when the action counter is a multiple of train_frequency
+        (5 by default)."""
         if len(self.experience_buffer) < self.batch_size:
             return
         
@@ -431,7 +452,10 @@ class Action(Agent):
         # Forward pass - unified action space
         combined_logits = self.action_model(states)  # (batch, 4101)
         
-        # Single unified loss - only if there's at least one positive reward
+        # The main loss, on every batch (with or without a positive label):
+        # binary cross-entropy between the logit of the move each experience
+        # took (0-4 = ACTION1-5, 5 + cell = a click) and its label. No other
+        # logit gets a gradient from it.
         selected_logits = combined_logits.gather(1, action_indices.unsqueeze(1)).squeeze(1)
         main_loss = F.binary_cross_entropy_with_logits(selected_logits, rewards)
         

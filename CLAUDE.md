@@ -12,20 +12,22 @@ The README, the docs and the folders all follow these four, so keep new work in 
 
 1. **Goose upgrades (no LLM)**: the exploring agent, Goose (a CNN that learns
    online which actions change the screen), and the semester-2 improvements to
-   it. 54 → 79 → 112 levels on 25 games × 3 seeds × 100k.
+   it. 54 → 79 → 101 to 112 levels on 25 games × 3 seeds × 100k (112 on
+   27 Sep; the same code made 101 when run again beside G4 on 7-8 Nov).
    Code: `custom_agents/action.py`, `canon.py`, `return_map.py`, `upgrades.py`,
    `carry.py`, `train_more.py`, `presets.py` (index: `custom_agents/README.md`). Docs:
    `docs/1-goose-upgrades/`.
    Launchers: `legacy/goose_experiments/`.
-2. **Glassbox (current)**: Goose plus a local LLM that writes small rules,
+2. **Glassbox**: Goose plus a local LLM that writes small rules,
    each replay-checked, in separate stages that each fix one problem.
    Code: `custom_agents/gb/` (one file per stage; `gb/README.md` has the
    problem each fixes). Docs: `docs/3-glassbox/`.
 3. **Previously tried methods**: the judge, the Coach, Rulebook v1 and v2. All
    stopped at their gates. Docs: `docs/2-llm-history/`. Code: frozen in `legacy/`.
-4. **Future methods**: ideas that are not built. `future/README.md` has this
-   week's list, the nine ideas of the 10 Nov review
-   (`future/improvement-lists-2026-11-10.md`) and the small fixes still open.
+4. **Future methods**: ideas that are not built. `future/README.md` has the
+   closed list of the week to 17 Nov, the nine ideas of the 10 Nov review
+   (`future/improvement-lists-2026-11-10.md`), what the planner's tests left
+   open (19 Nov) and the small fixes still open.
    An idea is built in its real home (`custom_agents/` or `custom_agents/gb/`),
    off by default behind its own flag; its write-up goes to `docs/` once it has
    a result.
@@ -40,7 +42,9 @@ first. With it came their explorer for games with keys (E21, behind a switch)
 and nine repairs to both, made from outside their files. No LLM. Of its three
 registered tests at 5,000 actions, the planner's and the repairs' cleared the
 noise (62 levels against 44 and 47; 67 against 59 and 60), with all of the
-gain on ft09 and lp85, and the explorer's stayed inside it. Nothing is
+planner's gain on ft09 and lp85 and six of the repairs' eight levels on lp85
+(the other two are Goose's level 1, chance), and the explorer's stayed
+inside it. Nothing is
 adopted. Code: `custom_agents/kp_bridge.py`, `custom_agents/kp_fixes.py`,
 `custom_agents/kp_ref/` (never edited), `experiments/kp/`,
 `tools/kp_offline.py`. Docs: `docs/4-knowledge-planner/`. Whether it becomes a
@@ -78,7 +82,7 @@ deliberately far behind; do not merge or open a PR into it unless asked.
 | `--agent` | What it is |
 |---|---|
 | `goose` | Semester-1 baseline. Defaults unchanged, so teammates' comparisons hold |
-| `mb_gated_att` | **The adopted Goose, A0** (28 Sep): `EVAL_LABEL=novel EVAL_RETURN_MAP=1 EVAL_UPGRADES=bars,map_gated,attempt`, fixed in `presets.py`. 112 vs 79 levels |
+| `mb_gated_att` | **The adopted Goose, A0** (28 Sep): `EVAL_LABEL=novel EVAL_RETURN_MAP=1 EVAL_UPGRADES=bars,map_gated,attempt`, fixed in `presets.py`. 112 vs 79 levels (101 when run again, 7-8 Nov) |
 | `random` | Matched uniform-random floor, for uplift ratios |
 
 A preset name means the same thing forever: a new adopted configuration gets a
@@ -110,7 +114,9 @@ uv run python experiments/kp/explorer_probe.py         # the groupmate's keyboar
 FIX=1 uv run python experiments/kp/kp_test.py status   # the repairs' dev sweep (20 Nov, the ten dev and seen games); FIXTEST=1 = the repairs' registered test: also plan | start | verdict
 uv run python tools/kp_offline.py takeover --stand-in --config experiments/kp/kp_fix.toml --games <a,b> --out <folder>   # the repairs on recordings (CPU); --from-start = the explorer alone
 uv run python experiments/kp/ladder_chart.py --series "Name=<manifest>:<arm>" ... --out <path>   # one figure of several agents at 5,000 actions; sweep_table.py = the tables
-uv run python docs/reports/make_impact_charts.py       # the three figures of the whole project (docs/reports/impact_*.png), from finished runs (CPU)
+uv run python docs/reports/make_impact_charts.py       # the four figures of the whole project (docs/reports/impact_*.png, a PDF beside each), from finished runs (CPU)
+uv run python docs/reports/make_runs_table.py          # docs/reports/runs.csv: one row per run of the 12 registered online tests, the figures' screen 3 and ladder, and A0 run again, with level-up actions (CPU)
+uv run python experiments/kp/rhae_table.py             # the planner's levels on the benchmark's own scale (RHAE, the official scorer), from recordings (CPU)
 uv run python -m pytest tests -q              # live tests (~85 s)
 uv run python -m pytest legacy/rulebook/tests -q   # frozen Rulebook tests (~40 s)
 make gb-config                                # Glassbox's settings and their hashes
@@ -118,7 +124,11 @@ make gb-config                                # Glassbox's settings and their ha
 
 **Did a change alter the agent?** GPU runs cannot say (see caveats). Record
 2,000 moves on the CPU before and after and compare move for move, for both
-`goose` and `mb_gated_att` (~20 min each run, so ask Matt first):
+`goose` and `mb_gated_att` (~20 min each run, so ask Matt first). For an edit
+that touches only docstrings and comments, Matt accepted on 3 Dec a proof in
+its place, for `action.py`'s sampling docstring: the module's AST with every
+docstring removed equals HEAD's (comments are not in the AST). Ask again for
+the next one:
 
 ```bash
 uv run python tools/cpu_check.py run --out /tmp/chk/before --game ft09
@@ -154,11 +164,14 @@ with a pointer to its git tag: `EVAL_MASK_TRIED` and the upgrades `graded`,
 ## Where things stand (3 Dec 2026)
 
 - **Goose upgrades: done.** `mb_gated_att` was adopted on 28 Sep (112
-  levels). The carry upgrade failed its test (13 Nov) and upgrade screen 3
-  (17 Nov) was exploratory: neither is adopted.
+  levels; 101 when the same code was run again on 7-8 Nov). The carry upgrade
+  failed its test (13 Nov) and upgrade screen 3 (17 Nov) was exploratory:
+  neither is adopted.
 - **Previously tried methods: closed** (Coach NO-GO; Rulebook v1 FAIL, 2 of 8;
   Rulebook v2 closed after CP1: FAIL 2 of 8, 0.0% wrong at T1).
-- **Glassbox: every gate is run**, and G4 adopted it on weak evidence.
+- **Glassbox: every gate is run.** G4 passed its registered rule inside the
+  noise (110 vs 101), and no effect of the guide on levels was shown, with or
+  without the LLM's rules (the carry test, 13 Nov).
 - **Knowledge Planner (19-21 Nov): three registered tests at 5,000 actions.**
   The planner's cleared the noise (62 levels against 44 and 47), the
   explorer's stayed inside it (59 against 58 and 57), the repairs' cleared it
@@ -166,10 +179,18 @@ with a pointer to its git tag: `EVAL_MASK_TRIED` and the upgrades `graded`,
   adopted.
 - **3 Dec: everything is on `glassbox`.** The three branches of 16-21 Nov
   were merged into it by fast-forward ("Now").
+- **3 Dec: a review of 16 proposed report changes** was checked item by item
+  and its text and CPU parts were done, committed and pushed (Matt, 3 Dec:
+  "accept the AST proof, then commit and push"): the report's notes
+  (`docs/reports/report-notes.md`, whose section 1 lists every item and what
+  still waits on Matt), a figure split by tier, one row per run in git, the
+  planner's levels on the benchmark's own scale, dated lines on the history
+  pages, and `action.py`'s sampling docstring ("Now").
 - **Next: the report** (final Mon 7 Dec).
 
 The history is in `docs/`; this section holds only what a new session needs.
-The whole project in three figures: `docs/reports/impact_*.png`.
+The whole project in four figures: `docs/reports/impact_*.png` (a PDF beside
+each); the text and tables the report takes: `docs/reports/report-notes.md`.
 
 ### Glassbox's results
 
@@ -192,7 +213,7 @@ the running log is plan §7.4 (`docs/3-glassbox/glassbox-plan.md`).
 | G3 (6) | 2-3 Nov | **FAIL** | 0 of 792 template tries adopted on the 8 A/B-offline games; GB there: mean cell coverage 13.8% (G1 on dev 32.0%), 46% of answers out of room | `g3-templates.md` |
 | S5 v2 check | 3 Nov | exploratory | with the agent's mask, v2 carries the counterfactual's colours on all 10 recordings | `s5-v2.md` |
 | Dev sweep 2 (7a) | 4-5 Nov | **PASS** | GB 72 vs a same-day A0's 67 on 8 dev games x seeds 3-6 (6 / 24 / 2); ~1.6 SD | `dev-sweep-2.md` |
-| **G4 (7)** | 7-8 Nov | **ADOPT** | GB 110 vs a same-day A0's 101 on 25 games x seeds 0-2 (12 / 57 / 6), no game worse on all 3 seeds | `g4-confirm.md` |
+| **G4 (7)** | 7-8 Nov | **ADOPT** (its registered rule; inside the noise) | GB 110 vs a same-day A0's 101 on 25 games x seeds 0-2 (12 / 57 / 6), no game worse on all 3 seeds | `g4-confirm.md` |
 | Time to level | 10 Nov | exploratory | finished runs re-scored: by budget GB leads the same-day A0 by +1 / +2 / +6 / +9 at 2k / 10k / 30k / 100k (two unguided arms differ by 11 at 100k); level by level, GB finished levels 2 and up in fewer actions on 36 vs 17 in G4 and 23 vs 16 in dev sweep 2 (unguided vs unguided 24 vs 27; level 1 23 vs 28); G2's LLM-free arm 14 vs 7, as the guided one. **Did not repeat** in the registered carry test (13 Nov: 23 vs 22) | `time-to-level.md` |
 | The funnel, and G4's replay | 12 Nov | report table | mean over 8 games, share of a level's changing cases: S1 describes 83%, an admitted rule gets 57%, the book gets the whole screen on 28% (pooled book, dev); 78% / 40% / 5% on the held-out games; rule survival online 92%; G4's replay carries the 66 colours the runs carried, 65 at the same level | `funnel.md` |
 
@@ -265,8 +286,9 @@ uninformative) and the frontier showcase (only if the buffer allows).
 
 ### Now (3 Dec)
 
-The newest work is the Knowledge Planner line of 19-21 Nov. Every run in it is
-Goose with upgrade screen 3's three upgrades (`SOT`) at 5,000 actions. **None
+The newest work is the Knowledge Planner line of 19-21 Nov. Every run with the
+planner is Goose with upgrade screen 3's three upgrades (`SOT`) at 5,000
+actions (the four-agent ladder adds the baseline and the adopted Goose). **None
 of it is adopted and there is no preset.** Each page (in
 `docs/4-knowledge-planner/` unless a folder is given) has its run folder, its
 commit and its settings hash; run folders are under `results/`.
@@ -279,9 +301,10 @@ commit and its settings hash; run folders are under `results/`.
 | Four agents on the same seeds | 20 Nov | exploratory: the baseline 8.5 levels a seed, the adopted Goose 16.0, `SOT` 22.0, `SOT-KP` 31.0 | `kp-ladder.md` | `kp/ladder/20261120_102540/` |
 | The explorer (the groupmate's E21) on the later levels of games with keys | 20 Nov | exploratory: from 35 recordings 63 levels against Goose's 52, never fewer (cd82, tu93); dev sweep 48 against 46 | `kp-explorer.md` | `kp/dev_e21/20261120_112115/` |
 | **The explorer's registered test** | 20 Nov | **inside the noise on both rules:** `SOT-KP21` 59 levels against 58 and 57 (+1 against a bar of 9); level races +3 against a bar of 4. Its 8 levels are all cd82's and tu93's | `kp-explorer-test.md`, `kp-explorer-results.md` | `kp/test_e21/20261120_134836/` |
-| Nine repairs to the planner and the explorer | 20-21 Nov | exploratory: from recordings lp85 goes from 4 planned levels to a win from 19 of 19, with ft09 the same; the explorer's two repairs add one level in 35 recordings; dev sweep 51 against 48 | `kp-fixes.md` | `kp/fixes/`, `kp/dev_fix/20261120_231444/` |
+| Nine repairs to the planner and the explorer | 20-21 Nov | exploratory: from recordings lp85 goes from 4 levels (3 of them planned) to a win from 19 of 19, with ft09 the same; the explorer's two repairs add one level in 35 recordings; dev sweep 51 against 48 | `kp-fixes.md` | `kp/fixes/`, `kp/dev_fix/20261120_231444/` |
 | **The repairs' registered test** | 21 Nov | **clears the noise:** `SOT-KP21F` 67 levels against 59 and 60 (+8 against a bar of 6) on 25 games x seeds 18, 19. +6 is lp85, won at both seeds; +2 is Goose's level 1, which is chance; the held-out tiers 17 against 16 and 16. A narrow pass on one tuned-tier game | `kp-fixes-test.md`, `kp-fixes-results.md` | `kp/test_fix/20261121_003919/` |
 | Three figures of the whole project | 21 Nov | drawn from the finished runs above and the 100,000-action runs: no new run | `docs/reports/` (`make_impact_charts.py`) | |
+| A review of 16 proposed report changes | 3 Dec | all 16 worth doing, 9 with changes; done here, committed and pushed on 3 Dec: the report's notes, a fourth figure (the 10 dev and seen games against the 15 held out), one row per run in git, the planner's levels scored by the official RHAE scorer, dated lines on the history pages (September's intervals, `SOT` paired on seeds 11-12: +12 [+3, +22], exploratory), the maps' wording ("101 to 112", G4 inside the noise, credits), `action.py`'s sampling docstring. No new GPU run | `docs/reports/report-notes.md` (section 1: every item and its state) | |
 
 **Branches.** `glassbox` holds everything again. On 3 Dec the stack
 `goose-screen3`, `kp`, `kp-fixes` (each cut from the tip of the one before)
@@ -359,6 +382,17 @@ run, before any commit or push, and on any miss or surprise.
 4. Whether the explorer's switch stays in the code (off by default).
 5. The planner's Phase 5 (an LLM proposes goal rules) and Phase 6 (a clean
    port): pages in `future/README.md`, not built.
+6. From the 3 Dec review (`docs/reports/report-notes.md`, section 1): ask the
+   groupmate whether their five files in `custom_agents/kp_ref/` may stay in
+   the public repo (E18-E20 and the knowledge bank since 19 Nov, E21 since
+   20 Nov) and how to name them; where
+   the backup of `results/` goes (26 GB; this PC has one physical disk, and D:
+   holds the WSL disk image, so it needs a USB drive or the cloud); whether
+   Glassbox's book `pool_g0b_g1` goes into git (the 16 files the guide reads,
+   4.9 MB) or is only registered where it is; a tag for the commit the report
+   cites, and GitHub's default branch (`main` itself stays untouched);
+   `SOT`'s registered confirm (item 3); the Kaggle row of the outside numbers
+   after 4 Dec; the wording of G4 (a draft is in the notes' section 3).
 
 **Older items, still true:** the list of the week to 17 Nov is closed, every
 item done or on hold (`future/README.md`); "LLM plays first, Goose takes over"
@@ -373,7 +407,8 @@ text itself is in `git show 6812424:CLAUDE.md`.
 ### Open, known limits
 
 - **Still OPEN, Matt's:** how the report words G4 now that the carry test
-  failed; the `glassbox` preset (G4 adopted GB; its book lives under
+  failed (a draft that keeps the registered verdict is in
+  `docs/reports/report-notes.md`, section 3); the `glassbox` preset (G4 adopted GB; its book lives under
   `results/`, outside git); the instructor's OK for the "LLM plays first" pilot, and
   which model it uses (on hold); confirm "explained" as the perception number; plan §10
   (a) (advisor and the 30 Oct draft) and (b) (teammates' modules in S5).
@@ -387,7 +422,8 @@ text itself is in `git show 6812424:CLAUDE.md`.
   (dc22's check; fixed in v2). The agent's own mask (`canon.py`, the bars
   upgrade) still lacks bars' last cells; only S5 completes them. S0's mask misses a bar that changes 3 cells a move (tu93 L4;
   `gridtools.tick_cells` too); a mask kept across levels covers it.
-- **Frontier models:** everything so far is the local model (Qwen3.8-27B). The
+- **Frontier models:** none so far. Every LLM result this semester used the
+  local Qwen3.8-27B; semester 1's used smaller local Qwen models. The
   plan's only frontier use, an optional showcase (plan §6.5), was cut (prereg
   §10 is not used). A hosted model for the "LLM plays first" pilot would be new: Matt's
   decision, with the instructor.
@@ -471,8 +507,13 @@ together.
 - `novelty_late_per_1k`: new canonical states per 1k actions over the final
   10%; the stall detector. Baseline medians: tu93 0.0, dc22 2.4, ls20 7.4,
   g50t 9.9, ft09 955.
-- Levels vs. budget, AULC, RHAE: `analyze_curves.py`. Always report AULC next to
-  its `T_max`. At 100k actions RHAE is ~0 for every arm, so levels stay primary.
+- Levels vs. budget, AULC: `analyze_curves.py`. Always report AULC next to
+  its `T_max`. Its `--human-baselines` RHAE is NOT the benchmark's: it divides
+  by the actions since the run's start, not the level's own, with no cap and no
+  level weights (found 3 Dec). The benchmark's RHAE (the `arc_agi` package's
+  scorer: per level min(115%, (h/a)^2), weighted by level number) is
+  `experiments/kp/rhae_table.py`. Levels stay primary: at 100k actions a
+  Goose level takes thousands of actions, so RHAE is near 0 for every arm.
 - Uplift: game-dependent metrics need the matched random floor (`make random`).
 - Verdict rules (`paired_compare.py --rule`): `adopt` (levels >=, wins >
   losses), `dev` (levels >=, wins >= losses), `confirm` (levels strictly more,
@@ -488,17 +529,34 @@ to any actions-to-level median.
 - **The rotating-ticker detector misses most tickers** (found 2026-09-04, NOT
   fixed in the scorer: changing it moves every published number, an advisor
   decision). ft09, ls20, ar25, lp85, dc22 and g50t are scored with an EMPTY
-  decorative mask; on ft09 that inflates `unique_states_per_action` ~1.4x. The
+  decorative mask; on ft09 that inflates `unique_states_per_action` ~1.4x
+  (measured on ft09 only; levels are not affected: they come from the engine's
+  level counter). The
   agent's `bars` upgrade and the rule evidence mask use the component-level fix
   (`gridtools.tick_cells`); the published scorer does not.
-- **Runs are not reproducible past the first training step** on the GPU
-  (identical for ~300 actions, then CUDA kernels diverge). **Never claim a
+- **Runs are not reproducible** on the GPU: two runs with the same seed
+  first differ anywhere from the first moves to a few thousand actions
+  (upgrade screen 3's 25 same-seed pairs: median action 482, 7 before action
+  300; sb26 at action 2). **Never claim a
   byte-identical comparison between two arms**; compare distributions across
   seeds. CPU runs ARE reproducible (`cpu_check.py`).
 - **Recordings changed on 2026-10-06.** Before, the move that ended an attempt
   was not recorded; after, it is (`game_over=1`). The 75 A0 reference runs are
   the old kind (median run recorded 98% of its actions, tu93 88%). Levels are
-  unaffected; per-action rates are not strictly comparable across the change.
+  unaffected by this change; per-action rates are not strictly comparable
+  across it.
+- **September's won runs are one level short.** A run's final move is never
+  recorded, and runs before 3 Oct have no `run_end.json`, the engine's own
+  level count that `compute_metrics.py` adds since then (`b7f40e9`). So a
+  level finished on the final move, a won game's last level, is missing from
+  them. Eleven September runs won lp85 and count 7 of its 8 levels (their logs
+  say WIN): one in each of 54, 79 and 112 (Plan B's A0 seed 0 and A1 seed 2,
+  the 27 Sep adopted Goose's seed 1), six in Plan B's dev sweep and two A4 runs
+  of the return map's dev test (its 45 is 47). Which runs it hit was found on
+  3 Dec (`docs/reports/make_runs_table.py`'s docstring). The published totals
+  stay as recorded: no verdict and no better / same / worse count changes,
+  but the 27 Sep total's gaps to the 7-8 Nov runs grow by one (113 against
+  101 and 110), and 79 → 101 shrinks by one (80 against 101: +21).
 - **The adopted agent's walk-back bandit** credits a new level's first attempt
   to whichever arm was active before the level-up (noted in `upgrades.py`). Left
   as confirmed; changing it needs its own test.
