@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Start the Stage A rule-finding run DETACHED (its own session), so it survives
-# this terminal, the Claude Code window closing and a dropped connection.
+# this terminal closing and a dropped connection.
 # It cannot survive `wsl --shutdown` or the machine sleeping: those stop the
 # whole VM, which is what killed the 2026-09-11 attempt 90 seconds in.
 #

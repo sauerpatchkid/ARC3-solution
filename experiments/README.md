@@ -8,7 +8,7 @@ first two upgrade screens, the confirm) are in `legacy/goose_experiments/`.
 
 Every launcher here starts detached, can be paused and resumed, and prints its
 plan before it runs anything. **Ask before a GPU run or any run over 30
-minutes** (`CLAUDE.md`).
+minutes.**
 
 ## `goose/`: Goose upgrades
 

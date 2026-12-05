@@ -51,7 +51,7 @@ import manifest as _manifest  # noqa: E402
 
 try:
     from arc_agi.scorecard import EnvironmentScoreCalculator  # noqa: E402  (the benchmark's own scorer)
-except ImportError:      # the arc-agi package is installed apart from requirements.txt (CLAUDE.md)
+except ImportError:      # the arc-agi package is installed apart from requirements.txt
     sys.exit("rhae_table.py needs the arc-agi package, which holds the benchmark's scorer (pip install arc-agi)")
 
 DEFAULT_RUNS = ("results/kp/test/20261119_181131/manifest.tsv:ft09:SOT-KP,SOT",

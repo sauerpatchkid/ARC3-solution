@@ -106,7 +106,7 @@ Found while reading the code on 10 Nov. None changes what an agent does.
 | Fix | Status |
 |---|---|
 | Root README rebuilt around the four parts; `custom_agents/README.md` added; this folder added | done 10 Nov |
-| CLAUDE.md's status section cut to tables that link to the write-ups | done 10 Nov |
+| The status notes cut to tables that link to the write-ups | done 10 Nov |
 | Glassbox's README and `gb/__init__.py` listed `h2_schedule.py`, which was never built | done 10 Nov |
 | `glassbox.toml`: the 35 settings no code reads are now labelled `[unread]` (comments only: the config hash is unchanged) | done 10 Nov |
 | `make local` ignored `AGENT` (it always ran `goose`); `make metrics` labelled every row `goose` | done 10 Nov |

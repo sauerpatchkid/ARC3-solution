@@ -15,7 +15,7 @@ label-diag:
 # ---------------------------------------------------------------------------
 # Arm sweeps: games x seeds x arms (A0 change label, A1 novelty label, A4
 # novelty label + return map), DETACHED with setsid so they survive this
-# terminal or the Claude window closing (not `wsl --shutdown` or the machine
+# terminal closing (not `wsl --shutdown` or the machine
 # sleeping). DRY_RUN=1 prints the plan and ETA without running anything.
 # RESUME=<manifest> skips the (game, seed, arm) runs already in it. They share
 # one log and the planb-status / planb-pause / planb-stop targets below.

@@ -115,7 +115,7 @@ rules:
 	cd $(ROOT) && HF_HUB_OFFLINE=1 .venv-llm/bin/python -m legacy.llm_track.rule_writer
 
 # Stage A detached, for an overnight run: its own session, so closing this
-# window (or Claude Code) does not kill it. Only `wsl --shutdown` or the machine
+# window does not kill it. Only `wsl --shutdown` or the machine
 # sleeping can - both stop the whole VM.
 rules-overnight:
 	cd $(ROOT) && bash legacy/llm_track/rules_overnight.sh start

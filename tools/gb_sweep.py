@@ -26,7 +26,7 @@ never re-run. The rows for exactly the games and seeds asked are copied into
 EVAL_GB or EVAL_GB_BOOK.
 
 Runs go 4 at a time by default (the GPU is shared: 4 runs total ~162 act/s against
-140 for one; CLAUDE.md). Each run gets its own results folder
+140 for one). Each run gets its own results folder
 (<run>/online/runs/<arm>/<game>_s<seed>/), is scored by compute_metrics.py and
 appended to <run>/online/manifest.tsv as soon as it finishes, so a pause or crash
 loses only the runs in progress (--resume continues).

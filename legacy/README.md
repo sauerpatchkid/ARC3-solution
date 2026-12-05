@@ -9,7 +9,7 @@ The folders follow the project's story. The write-ups for each step are in
 
 | Folder | What it is | Outcome | Write-ups |
 |---|---|---|---|
-| `semester1/` | the original API-path scripts (suite runner, summarizer, game probe, 25-game sweep) and the cleanup handoff | superseded by `run_local.py`, `sweep.sh` and the frozen benchmark. The raw July runs behind `suite_summary_api.csv` were deleted on 10 Nov 2026 (`results/DELETED_2026-11-10.md`); the hosted-API recordings are still in `results/recordings/` | — |
+| `semester1/` | the original API-path scripts (suite runner, summarizer, game probe, 25-game sweep) | superseded by `run_local.py`, `sweep.sh` and the frozen benchmark. The raw July runs behind `suite_summary_api.csv` were deleted on 10 Nov 2026 (`results/DELETED_2026-11-10.md`); the hosted-API recordings are still in `results/recordings/` | — |
 | `llm_track/` | semester-1 LLM work: pairwise judge, heuristic writer, first rule finder | all NO-GO or unfinished | its own `README.md` |
 | `goose_experiments/` | launchers for the semester-2 **Goose upgrades**: Plan B, Option 1, two upgrade screens and the upgrade confirm | adopted `mb_gated_att`, 54 → 79 → 112 levels (the agent code itself is live, in `custom_agents/`) | `docs/1-goose-upgrades/` |
 | `coach_track/` | the **Coach**: an LLM suggests what to try when Goose stalls | NO-GO, at chance (21 hits vs 21.2 expected) | `docs/2-llm-history/` |

@@ -15,7 +15,7 @@ Outcome, in one line each:
   (`results/legacy_llm/rules/stageA/run.log`) and was not restarted. No result.
 
 Still reusable from here: `tickers.py` (component-level ticker detector, see
-CLAUDE.md caveats), `corpus.py` (shard iteration), the vLLM serving notes
+the repo's measurement caveats), `corpus.py` (shard iteration), the vLLM serving notes
 below, and the `.venv-llm` environment and cached Qwen models on this machine.
 The paths in this README and Makefile were rewritten to the new location
 (`make -C legacy/llm_track help`, `python -m legacy.llm_track.<module>`), so
@@ -91,7 +91,7 @@ make -C legacy/llm_track rules-status    # how far the detached run has got
 ```
 
 A long run must be started detached (`rules-overnight`): anything started from a
-terminal or the Claude Code window dies with it. Nothing survives
+terminal window dies with it. Nothing survives
 `wsl --shutdown` or the machine sleeping - both stop the whole VM, which killed
 the first overnight attempt 90 seconds in (2026-09-11).
 

@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """cpu_check.py - the "off path" check: did a code change leave the agent's moves alone?
 
-Runs are not reproducible on the GPU past the first training step (CLAUDE.md,
-"Known measurement caveats"), so a change that should not alter behaviour is
+Runs are not reproducible on the GPU (docs/usage.md, "Measurement caveats"), so a change that should not alter behaviour is
 checked on the CPU, where they are: record a short run before the change and
 one after it, then compare the two move for move.
 

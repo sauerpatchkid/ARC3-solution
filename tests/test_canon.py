@@ -14,7 +14,7 @@ from metrics_common import find_indicator_cells
 # and one decoration - either a blinking cell (fixed ticker) or a 60-cell
 # rotating bar (rotating ticker). Modelled separately on purpose: the shared
 # detector only sees a rotating ticker when it ticks ALONE (<=2 cells changed
-# in the whole transition), which is the known caveat in CLAUDE.md.
+# in the whole transition), which is a known caveat (docs/usage.md).
 # --------------------------------------------------------------------------
 
 
@@ -83,7 +83,7 @@ def test_rotating_ticker_masked_object_not():
     assert c.key(frames[299]) != c.key(frames[301]), "moving the object does"
 
 
-@pytest.mark.xfail(strict=True, reason="known caveat (CLAUDE.md): the rotating-"
+@pytest.mark.xfail(strict=True, reason="known caveat (docs/usage.md): the rotating-"
                    "ticker detector needs the ticker to tick alone; a bar that "
                    "always co-occurs with a blink is invisible to it")
 def test_rotating_ticker_with_co_occurring_blink():

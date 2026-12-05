@@ -1,6 +1,6 @@
 # ARC3-solution: where it stands and what to try next
 
-10 Nov 2026 · prepared by Claude for Matt · editable copy: https://claude.ai/artifact/Chx4zaap9A4kua9EhcythY
+10 Nov 2026
 
 ## Bottom line
 
@@ -67,7 +67,7 @@ Four readings of these tables:
 - **Model strength is the largest single factor.** The Duck harness went from 1.21% to 27.89% when the 27B was replaced by Flash-Next and the harness was tuned. Rodionov found every variant improves with a stronger model, often by more than the variants differ. The Standard-harness leaderboard went from under 1% in March to 81.2% in November.
 - **For a 27B-class model, imposed structure does not help.** [ARC Prize's Milestone 1 notes](https://arcprize.org/blog/arc-prize-2026-milestone-1) report that hand-built tools hurt the Duck's 27B. Franzen's best change in that area was switching the structured world model off. [Another team](https://github.com/pcurran100/arc-agi-3) built "a 27B writes a verified world model" and scored the same as its no-LLM explorer, because 34 of 45 answers were truncated or degenerate. That is our overrun problem (35% to 46% of answers), found independently.
 - **Exact transition match is not what limits even strong models.** Tycho's automatic repair made models that match recorded transitions better and scored lower (83.07 vs 88.49). With no world model at all it scored 79.07. Its authors conclude that matching transitions does not show the objective was found.
-- **The two settings measure different things.** Under RHAE an explorer scores near zero: 0.1% to 0.3% on Kaggle, and about 0 for every arm of ours (CLAUDE.md). Under levels at 100,000 actions an explorer is strong: A0 completes about 37 of 183 levels per seed, where a no-LLM graph agent scored under RHAE completes 9 to 10 ([same team](https://github.com/pcurran100/arc-agi-3)). So "LLM agents beat explorers a hundredfold" and "our LLM adds nothing to the explorer" are both true.
+- **The two settings measure different things.** Under RHAE an explorer scores near zero: 0.1% to 0.3% on Kaggle, and about 0 for every arm of ours. Under levels at 100,000 actions an explorer is strong: A0 completes about 37 of 183 levels per seed, where a no-LLM graph agent scored under RHAE completes 9 to 10 ([same team](https://github.com/pcurran100/arc-agi-3)). So "LLM agents beat explorers a hundredfold" and "our LLM adds nothing to the explorer" are both true.
 
 How context is kept also moves scores a lot: [GPT-6 Astra](https://arcprize.org/blog/astra) scores 62.7% with the Standard harness and 99.9% with its provider's own context handling.
 
@@ -214,7 +214,7 @@ Outside sources, all read on 10 Nov 2026:
 
 Repo files, branch `glassbox` at `c9f59df`:
 
-- Status and limits: `CLAUDE.md`, `docs/README.md`.
+- Status and limits: `docs/README.md`.
 - Explorer results: `docs/1-goose-upgrades/` (Plan B, return map, upgrade screens and confirm); per-game levels from project doc `claude/project-review-2026-10-13.md`, Appendix B.
 - Glassbox results: `docs/3-glassbox/` (`g1-offline-rules.md`, `g2-online.md`, `g3-templates.md`, `carry-later-levels.md`, `g4-confirm.md`, `glassbox-plan.md`).
 - Code read: `custom_agents/action.py`, `upgrades.py`, `return_map.py`, `gb/s5_act.py`, `gb/s0_mask.py`, `gb/core/llm.py`, `run_local.py`.

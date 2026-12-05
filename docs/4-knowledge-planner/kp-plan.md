@@ -27,9 +27,8 @@ Matt, 19 Nov: every run is at most 5,000 actions, on all the games, with 2 seeds
 
 ## How to use this file
 
-- **Claude Code:** read `CLAUDE.md` first; its rules apply to everything here (section 12 lists the ones that bite). Do the phases of section 5 in order. Every phase ends in a **STOP**: show Matt the output named there and wait.
+- The repo's rules apply to everything here (section 12 lists the ones that bite). Do the phases of section 5 in order. Every phase ends in a **STOP**: show Matt the output named there and wait.
 - **Never start a GPU run, or any run over 30 minutes, without asking Matt.** Commit and push only when asked.
-- A first message that works: "Read `CLAUDE.md` and `docs/4-knowledge-planner/kp-plan.md`. Do Phase 0 and stop at STOP 0."
 - Numbers marked *expected* are predictions. Everything else is quoted from the report, the four source files, the repo, or a source in Appendix E.
 - The four source files from the groupmate (`e18_knowledge_planner.py`, `e19_adaptive_planner.py`, `e20_learned_knowledge.py`, `knowledge_bank.py`) are needed in Phase 0. Appendix C has their hashes.
 

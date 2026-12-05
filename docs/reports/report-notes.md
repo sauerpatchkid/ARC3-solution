@@ -26,7 +26,7 @@ by one run of each game. "Better / same / worse" counts (game, seed) pairs.
 
 An outside review proposed 16 changes before the report. Each was checked
 against the repo by two separate passes (its facts recomputed from the runs,
-its merit judged against CLAUDE.md's rules). All 16 are worth doing; 9 needed
+its merit judged against the repo's rules). All 16 are worth doing; 9 needed
 a change first (1, 2, 4, 5, 6, 7, 10, 13 and 16), and the others gained a
 detail (3, 8, 9, 11, 12, 14, 15). The changes are folded in below. "Done"
 means done, committed and pushed on 3 Dec at Matt's word. Most of it was
@@ -35,7 +35,7 @@ short CPU run.
 
 | # | The proposal | What the check changed | State on 3 Dec |
 |---|---|---|---|
-| 1 | Give the adopted Goose as 101 to 112 | 54 and 79 are one sweep, so only 79 → 112 lacked a same-day control; 101 still passes the same rule against 79 (+22 [+1, +46]); "checked move for move" means each code change, on the CPU | Done: README, CLAUDE.md, docs/README.md, custom_agents/README.md, the adoption page |
+| 1 | Give the adopted Goose as 101 to 112 | 54 and 79 are one sweep, so only 79 → 112 lacked a same-day control; 101 still passes the same rule against 79 (+22 [+1, +46]); "checked move for move" means each code change, on the CPU | Done: the README, the docs map, custom_agents/README.md, the adoption page |
 | 2 | Word Glassbox as a null result, with the funnel as diagnosis | Keep the registered verdict ("passed its rule"); say no effect of the *guide* was shown, with or without the LLM's rules | Done as a proposed sentence (section 3); the wording is Matt's to confirm |
 | 3 | The planner as a tuned-tier demonstration, and its credit | The repo already framed it so; credit splits three ways | Done (section 3, README); naming waits on the groupmate |
 | 4 | Say what "held out" means for each result | The 10 games never in a Goose dev sweep or screen are not held out (their recordings shaped `bars` and the novelty label); "the explorer" means E21 here, so "Goose's upgrades" | Done (section 4, README, the tier figure) |
@@ -50,7 +50,7 @@ short CPU run.
 | 13 | Put the numbers in git; back up `results/` | The book needs 16 files (4.9 MB), not the whole folder (189 MB); this PC has one physical disk (D: holds the WSL disk image), so a copy there is not a backup | Done: `runs.csv` (1,488 runs: the 12 registered online tests, the 2 exploratory sets the figures read, and A0 run again). The backup, and the book in git or registered, are Matt's |
 | 14 | Credit the origin; check the groupmate's files | The files match the groupmate's hand-in byte for byte; no licence is added | Done: README section 9, section 11 here. Asking the groupmate is Matt's |
 | 15 | Three places where text and code disagree | `action.py` had two more stale texts, and a test forbids the letters "kp" outside tagged lines; ls20's note lives in `benchmark.py`, which stays untouched | Done: the docstrings (no code token changed, checked by comparing the AST), a README note on the protocols, "current" dropped. Matt accepted the AST proof in place of `cpu_check` (3 Dec) |
-| 16 | Run the `SOT` confirm (one night of GPU) | Its gain already repeated at seeds 11-12 (exploratory); the confirm needs a launcher change, a registration and a commit first | Not run: Matt's (CLAUDE.md, open item 3). The 100,000-action cost is stated as a limit |
+| 16 | Run the `SOT` confirm (one night of GPU) | Its gain already repeated at seeds 11-12 (exploratory); the confirm needs a launcher change, a registration and a commit first | Not run on 3 Dec; registered and run on 4-5 Dec (sot-confirm-test.md). The 100,000-action cost is stated as a limit |
 
 Checks run on 3 Dec after the edits: `pytest tests` 387 passed (and the one
 known expected failure), `make check` passed, and the figures and tables
@@ -423,9 +423,9 @@ million until it was corrected on 3 Dec.
 
 **Hours are not one unit.** The budget differs (5,000 or 100,000 actions a
 run), so do the runs at once (1 or 4: four at once total about 162 actions a
-second against 140 for one, CLAUDE.md), and so does the agent's speed (`SOT`
+second against 140 for one), and so does the agent's speed (`SOT`
 is about 4 times slower per action). The LLM server takes about 90% of the
-GPU while it runs (CLAUDE.md).
+GPU while it runs.
 
 ## 8. Limits
 
@@ -615,7 +615,7 @@ waits on the second (`kp-plan.md` section 2.3).
 | The return map's dev test (23-24 Sep) | `0438413` |
 | The return map's confirm (24-25 Sep) | `cd5760c` |
 | Upgrade confirm (27-28 Sep) | `92021fc` |
-| G2 (18-19 Oct) | `4174874` (4 runs) and `a2cc3cf` (28 runs; a CLAUDE.md-only commit) |
+| G2 (18-19 Oct) | `4174874` (4 runs) and `a2cc3cf` (28 runs; a commit that changed only the working notes) |
 | A0 run again (19 Oct) | `2eabedd` |
 | Dev sweep 2 (4-5 Nov) | `3386f77` |
 | G4 (7-8 Nov) | `11d76cb` |
