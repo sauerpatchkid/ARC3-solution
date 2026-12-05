@@ -1,14 +1,17 @@
-# CLAUDE.md — StochasticGoose (Team B, ARC-AGI-3)
+# Working notes: StochasticGoose (Team B, ARC-AGI-3)
 
 What is true now and what must not be broken. History lives in `docs/` (map:
 `docs/README.md`); finished code lives in `legacy/` (index: `legacy/README.md`).
 Every other folder has its index too: `custom_agents/README.md`,
 `experiments/README.md` (launchers and settings), `tools/README.md`,
-`future/README.md`.
+`future/README.md`, `docs/reports/README.md`. Since 4 Dec the root `README.md` is a
+short front page; how to run things is in `docs/usage.md` and the rules for
+shared code, for people, are in `CONTRIBUTING.md`. This file moved from the root
+to `.claude/CLAUDE.md` on 4 Dec (Matt); older pages cite it as `CLAUDE.md`.
 
 ## The project in four parts
 
-The README, the docs and the folders all follow these four, so keep new work in them:
+The docs and the folders follow these four, so keep new work in them:
 
 1. **Goose upgrades (no LLM)**: the exploring agent, Goose (a CNN that learns
    online which actions change the screen), and the semester-2 improvements to
@@ -24,10 +27,9 @@ The README, the docs and the folders all follow these four, so keep new work in 
    problem each fixes). Docs: `docs/3-glassbox/`.
 3. **Previously tried methods**: the judge, the Coach, Rulebook v1 and v2. All
    stopped at their gates. Docs: `docs/2-llm-history/`. Code: frozen in `legacy/`.
-4. **Future methods**: ideas that are not built. `future/README.md` has the
-   closed list of the week to 17 Nov, the nine ideas of the 10 Nov review
-   (`future/improvement-lists-2026-11-10.md`), what the planner's tests left
-   open (19 Nov) and the small fixes still open.
+4. **Future methods**: ideas that are not built. `future/README.md` has one
+   table of the open ideas (from the 10 Nov review,
+   `future/improvement-lists-2026-11-10.md`, and from the planner's tests).
    An idea is built in its real home (`custom_agents/` or `custom_agents/gb/`),
    off by default behind its own flag; its write-up goes to `docs/` once it has
    a result.
@@ -59,7 +61,7 @@ per file, one write-up per result, numbers next to every claim.
 ## It is a shared repo
 
 Teammates clone it and add their own agents, so these are load-bearing and must
-not be casually changed:
+not be casually changed (`CONTRIBUTING.md` is the short version for people):
 
 - `custom_agents/__init__.py`: the agent REGISTRY (one line per agent;
   `TEMPLATE.py` is the starting point).
@@ -154,7 +156,7 @@ upgrade-screen*, upgrade-confirm). `make clean` needs `CONFIRM=yes`.
 | `EVAL_MAP_STALL` / `EVAL_MAP_CLICK_TRIES` / `EVAL_MAP_MAX_ROUTE` / `EVAL_MAP_RETURN` | `200` / `20` / `100` / `1` | map tuning (`docs/1-goose-upgrades/option-1-return-map.md`) |
 | `EVAL_UPGRADES` | unset | comma list from `bars`, `attempt`, `map_gated`, `deadclick`, `carry_noops`, `carry_hints` (the last two: `custom_agents/carry.py`, not adopted), `map_sched` (takes `map_gated`'s place; the two together are refused), `objclick` (both: upgrade screen 3, not adopted) |
 | `EVAL_TRAIN_EVERY` / `EVAL_TRAIN_RECENT` | `5` / `0` | train every N actions / this many of the newest stored moves in every batch (`custom_agents/train_more.py`, lines tagged `# [train]`; upgrade screen 3, not adopted) |
-| `EVAL_GB` / `EVAL_GB_BOOK` | off / unset | Glassbox's S5 guide in the agent (`gb/s5_act.py`); the book = an offline run under `results/glassbox/` (unset: GB-free); hooks tagged `# [gb]` |
+| `EVAL_GB` / `EVAL_GB_BOOK` | off / unset | Glassbox's S5 guide in the agent (`gb/s5_act.py`); the book = an offline run under `results/glassbox/`, or `$PWD/artifacts/glassbox_book` (G4's book, in git and registered since 4 Dec); unset: GB-free; hooks tagged `# [gb]` |
 | `EVAL_KP` / `EVAL_KP_PLAN` / `EVAL_KP_CONFIG` | off / on / `experiments/kp/kp.toml` | the Knowledge Planner's bridge (`custom_agents/kp_bridge.py`): a groupmate's planner plans the levels after the first; `EVAL_KP_PLAN=0` = watch and learn only; hooks tagged `# [kp]`; refused together with `EVAL_GB`; not adopted: its registered test passed on 19 Nov (`docs/4-knowledge-planner/kp-results.md`), no preset. `EVAL_KP_CONFIG=experiments/kp/kp_e21.toml` = the same with the groupmate's explorer E21 on the levels after the first of games with keys (`[explore] keys = "e21"`; exploratory, 20 Nov, `kp-explorer.md`). `EVAL_KP_CONFIG=experiments/kp/kp_fix.toml` = that with six repairs to the planner and the explorer (`custom_agents/kp_fixes.py`, each its own setting, off by default; `kp-fixes.md`); `kp_fix_l1.toml` = and the explorer on level 1 too |
 
 Always run with `PYTHONHASHSEED=0`. Removed on 2026-10-06, each stops the run
@@ -186,6 +188,14 @@ with a pointer to its git tag: `EVAL_MASK_TRIED` and the upgrades `graded`,
   still waits on Matt), a figure split by tier, one row per run in git, the
   planner's levels on the benchmark's own scale, dated lines on the history
   pages, and `action.py`'s sampling docstring ("Now").
+- **4 Dec: two registered runs overnight and a tidy-up for GitHub.** The
+  final ladder and the SOT confirm (pre-registration entries 14 and 15; "Now").
+  While they ran, on branch `polish` (pushed to `glassbox`): a short README,
+  `docs/usage.md`, `CONTRIBUTING.md`, a compact `docs/README.md`, the open
+  ideas in `future/README.md`, this file moved to `.claude/`, Glassbox's book
+  in `artifacts/glassbox_book`, the ARC Prize 2026 results in the report's
+  notes, the repo's description and topics on GitHub. New commits carry no
+  co-author line (Matt, 4 Dec).
 - **Next: the report** (final Mon 7 Dec).
 
 The history is in `docs/`; this section holds only what a new session needs.
@@ -386,14 +396,12 @@ run, before any commit or push, and on any miss or surprise.
 6. From the 3 Dec review (`docs/reports/report-notes.md`, section 1): ask the
    groupmate whether their five files in `custom_agents/kp_ref/` may stay in
    the public repo (E18-E20 and the knowledge bank since 19 Nov, E21 since
-   20 Nov) and how to name them; where
-   the backup of `results/` goes (26 GB; this PC has one physical disk, and D:
-   holds the WSL disk image, so it needs a USB drive or the cloud); whether
-   Glassbox's book `pool_g0b_g1` goes into git (the 16 files the guide reads,
-   4.9 MB) or is only registered where it is; a tag for the commit the report
-   cites, and GitHub's default branch (`main` itself stays untouched);
-   `SOT`'s registered confirm (item 3); the Kaggle row of the outside numbers
-   after 4 Dec; the wording of G4 (a draft is in the notes' section 3).
+   20 Nov) and how to name them; where the backup of `results/` goes (26 GB;
+   this PC has one physical disk, and D: holds the WSL disk image, so it needs
+   a USB drive or the cloud; Matt, 4 Dec: not now); the wording of G4 (a draft
+   is in the notes' section 3). Done on 4 Dec at his word: the book in git,
+   the Kaggle row, `SOT`'s confirm (run overnight), and at the end a tag and
+   `glassbox` as GitHub's default branch (`main` itself untouched).
 
 **Older items, still true:** the list of the week to 17 Nov is closed, every
 item done or on hold (`future/README.md`); "LLM plays first, Goose takes over"
@@ -488,7 +496,8 @@ text itself is in `git show 6812424:CLAUDE.md`.
 - Do NOT change `EVAL_RESET_ON_LEVEL` semantics or any hyperparameters
   (learning rate, `train_frequency`, batch size, buffer capacity, confidence
   coefficients) without explicit approval; they confound ablations.
-- Commit and push only when asked.
+- Commit and push only when asked. Commit messages carry no co-author line
+  (Matt, 4 Dec).
 
 ## Metric definitions
 
