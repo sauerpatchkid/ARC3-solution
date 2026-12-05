@@ -56,7 +56,7 @@ The run sets of `kp_test.py`, all at 5,000 actions a run:
 | `FIX=1` | The repairs' dev sweep, the ten dev and seen games x seeds 11, 12 | 40 | finished 21 Nov |
 | `FIXTEST=1` | The repairs' registered test, 25 games x seeds 18, 19 | 150 | finished 21 Nov: clears the noise |
 | `FINAL=1` | The final ladder (registered): `goose`, `adopted`, `SOT`, `SOT-KP`, `SOT-KP21F`, 25 games x seeds 21, 22 | 250 | finished 5 Dec: `SOT` beats the adopted Goose |
-| `SOTCONF=1` | The SOT confirm (registered): `adopted`, `SO` (`SOT` without the extra training), `SOT`, 25 games x seeds 23, 24, 25 | 225 | started 5 Dec |
+| `SOTCONF=1` | The SOT confirm (registered): `adopted`, `SO` (`SOT` without the extra training), `SOT`, 25 games x seeds 23, 24, 25 | 225 | finished 5 Dec: `SOT` confirmed |
 
 A finished registered test is not run again: its `verdict` prints the same
 page (with `FINAL=1` or `SOTCONF=1` it refuses and names the page). A new run on the held-out games needs its own entry in the

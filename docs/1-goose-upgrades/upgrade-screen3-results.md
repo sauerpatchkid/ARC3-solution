@@ -14,9 +14,11 @@ rule: [`upgrade-screen3.md`](upgrade-screen3.md). All 225 runs finished (16 Nov
 `SOT` against the adopted Goose on seeds 21 and 22: 40 levels against 31,
 which passes its confirm rule
 ([`kp-final-results.md`](../4-knowledge-planner/kp-final-results.md)). The
-confirm proposed below started on 5 Dec, on seeds 23 to 25 instead of 1 to 3
-(which G4 and dev sweep 2 had used), with `base` named `adopted`
-([`sot-confirm-test.md`](sot-confirm-test.md)). `SOT` is still not adopted.
+confirm proposed below ran on 5 Dec, on seeds 23 to 25 instead of 1 to 3
+(which G4 and dev sweep 2 had used), with `base` named `adopted`: `SOT` 62
+levels against 46, which passes its rule, and `SO` 65, with no rule
+([`sot-confirm-results.md`](sot-confirm-results.md)). `SOT` is still not
+adopted.
 
 ## The answer
 

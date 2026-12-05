@@ -136,9 +136,9 @@ at seed 0, so no game is held out from it.
 - **`SOT` is the first Goose upgrade since the adopted Goose to pass a rule
   registered before its runs:** +9 levels in 50 pairs at 5,000 actions, +7 of
   them first levels. The carry upgrade, the only other Goose upgrade tested
-  this way since, failed on 13 Nov. The SOT confirm
-  ([`sot-confirm-test.md`](../1-goose-upgrades/sot-confirm-test.md)) repeats
-  the test on seeds 23 to 25. Whether to adopt `SOT`, with a preset, is still
+  this way since, failed on 13 Nov. The SOT confirm then passed on seeds 23
+  to 25, 62 levels against 46
+  ([`sot-confirm-results.md`](../1-goose-upgrades/sot-confirm-results.md)). Whether to adopt `SOT`, with a preset, is still
   open.
 - **The planner's gain repeated where it was built:** +19 of its +23 levels
   are on ft09 and lp85, and it made no click on any other game.

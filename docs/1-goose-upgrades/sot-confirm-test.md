@@ -7,9 +7,10 @@ no earlier run used? And how much of it comes without the extra training
 
 **Status: written and frozen on 4 Dec 2026, before any run.** Nothing under
 "The test" is edited once the first run starts; corrections go under "Changes
-after the start". Requested on 4 Dec. It started on 5 Dec at 01:21, after the final ladder
-(`docs/4-knowledge-planner/kp-final-test.md`), in
-`results/kp/sot_confirm/20261205_012113/`.
+after the start". Requested on 4 Dec. Run on 5 Dec from 01:21 to 05:31, after the final ladder
+(`docs/4-knowledge-planner/kp-final-test.md`): 225 of 225 runs. Result: `SOT`
+is confirmed, 62 levels against 46
+([`sot-confirm-results.md`](sot-confirm-results.md)).
 
 This is the confirm proposed on 17 Nov in
 [`upgrade-screen3-results.md`](upgrade-screen3-results.md) ("What I would
@@ -64,4 +65,4 @@ creating a preset is Matt's decision.
 
 ## Changes after the start
 
-None yet.
+None.

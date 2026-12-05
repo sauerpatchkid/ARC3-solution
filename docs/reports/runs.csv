@@ -1737,3 +1737,228 @@ kp-final,results/kp/final/20261204_185507/manifest.tsv,SOT-KP21F,tr87,dev,22,500
 kp-final,results/kp/final/20261204_185507/manifest.tsv,SOT-KP21F,tu93,dev,22,5000,5000,4,1413 1439 1743 2327,false,results/kp/final/20261204_185507/runs/SOT-KP21F/tu93_s22/runs/20261204_190436/tu93
 kp-final,results/kp/final/20261204_185507/manifest.tsv,SOT-KP21F,vc33,dev,22,5000,5000,2,249 447,false,results/kp/final/20261204_185507/runs/SOT-KP21F/vc33_s22/runs/20261204_224253/vc33
 kp-final,results/kp/final/20261204_185507/manifest.tsv,SOT-KP21F,wa30,untouched,22,5000,5000,0,,false,results/kp/final/20261204_185507/runs/SOT-KP21F/wa30_s22/runs/20261205_004150/wa30
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,ar25,ab_offline,23,5000,5000,1,2811,false,results/kp/sot_confirm/20261205_012113/runs/adopted/ar25_s23/runs/20261205_013726/ar25
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,bp35,untouched,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/bp35_s23/runs/20261205_014731/bp35
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,cd82,dev,23,5000,5000,1,1406,false,results/kp/sot_confirm/20261205_012113/runs/adopted/cd82_s23/runs/20261205_050808/cd82
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,cn04,untouched,23,5000,5000,1,221,false,results/kp/sot_confirm/20261205_012113/runs/adopted/cn04_s23/runs/20261205_022802/cn04
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,dc22,dev,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/dc22_s23/runs/20261205_023740/dc22
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,ft09,dev,23,5000,5000,1,870,false,results/kp/sot_confirm/20261205_012113/runs/adopted/ft09_s23/runs/20261205_040850/ft09
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,g50t,dev,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/g50t_s23/runs/20261205_030820/g50t
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,ka59,untouched,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/ka59_s23/runs/20261205_025751/ka59
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,lf52,ab_offline,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/lf52_s23/runs/20261205_021724/lf52
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,lp85,seen,23,5000,5000,2,714 4855,false,results/kp/sot_confirm/20261205_012113/runs/adopted/lp85_s23/runs/20261205_020703/lp85
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,ls20,seen,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/ls20_s23/runs/20261205_012712/ls20
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,m0r0,dev,23,5000,5000,1,1316,false,results/kp/sot_confirm/20261205_012113/runs/adopted/m0r0_s23/runs/20261205_043759/m0r0
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,r11l,untouched,23,5000,5000,1,1076,false,results/kp/sot_confirm/20261205_012113/runs/adopted/r11l_s23/runs/20261205_032835/r11l
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,re86,ab_offline,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/re86_s23/runs/20261205_024759/re86
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,s5i5,ab_offline,23,5000,5000,1,1446,false,results/kp/sot_confirm/20261205_012113/runs/adopted/s5i5_s23/runs/20261205_031822/s5i5
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,sb26,untouched,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/sb26_s23/runs/20261205_035820/sb26
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,sc25,ab_offline,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/sc25_s23/runs/20261205_034818/sc25
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,sk48,untouched,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/sk48_s23/runs/20261205_042817/sk48
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,sp80,ab_offline,23,5000,5000,1,398,false,results/kp/sot_confirm/20261205_012113/runs/adopted/sp80_s23/runs/20261205_041747/sp80
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,su15,ab_offline,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/su15_s23/runs/20261205_044814/su15
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,tn36,ab_offline,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/tn36_s23/runs/20261205_051823/tn36
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,tr87,dev,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/tr87_s23/runs/20261205_015733/tr87
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,tu93,dev,23,5000,5000,3,1475 1854 3817,false,results/kp/sot_confirm/20261205_012113/runs/adopted/tu93_s23/runs/20261205_012114/tu93
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,vc33,dev,23,5000,5000,2,2887 3337,false,results/kp/sot_confirm/20261205_012113/runs/adopted/vc33_s23/runs/20261205_033831/vc33
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,wa30,untouched,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/wa30_s23/runs/20261205_045814/wa30
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,ar25,ab_offline,24,5000,5000,2,850 1900,false,results/kp/sot_confirm/20261205_012113/runs/adopted/ar25_s24/runs/20261205_014036/ar25
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,bp35,untouched,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/bp35_s24/runs/20261205_015044/bp35
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,cd82,dev,24,5000,5000,1,3411,false,results/kp/sot_confirm/20261205_012113/runs/adopted/cd82_s24/runs/20261205_051123/cd82
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,cn04,untouched,24,5000,5000,1,2111,false,results/kp/sot_confirm/20261205_012113/runs/adopted/cn04_s24/runs/20261205_023111/cn04
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,dc22,dev,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/dc22_s24/runs/20261205_024048/dc22
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,ft09,dev,24,5000,5000,2,842 3823,false,results/kp/sot_confirm/20261205_012113/runs/adopted/ft09_s24/runs/20261205_041116/ft09
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,g50t,dev,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/g50t_s24/runs/20261205_031143/g50t
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,ka59,untouched,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/ka59_s24/runs/20261205_030133/ka59
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,lf52,ab_offline,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/lf52_s24/runs/20261205_022047/lf52
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,lp85,seen,24,5000,5000,1,1092,false,results/kp/sot_confirm/20261205_012113/runs/adopted/lp85_s24/runs/20261205_021027/lp85
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,ls20,seen,24,5000,5000,1,3367,false,results/kp/sot_confirm/20261205_012113/runs/adopted/ls20_s24/runs/20261205_013021/ls20
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,m0r0,dev,24,5000,5000,1,752,false,results/kp/sot_confirm/20261205_012113/runs/adopted/m0r0_s24/runs/20261205_044129/m0r0
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,r11l,untouched,24,5000,5000,1,1137,false,results/kp/sot_confirm/20261205_012113/runs/adopted/r11l_s24/runs/20261205_033126/r11l
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,re86,ab_offline,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/re86_s24/runs/20261205_025116/re86
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,s5i5,ab_offline,24,5000,5000,1,2392,false,results/kp/sot_confirm/20261205_012113/runs/adopted/s5i5_s24/runs/20261205_032102/s5i5
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,sb26,untouched,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/sb26_s24/runs/20261205_040119/sb26
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,sc25,ab_offline,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/sc25_s24/runs/20261205_035137/sc25
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,sk48,untouched,24,5000,5000,1,3742,false,results/kp/sot_confirm/20261205_012113/runs/adopted/sk48_s24/runs/20261205_043116/sk48
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,sp80,ab_offline,24,5000,5000,1,465,false,results/kp/sot_confirm/20261205_012113/runs/adopted/sp80_s24/runs/20261205_042124/sp80
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,su15,ab_offline,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/su15_s24/runs/20261205_045038/su15
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,tn36,ab_offline,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/tn36_s24/runs/20261205_052121/tn36
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,tr87,dev,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/tr87_s24/runs/20261205_020049/tr87
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,tu93,dev,24,5000,5000,3,1410 1544 2258,false,results/kp/sot_confirm/20261205_012113/runs/adopted/tu93_s24/runs/20261205_012119/tu93
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,vc33,dev,24,5000,5000,2,3503 4249,false,results/kp/sot_confirm/20261205_012113/runs/adopted/vc33_s24/runs/20261205_034117/vc33
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,wa30,untouched,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/wa30_s24/runs/20261205_050148/wa30
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,ar25,ab_offline,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/ar25_s25/runs/20261205_014345/ar25
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,bp35,untouched,25,5000,5000,1,2775,false,results/kp/sot_confirm/20261205_012113/runs/adopted/bp35_s25/runs/20261205_015334/bp35
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,cd82,dev,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/cd82_s25/runs/20261205_051508/cd82
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,cn04,untouched,25,5000,5000,1,256,false,results/kp/sot_confirm/20261205_012113/runs/adopted/cn04_s25/runs/20261205_023417/cn04
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,dc22,dev,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/dc22_s25/runs/20261205_024427/dc22
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,ft09,dev,25,5000,5000,1,1730,false,results/kp/sot_confirm/20261205_012113/runs/adopted/ft09_s25/runs/20261205_041443/ft09
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,g50t,dev,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/g50t_s25/runs/20261205_031505/g50t
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,ka59,untouched,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/ka59_s25/runs/20261205_030500/ka59
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,lf52,ab_offline,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/lf52_s25/runs/20261205_022353/lf52
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,lp85,seen,25,5000,5000,2,464 2953,false,results/kp/sot_confirm/20261205_012113/runs/adopted/lp85_s25/runs/20261205_021358/lp85
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,ls20,seen,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/ls20_s25/runs/20261205_013319/ls20
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,m0r0,dev,25,5000,5000,1,272,false,results/kp/sot_confirm/20261205_012113/runs/adopted/m0r0_s25/runs/20261205_044450/m0r0
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,r11l,untouched,25,5000,5000,1,692,false,results/kp/sot_confirm/20261205_012113/runs/adopted/r11l_s25/runs/20261205_033512/r11l
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,re86,ab_offline,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/re86_s25/runs/20261205_025434/re86
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,s5i5,ab_offline,25,5000,5000,1,2475,false,results/kp/sot_confirm/20261205_012113/runs/adopted/s5i5_s25/runs/20261205_032531/s5i5
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,sb26,untouched,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/sb26_s25/runs/20261205_040401/sb26
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,sc25,ab_offline,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/sc25_s25/runs/20261205_035442/sc25
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,sk48,untouched,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/sk48_s25/runs/20261205_043450/sk48
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,sp80,ab_offline,25,5000,5000,1,348,false,results/kp/sot_confirm/20261205_012113/runs/adopted/sp80_s25/runs/20261205_042434/sp80
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,su15,ab_offline,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/su15_s25/runs/20261205_045518/su15
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,tn36,ab_offline,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/tn36_s25/runs/20261205_052448/tn36
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,tr87,dev,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/tr87_s25/runs/20261205_020354/tr87
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,tu93,dev,25,5000,5000,2,2439 2522,false,results/kp/sot_confirm/20261205_012113/runs/adopted/tu93_s25/runs/20261205_012348/tu93
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,vc33,dev,25,5000,5000,2,1676 2825,false,results/kp/sot_confirm/20261205_012113/runs/adopted/vc33_s25/runs/20261205_034418/vc33
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,adopted,wa30,untouched,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/adopted/wa30_s25/runs/20261205_050502/wa30
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,ar25,ab_offline,23,5000,5000,2,1417 2561,false,results/kp/sot_confirm/20261205_012113/runs/SO/ar25_s23/runs/20261205_013833/ar25
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,bp35,untouched,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/bp35_s23/runs/20261205_014801/bp35
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,cd82,dev,23,5000,5000,2,1977 2017,false,results/kp/sot_confirm/20261205_012113/runs/SO/cd82_s23/runs/20261205_050936/cd82
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,cn04,untouched,23,5000,5000,1,4001,false,results/kp/sot_confirm/20261205_012113/runs/SO/cn04_s23/runs/20261205_022811/cn04
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,dc22,dev,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/dc22_s23/runs/20261205_023745/dc22
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,ft09,dev,23,5000,5000,1,781,false,results/kp/sot_confirm/20261205_012113/runs/SO/ft09_s23/runs/20261205_040855/ft09
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,g50t,dev,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/g50t_s23/runs/20261205_030826/g50t
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,ka59,untouched,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/ka59_s23/runs/20261205_025828/ka59
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,lf52,ab_offline,23,5000,5000,1,1415,false,results/kp/sot_confirm/20261205_012113/runs/SO/lf52_s23/runs/20261205_021840/lf52
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,lp85,seen,23,5000,5000,2,419 3119,false,results/kp/sot_confirm/20261205_012113/runs/SO/lp85_s23/runs/20261205_020808/lp85
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,ls20,seen,23,5000,5000,1,1938,false,results/kp/sot_confirm/20261205_012113/runs/SO/ls20_s23/runs/20261205_012924/ls20
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,m0r0,dev,23,5000,5000,1,1945,false,results/kp/sot_confirm/20261205_012113/runs/SO/m0r0_s23/runs/20261205_043810/m0r0
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,r11l,untouched,23,5000,5000,2,31 2363,false,results/kp/sot_confirm/20261205_012113/runs/SO/r11l_s23/runs/20261205_033011/r11l
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,re86,ab_offline,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/re86_s23/runs/20261205_024811/re86
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,s5i5,ab_offline,23,5000,5000,1,1412,false,results/kp/sot_confirm/20261205_012113/runs/SO/s5i5_s23/runs/20261205_031845/s5i5
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,sb26,untouched,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/sb26_s23/runs/20261205_035842/sb26
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,sc25,ab_offline,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/sc25_s23/runs/20261205_034858/sc25
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,sk48,untouched,23,5000,5000,1,1837,false,results/kp/sot_confirm/20261205_012113/runs/SO/sk48_s23/runs/20261205_042846/sk48
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,sp80,ab_offline,23,5000,5000,2,364 1501,false,results/kp/sot_confirm/20261205_012113/runs/SO/sp80_s23/runs/20261205_041911/sp80
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,su15,ab_offline,23,5000,5000,1,1011,false,results/kp/sot_confirm/20261205_012113/runs/SO/su15_s23/runs/20261205_044827/su15
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,tn36,ab_offline,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/tn36_s23/runs/20261205_051904/tn36
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,tr87,dev,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/tr87_s23/runs/20261205_015737/tr87
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,tu93,dev,23,5000,5000,3,1348 1517 2787,false,results/kp/sot_confirm/20261205_012113/runs/SO/tu93_s23/runs/20261205_012116/tu93
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,vc33,dev,23,5000,5000,2,326 848,false,results/kp/sot_confirm/20261205_012113/runs/SO/vc33_s23/runs/20261205_033852/vc33
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,wa30,untouched,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/wa30_s23/runs/20261205_050000/wa30
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,ar25,ab_offline,24,5000,5000,1,1178,false,results/kp/sot_confirm/20261205_012113/runs/SO/ar25_s24/runs/20261205_014140/ar25
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,bp35,untouched,24,5000,5000,1,2356,false,results/kp/sot_confirm/20261205_012113/runs/SO/bp35_s24/runs/20261205_015048/bp35
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,cd82,dev,24,5000,5000,1,1017,false,results/kp/sot_confirm/20261205_012113/runs/SO/cd82_s24/runs/20261205_051243/cd82
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,cn04,untouched,24,5000,5000,1,748,false,results/kp/sot_confirm/20261205_012113/runs/SO/cn04_s24/runs/20261205_023120/cn04
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,dc22,dev,24,5000,5000,1,4059,false,results/kp/sot_confirm/20261205_012113/runs/SO/dc22_s24/runs/20261205_024122/dc22
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,ft09,dev,24,5000,5000,1,1125,false,results/kp/sot_confirm/20261205_012113/runs/SO/ft09_s24/runs/20261205_041216/ft09
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,g50t,dev,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/g50t_s24/runs/20261205_031150/g50t
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,ka59,untouched,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/ka59_s24/runs/20261205_030155/ka59
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,lf52,ab_offline,24,5000,5000,1,3860,false,results/kp/sot_confirm/20261205_012113/runs/SO/lf52_s24/runs/20261205_022156/lf52
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,lp85,seen,24,5000,5000,2,135 2240,false,results/kp/sot_confirm/20261205_012113/runs/SO/lp85_s24/runs/20261205_021135/lp85
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,ls20,seen,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/ls20_s24/runs/20261205_013222/ls20
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,m0r0,dev,24,5000,5000,1,750,false,results/kp/sot_confirm/20261205_012113/runs/SO/m0r0_s24/runs/20261205_044133/m0r0
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,r11l,untouched,24,5000,5000,1,106,false,results/kp/sot_confirm/20261205_012113/runs/SO/r11l_s24/runs/20261205_033239/r11l
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,re86,ab_offline,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/re86_s24/runs/20261205_025121/re86
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,s5i5,ab_offline,24,5000,5000,1,1984,false,results/kp/sot_confirm/20261205_012113/runs/SO/s5i5_s24/runs/20261205_032302/s5i5
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,sb26,untouched,24,5000,5000,1,1905,false,results/kp/sot_confirm/20261205_012113/runs/SO/sb26_s24/runs/20261205_040122/sb26
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,sc25,ab_offline,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/sc25_s24/runs/20261205_035210/sc25
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,sk48,untouched,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/sk48_s24/runs/20261205_043145/sk48
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,sp80,ab_offline,24,5000,5000,1,587,false,results/kp/sot_confirm/20261205_012113/runs/SO/sp80_s24/runs/20261205_042231/sp80
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,su15,ab_offline,24,5000,5000,1,3504,false,results/kp/sot_confirm/20261205_012113/runs/SO/su15_s24/runs/20261205_045252/su15
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,tn36,ab_offline,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/tn36_s24/runs/20261205_052224/tn36
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,tr87,dev,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/tr87_s24/runs/20261205_020051/tr87
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,tu93,dev,24,5000,5000,4,705 1230 1773 3373,false,results/kp/sot_confirm/20261205_012113/runs/SO/tu93_s24/runs/20261205_012337/tu93
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,vc33,dev,24,5000,5000,2,146 741,false,results/kp/sot_confirm/20261205_012113/runs/SO/vc33_s24/runs/20261205_034151/vc33
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,wa30,untouched,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/wa30_s24/runs/20261205_050320/wa30
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,ar25,ab_offline,25,5000,5000,1,2486,false,results/kp/sot_confirm/20261205_012113/runs/SO/ar25_s25/runs/20261205_014448/ar25
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,bp35,untouched,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/bp35_s25/runs/20261205_015442/bp35
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,cd82,dev,25,5000,5000,1,904,false,results/kp/sot_confirm/20261205_012113/runs/SO/cd82_s25/runs/20261205_051553/cd82
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,cn04,untouched,25,5000,5000,1,1395,false,results/kp/sot_confirm/20261205_012113/runs/SO/cn04_s25/runs/20261205_023429/cn04
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,dc22,dev,25,5000,5000,1,4382,false,results/kp/sot_confirm/20261205_012113/runs/SO/dc22_s25/runs/20261205_024454/dc22
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,ft09,dev,25,5000,5000,2,592 3249,false,results/kp/sot_confirm/20261205_012113/runs/SO/ft09_s25/runs/20261205_041520/ft09
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,g50t,dev,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/g50t_s25/runs/20261205_031509/g50t
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,ka59,untouched,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/ka59_s25/runs/20261205_030521/ka59
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,lf52,ab_offline,25,5000,5000,1,2970,false,results/kp/sot_confirm/20261205_012113/runs/SO/lf52_s25/runs/20261205_022501/lf52
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,lp85,seen,25,5000,5000,2,341 4671,false,results/kp/sot_confirm/20261205_012113/runs/SO/lp85_s25/runs/20261205_021617/lp85
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,ls20,seen,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/ls20_s25/runs/20261205_013523/ls20
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,m0r0,dev,25,5000,5000,1,1485,false,results/kp/sot_confirm/20261205_012113/runs/SO/m0r0_s25/runs/20261205_044459/m0r0
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,r11l,untouched,25,5000,5000,2,21 1567,false,results/kp/sot_confirm/20261205_012113/runs/SO/r11l_s25/runs/20261205_033600/r11l
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,re86,ab_offline,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/re86_s25/runs/20261205_025438/re86
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,s5i5,ab_offline,25,5000,5000,1,1449,false,results/kp/sot_confirm/20261205_012113/runs/SO/s5i5_s25/runs/20261205_032742/s5i5
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,sb26,untouched,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/sb26_s25/runs/20261205_040557/sb26
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,sc25,ab_offline,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/sc25_s25/runs/20261205_035513/sc25
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,sk48,untouched,25,5000,5000,1,1425,false,results/kp/sot_confirm/20261205_012113/runs/SO/sk48_s25/runs/20261205_043452/sk48
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,sp80,ab_offline,25,5000,5000,1,137,false,results/kp/sot_confirm/20261205_012113/runs/SO/sp80_s25/runs/20261205_042538/sp80
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,su15,ab_offline,25,5000,5000,1,789,false,results/kp/sot_confirm/20261205_012113/runs/SO/su15_s25/runs/20261205_045740/su15
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,tn36,ab_offline,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/tn36_s25/runs/20261205_052719/tn36
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,tr87,dev,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/tr87_s25/runs/20261205_020356/tr87
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,tu93,dev,25,5000,5000,3,2090 2652 3109,false,results/kp/sot_confirm/20261205_012113/runs/SO/tu93_s25/runs/20261205_012627/tu93
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,vc33,dev,25,5000,5000,2,45 1284,false,results/kp/sot_confirm/20261205_012113/runs/SO/vc33_s25/runs/20261205_034547/vc33
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SO,wa30,untouched,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SO/wa30_s25/runs/20261205_050630/wa30
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,ar25,ab_offline,23,5000,5000,1,739,false,results/kp/sot_confirm/20261205_012113/runs/SOT/ar25_s23/runs/20261205_014027/ar25
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,bp35,untouched,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/bp35_s23/runs/20261205_015010/bp35
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,cd82,dev,23,5000,5000,2,1219 1945,false,results/kp/sot_confirm/20261205_012113/runs/SOT/cd82_s23/runs/20261205_051118/cd82
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,cn04,untouched,23,5000,5000,1,1057,false,results/kp/sot_confirm/20261205_012113/runs/SOT/cn04_s23/runs/20261205_023041/cn04
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,dc22,dev,23,5000,5000,1,1595,false,results/kp/sot_confirm/20261205_012113/runs/SOT/dc22_s23/runs/20261205_024041/dc22
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,ft09,dev,23,5000,5000,1,277,false,results/kp/sot_confirm/20261205_012113/runs/SOT/ft09_s23/runs/20261205_041111/ft09
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,g50t,dev,23,5000,5000,1,4029,false,results/kp/sot_confirm/20261205_012113/runs/SOT/g50t_s23/runs/20261205_031137/g50t
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,ka59,untouched,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/ka59_s23/runs/20261205_030054/ka59
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,lf52,ab_offline,23,5000,5000,1,715,false,results/kp/sot_confirm/20261205_012113/runs/SOT/lf52_s23/runs/20261205_022035/lf52
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,lp85,seen,23,5000,5000,2,217 1682,false,results/kp/sot_confirm/20261205_012113/runs/SOT/lp85_s23/runs/20261205_020920/lp85
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,ls20,seen,23,5000,5000,1,3616,false,results/kp/sot_confirm/20261205_012113/runs/SOT/ls20_s23/runs/20261205_013015/ls20
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,m0r0,dev,23,5000,5000,1,593,false,results/kp/sot_confirm/20261205_012113/runs/SOT/m0r0_s23/runs/20261205_044116/m0r0
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,r11l,untouched,23,5000,5000,2,31 4655,false,results/kp/sot_confirm/20261205_012113/runs/SOT/r11l_s23/runs/20261205_033058/r11l
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,re86,ab_offline,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/re86_s23/runs/20261205_025114/re86
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,s5i5,ab_offline,23,5000,5000,1,1458,false,results/kp/sot_confirm/20261205_012113/runs/SOT/s5i5_s23/runs/20261205_032035/s5i5
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,sb26,untouched,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/sb26_s23/runs/20261205_040057/sb26
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,sc25,ab_offline,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/sc25_s23/runs/20261205_035122/sc25
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,sk48,untouched,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/sk48_s23/runs/20261205_043054/sk48
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,sp80,ab_offline,23,5000,5000,1,325,false,results/kp/sot_confirm/20261205_012113/runs/SOT/sp80_s23/runs/20261205_042116/sp80
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,su15,ab_offline,23,5000,5000,1,909,false,results/kp/sot_confirm/20261205_012113/runs/SOT/su15_s23/runs/20261205_045025/su15
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,tn36,ab_offline,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/tn36_s23/runs/20261205_052032/tn36
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,tr87,dev,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/tr87_s23/runs/20261205_020044/tr87
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,tu93,dev,23,5000,5000,4,1250 1657 2744 3304,false,results/kp/sot_confirm/20261205_012113/runs/SOT/tu93_s23/runs/20261205_012117/tu93
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,vc33,dev,23,5000,5000,2,329 516,false,results/kp/sot_confirm/20261205_012113/runs/SOT/vc33_s23/runs/20261205_034054/vc33
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,wa30,untouched,23,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/wa30_s23/runs/20261205_050036/wa30
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,ar25,ab_offline,24,5000,5000,2,1303 3292,false,results/kp/sot_confirm/20261205_012113/runs/SOT/ar25_s24/runs/20261205_014329/ar25
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,bp35,untouched,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/bp35_s24/runs/20261205_015327/bp35
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,cd82,dev,24,5000,5000,1,464,false,results/kp/sot_confirm/20261205_012113/runs/SOT/cd82_s24/runs/20261205_051433/cd82
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,cn04,untouched,24,5000,5000,1,1975,false,results/kp/sot_confirm/20261205_012113/runs/SOT/cn04_s24/runs/20261205_023408/cn04
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,dc22,dev,24,5000,5000,1,3621,false,results/kp/sot_confirm/20261205_012113/runs/SOT/dc22_s24/runs/20261205_024353/dc22
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,ft09,dev,24,5000,5000,1,491,false,results/kp/sot_confirm/20261205_012113/runs/SOT/ft09_s24/runs/20261205_041341/ft09
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,g50t,dev,24,5000,5000,1,2189,false,results/kp/sot_confirm/20261205_012113/runs/SOT/g50t_s24/runs/20261205_031458/g50t
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,ka59,untouched,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/ka59_s24/runs/20261205_030436/ka59
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,lf52,ab_offline,24,5000,5000,1,1803,false,results/kp/sot_confirm/20261205_012113/runs/SOT/lf52_s24/runs/20261205_022320/lf52
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,lp85,seen,24,5000,5000,1,156,false,results/kp/sot_confirm/20261205_012113/runs/SOT/lp85_s24/runs/20261205_021248/lp85
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,ls20,seen,24,5000,5000,1,4827,false,results/kp/sot_confirm/20261205_012113/runs/SOT/ls20_s24/runs/20261205_013312/ls20
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,m0r0,dev,24,5000,5000,1,118,false,results/kp/sot_confirm/20261205_012113/runs/SOT/m0r0_s24/runs/20261205_044444/m0r0
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,r11l,untouched,24,5000,5000,1,108,false,results/kp/sot_confirm/20261205_012113/runs/SOT/r11l_s24/runs/20261205_033347/r11l
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,re86,ab_offline,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/re86_s24/runs/20261205_025429/re86
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,s5i5,ab_offline,24,5000,5000,1,905,false,results/kp/sot_confirm/20261205_012113/runs/SOT/s5i5_s24/runs/20261205_032321/s5i5
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,sb26,untouched,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/sb26_s24/runs/20261205_040358/sb26
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,sc25,ab_offline,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/sc25_s24/runs/20261205_035348/sc25
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,sk48,untouched,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/sk48_s24/runs/20261205_043419/sk48
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,sp80,ab_offline,24,5000,5000,1,325,false,results/kp/sot_confirm/20261205_012113/runs/SOT/sp80_s24/runs/20261205_042351/sp80
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,su15,ab_offline,24,5000,5000,1,982,false,results/kp/sot_confirm/20261205_012113/runs/SOT/su15_s24/runs/20261205_045257/su15
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,tn36,ab_offline,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/tn36_s24/runs/20261205_052342/tn36
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,tr87,dev,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/tr87_s24/runs/20261205_020329/tr87
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,tu93,dev,24,5000,5000,3,1702 1734 4146,false,results/kp/sot_confirm/20261205_012113/runs/SOT/tu93_s24/runs/20261205_012342/tu93
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,vc33,dev,24,5000,5000,2,146 757,false,results/kp/sot_confirm/20261205_012113/runs/SOT/vc33_s24/runs/20261205_034340/vc33
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,wa30,untouched,24,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/wa30_s24/runs/20261205_050417/wa30
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,ar25,ab_offline,25,5000,5000,1,1658,false,results/kp/sot_confirm/20261205_012113/runs/SOT/ar25_s25/runs/20261205_014654/ar25
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,bp35,untouched,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/bp35_s25/runs/20261205_015626/bp35
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,cd82,dev,25,5000,5000,2,433 2262,false,results/kp/sot_confirm/20261205_012113/runs/SOT/cd82_s25/runs/20261205_051820/cd82
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,cn04,untouched,25,5000,5000,1,2253,false,results/kp/sot_confirm/20261205_012113/runs/SOT/cn04_s25/runs/20261205_023728/cn04
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,dc22,dev,25,5000,5000,1,1100,false,results/kp/sot_confirm/20261205_012113/runs/SOT/dc22_s25/runs/20261205_024734/dc22
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,ft09,dev,25,5000,5000,1,249,false,results/kp/sot_confirm/20261205_012113/runs/SOT/ft09_s25/runs/20261205_041710/ft09
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,g50t,dev,25,5000,5000,1,2386,false,results/kp/sot_confirm/20261205_012113/runs/SOT/g50t_s25/runs/20261205_031818/g50t
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,ka59,untouched,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/ka59_s25/runs/20261205_030805/ka59
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,lf52,ab_offline,25,5000,5000,1,662,false,results/kp/sot_confirm/20261205_012113/runs/SOT/lf52_s25/runs/20261205_022656/lf52
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,lp85,seen,25,5000,5000,1,381,false,results/kp/sot_confirm/20261205_012113/runs/SOT/lp85_s25/runs/20261205_021625/lp85
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,ls20,seen,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/ls20_s25/runs/20261205_013622/ls20
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,m0r0,dev,25,5000,5000,1,603,false,results/kp/sot_confirm/20261205_012113/runs/SOT/m0r0_s25/runs/20261205_044804/m0r0
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,r11l,untouched,25,5000,5000,1,21,false,results/kp/sot_confirm/20261205_012113/runs/SOT/r11l_s25/runs/20261205_033735/r11l
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,re86,ab_offline,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/re86_s25/runs/20261205_025745/re86
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,s5i5,ab_offline,25,5000,5000,1,1163,false,results/kp/sot_confirm/20261205_012113/runs/SOT/s5i5_s25/runs/20261205_032758/s5i5
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,sb26,untouched,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/sb26_s25/runs/20261205_040650/sb26
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,sc25,ab_offline,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/sc25_s25/runs/20261205_035745/sc25
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,sk48,untouched,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/sk48_s25/runs/20261205_043757/sk48
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,sp80,ab_offline,25,5000,5000,1,115,false,results/kp/sot_confirm/20261205_012113/runs/SOT/sp80_s25/runs/20261205_042741/sp80
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,su15,ab_offline,25,5000,5000,1,1223,false,results/kp/sot_confirm/20261205_012113/runs/SOT/su15_s25/runs/20261205_045743/su15
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,tn36,ab_offline,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/tn36_s25/runs/20261205_052732/tn36
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,tr87,dev,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/tr87_s25/runs/20261205_020701/tr87
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,tu93,dev,25,5000,5000,3,1528 1619 3801,false,results/kp/sot_confirm/20261205_012113/runs/SOT/tu93_s25/runs/20261205_012645/tu93
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,vc33,dev,25,5000,5000,2,45 1043,false,results/kp/sot_confirm/20261205_012113/runs/SOT/vc33_s25/runs/20261205_034645/vc33
+sot-confirm,results/kp/sot_confirm/20261205_012113/manifest.tsv,SOT,wa30,untouched,25,5000,5000,0,,false,results/kp/sot_confirm/20261205_012113/runs/SOT/wa30_s25/runs/20261205_050759/wa30

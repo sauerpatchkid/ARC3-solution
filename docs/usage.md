@@ -83,8 +83,9 @@ make compare M1=<reference manifest> M2=<your manifest>
 
 The project's own headline numbers use none of these suites: the
 100,000-action comparisons ran all 25 games x seeds 0, 1 and 2 (54 → 79 → 101
-to 112; G4's 110 vs 101), and the 5,000-action tests (the planner's three and
-the final ladder) 25 games x 2 seeds x 5,000 actions. `standard` stays the suite for comparing your agent with a
+to 112; G4's 110 vs 101), the 5,000-action tests (the planner's three and the
+final ladder) 25 games x 2 seeds x 5,000 actions, and the SOT confirm 25 games x
+3 seeds x 5,000 actions. `standard` stays the suite for comparing your agent with a
 teammate's.
 
 Changing a suite invalidates every comparison already made with it, so add a
@@ -141,7 +142,7 @@ uv run python compute_metrics.py results/runs/<ts>/ft09/transitions \
 - The four figures of the whole project, each as PNG and PDF:
   `uv run python docs/reports/make_impact_charts.py` (it reads finished runs
   under `results/`).
-- One row per run (1,738) of the 13 registered online tests, upgrade screen 3,
+- One row per run (1,963) of the 14 registered online tests, upgrade screen 3,
   the 20 Nov ladder and A0 run again: `docs/reports/make_runs_table.py` writes
   `docs/reports/runs.csv`.
 - The planned levels on the benchmark's own action-efficiency scale (RHAE,

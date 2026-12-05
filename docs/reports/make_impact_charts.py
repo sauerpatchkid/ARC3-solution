@@ -219,10 +219,10 @@ def draw_levels(data, out):
     fig.text(0.012, 0.012,
              "Adopted by a registered rule: the novelty label and the adopted Goose. The Glassbox guide passed its "
              "rule inside the noise (G4: 110 levels against 101 for the adopted Goose in the same sweep).\n"
-             "SOT beat the adopted Goose by the final ladder's registered rule (40 levels against 31 at seeds 21 and "
-             "22; the 5,000-action columns are that one sweep). It is not adopted, nor are the two steps after it.\n"
-             "In their own registered tests the planner's gain was on ft09 and lp85, the games it was built on, and "
-             "the explorer alone stayed inside the noise.",
+             "SOT beat the adopted Goose in two registered tests: the final ladder (40 levels against 31 at seeds 21 "
+             "and 22; the 5,000-action columns are that sweep) and its confirm (62 against 46, seeds 23 to 25).\n"
+             "SOT is not adopted, nor are the two steps after it. In their own registered tests the planner's gain was "
+             "on ft09 and lp85, the games it was built on, and the explorer alone stayed inside the noise.",
              ha="left", va="bottom", fontsize=8, color=MUTED, linespacing=1.5)
     fig.savefig(os.path.join(out, "impact_levels.png"), facecolor=SURFACE)
     save_pdf(fig, out, "impact_levels.pdf")

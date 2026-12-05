@@ -6,8 +6,8 @@ typed into the pages. This table puts every run's levels, and the action at whic
 
     PYTHONHASHSEED=0 uv run python docs/reports/make_runs_table.py [--out docs/reports/runs.csv]
 
-It reads the sixteen run sets in TESTS (1,738 runs): the thirteen registered online tests, from Plan B's dev
-sweep (15 Sep) to the final ladder (4-5 Dec); two exploratory sets the figures read before the final ladder
+It reads the seventeen run sets in TESTS (1,963 runs): the fourteen registered online tests, from Plan B's dev
+sweep (15 Sep) to the SOT confirm (5 Dec); two exploratory sets the figures read before the final ladder
 (upgrade screen 3, the 20 Nov ladder); and A0 run again (19 Oct, exploratory: the noise yardstick for G2).
 Upgrade screen rounds 1 and 2 and the planner's three dev sweeps are not in it. It reads them as
 make_impact_charts.py does, through manifest.read_manifest and analyze_curves.read_metrics, and makes no run
@@ -48,7 +48,7 @@ from manifest import read_manifest  # noqa: E402
 # (test, manifest, {arm: the levels its page gives over all the arm's runs}), oldest first. The pages, in
 # docs/1-goose-upgrades/: plan-B-dev-sweep-results (no totals: the runs' own sums), plan-B-confirm-sweep-results,
 # option-1-dev-results, option-1-confirm-results, upgrade-confirm-results, carry-results,
-# upgrade-screen3-results; docs/3-glassbox/: g2-online, a0-fresh, dev-sweep-2, g4-confirm;
+# upgrade-screen3-results, sot-confirm-results; docs/3-glassbox/: g2-online, a0-fresh, dev-sweep-2, g4-confirm;
 # docs/4-knowledge-planner/: kp-results, kp-ladder, kp-explorer-results, kp-fixes-results, kp-final-results.
 TESTS = [
     ("plan-B-dev", "results/sweeps/sweep_20260915_200509.manifest", {"A0": 25, "A1": 32, "A2": 27, "A3": 27}),
@@ -71,6 +71,7 @@ TESTS = [
      {"SOT-KP21": 59, "SOT-KP21F": 67, "SOT-KP21B": 60}),
     ("kp-final", "results/kp/final/20261204_185507/manifest.tsv",
      {"goose": 16, "adopted": 31, "SOT": 40, "SOT-KP": 63, "SOT-KP21F": 66}),
+    ("sot-confirm", "results/kp/sot_confirm/20261205_012113/manifest.tsv", {"adopted": 46, "SO": 65, "SOT": 62}),
 ]
 COLUMNS = ["test", "manifest", "arm", "game", "tier", "seed", "budget", "actions_taken", "levels",
            "levelup_actions", "won", "run_dir"]

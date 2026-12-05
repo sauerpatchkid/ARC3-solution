@@ -8,7 +8,7 @@ project with published work. The rest come from what the planner's tests left op
 
 | Idea | Work | What we know so far |
 |---|---|---|
-| Run `SOT` at the full budget (100,000 actions) | about 56 GPU-hours for 25 games x 3 seeds | tested at 5,000 actions only |
+| Run `SO` or `SOT` at the full budget (100,000 actions) | about 56 GPU-hours for `SOT` on 25 games x 3 seeds, about a third of that for `SO` | at 5,000 actions `SOT` passed two registered tests, and `SO` (without the extra training) made 65 levels to `SOT`'s 62 in the SOT confirm, with no rule |
 | Keep Goose's network across levels | 1 to 2 days | not built; carrying no-op colours and goal hints between levels was built and failed its test ([carry-results.md](../docs/1-goose-upgrades/carry-results.md)) |
 | ACTION7 (undo) and a reset watchdog | 1 day, 6 to 7 GPU-hours | the probes found little for either to act on ([input-probes.md](../docs/1-goose-upgrades/input-probes.md)) |
 | A stronger rule writer through a hosted model | 0.5 to 1 day | every LLM result so far used a local 27B model; the funnel says writing exact rules is where cases are lost |

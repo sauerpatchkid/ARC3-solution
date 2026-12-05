@@ -28,8 +28,8 @@ which.
 | Upgrade confirm (`mb_gated_att`) | 27-28 Sep | **adopted**: 112 against 79; the same code made 101 on 7-8 Nov | [plan](1-goose-upgrades/upgrade-confirm.md), [results](1-goose-upgrades/upgrade-confirm-results.md) |
 | Input probes | 10 Nov | a reset watchdog and ACTION7 have little to act on | [probes](1-goose-upgrades/input-probes.md) |
 | Carry between levels | 12-13 Nov | **failed** its registered test: later levels no sooner (23 races against 22) | [design](1-goose-upgrades/carry-inside-goose.md), [results](1-goose-upgrades/carry-results.md) |
-| Upgrade screen 3 (`SOT`) | 16-17 Nov | exploratory: 22 against 15 at seed 0; then, under the final ladder's registered rule, **`SOT` beat the adopted Goose**, 40 against 31 (section 4) | [plan](1-goose-upgrades/upgrade-screen3.md), [results](1-goose-upgrades/upgrade-screen3-results.md) |
-| `SOT` confirm | 5 Dec | registered; running on seeds 23 to 25 | [test](1-goose-upgrades/sot-confirm-test.md) |
+| Upgrade screen 3 (`SOT`) | 16-17 Nov | exploratory: 22 against 15 at seed 0; then **`SOT` beat the adopted Goose** in two registered tests: the final ladder (section 4) and its confirm (below) | [plan](1-goose-upgrades/upgrade-screen3.md), [results](1-goose-upgrades/upgrade-screen3-results.md) |
+| `SOT` confirm | 5 Dec | registered: **`SOT` confirmed**, 62 against 46 on seeds 23 to 25; without the extra training (`SO`) 65, with no rule | [test](1-goose-upgrades/sot-confirm-test.md), [results](1-goose-upgrades/sot-confirm-results.md) |
 
 ## 2. Earlier LLM methods
 

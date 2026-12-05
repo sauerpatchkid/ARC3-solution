@@ -31,7 +31,7 @@ adopted):
 |---|---|---|---|
 | Goose | | 8.0 | baseline |
 | Adopted Goose | | 15.5 | |
-| + three upgrades (`SOT`) | a bandit over map schedules, clicks chosen by shape, more training | 20.0 | passed: 40 against the adopted Goose's 31 (seeds 21, 22); its own confirm runs on seeds 23-25 |
+| + three upgrades (`SOT`) | a bandit over map schedules, clicks chosen by shape, more training | 20.0 | passed twice: 40 against the adopted Goose's 31 (seeds 21, 22), and 62 against 46 in its confirm (seeds 23-25) |
 | + Knowledge Planner | a groupmate's planner for the levels after the first | 31.5 | passed in its own test: 62 against 44 and 47 (seeds 11, 12), all on ft09 and lp85 |
 | + explorer and six repairs | the groupmate's explorer on the later levels of games with keys; four repairs to the planner, two to the explorer | 33.0 | the explorer alone stayed inside the noise (59 against 58 and 57); with the repairs, passed (67 against 59 and 60), mostly lp85 |
 
@@ -40,7 +40,9 @@ What we found:
 - **Exploration did most of the work.** Two rounds of upgrades took Goose from 54 to 79 to
   101-112 levels. The same adopted code made 112 levels in one sweep and 101 in another,
   which is the size of the run-to-run noise. A third round (`SOT`) beat the adopted Goose
-  at 5,000 actions under a rule written first: 40 levels against 31.
+  at 5,000 actions in two tests registered first (40 levels against 31, then 62 against 46).
+  In the second, the same upgrades without the extra training made 65 at the adopted
+  Goose's speed (no rule).
 - **The LLM's rules did not add levels.** Glassbox passed its pre-registered confirm (110
   levels against 101) inside the noise, and the guide's LLM-free part, tested alone, did
   not reach later levels sooner (it was faster on 23 levels, the plain agent on 22). The
@@ -103,8 +105,8 @@ shared code.
 
 ## Reproducing the figures and verdicts
 
-Run output lives under `results/`, which is not in git. One row per run (1,738 runs: the
-13 registered online tests, upgrade screen 3, the 20 Nov ladder and A0 run again), with the
+Run output lives under `results/`, which is not in git. One row per run (1,963 runs: the
+14 registered online tests, upgrade screen 3, the 20 Nov ladder and A0 run again), with the
 action at which each level was completed, is in [docs/reports/runs.csv](docs/reports/runs.csv).
 From a machine that has the runs:
 
