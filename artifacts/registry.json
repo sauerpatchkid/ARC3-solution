@@ -222,6 +222,42 @@
    "files": {
     "artifacts/glassbox_templates_v1.jsonl": "c263262ecffd8d751adbf459c4fd12e85dff22e15c20d6dbc94d60a34d772ce0"
    }
+  },
+  {
+   "name": "glassbox_book_pool_g0b_g1",
+   "kind": "artifact",
+   "frozen": "2026-12-04",
+   "source_games": [
+    "cd82",
+    "dc22",
+    "ft09",
+    "g50t",
+    "m0r0",
+    "tr87",
+    "tu93",
+    "vc33"
+   ],
+   "note": "Glassbox's rule book pool_g0b_g1 (built 18 Oct from the G0b and G1 offline runs, dev games only): the 16 files the online guide reads (s3_check/<game>_L*.book.json, s2_write/<game>/candidates.jsonl), copied from results/glassbox/pool_g0b_g1 on 4 Dec 2026, after G4. G2, dev sweep 2 and G4 ran with it. Use: EVAL_GB=1 EVAL_GB_BOOK=$PWD/artifacts/glassbox_book.",
+   "n_files": 16,
+   "sha256": "3ed8e5a4f4b70c86ff2d79cf3f37b15710cce1250cf81f4bd1879f55e5a5da36",
+   "files": {
+    "artifacts/glassbox_book/s2_write/cd82/candidates.jsonl": "216ebc961f849101ceff70cbf89f66555daa8d44e3e17ab749d089312f4127d4",
+    "artifacts/glassbox_book/s2_write/dc22/candidates.jsonl": "f587362a4c60dde6b10a054d7fdcd3f2756b703fe5cd55e43a69dc34e3160ee3",
+    "artifacts/glassbox_book/s2_write/ft09/candidates.jsonl": "c927985e63b7b14dce7692cb45b5b617f711789744ab325e4fc995cf7eee9db3",
+    "artifacts/glassbox_book/s2_write/g50t/candidates.jsonl": "5241210fd070a494e1e32a72d2985bfc2bbab0f77baf51c2aba3d47135502ebb",
+    "artifacts/glassbox_book/s2_write/m0r0/candidates.jsonl": "b6c7a13563649b39f2750593c11bd1ce7def995911efcfb6d2ef8e32a9b53eb8",
+    "artifacts/glassbox_book/s2_write/tr87/candidates.jsonl": "fe1c582a4c87271190d788992e9fa32d81f965e75b394e38f7e2eacbba7dbb19",
+    "artifacts/glassbox_book/s2_write/tu93/candidates.jsonl": "d6602f7f3c23563698dd17bd81c39c5a801ad760fa989cf81ac31174dca482ed",
+    "artifacts/glassbox_book/s2_write/vc33/candidates.jsonl": "87952700c1223fd08c607c3626985891016e0eb700d97bbf262190f7550d69ed",
+    "artifacts/glassbox_book/s3_check/cd82_L2.book.json": "ddc6ec5ac567a1999fd77aec4b2329638ad6d65322a45de79507b3bb7e1d3a3c",
+    "artifacts/glassbox_book/s3_check/dc22_L1.book.json": "918e7f9dbda7ceae8e950def4a74943745f8bd2162e3bd3c27ce25c0f378b5f4",
+    "artifacts/glassbox_book/s3_check/ft09_L1.book.json": "197e0c53bf17c38dc6802646f72d082ebd5fda0e8a6ba9b135424925368d997a",
+    "artifacts/glassbox_book/s3_check/g50t_L1.book.json": "4b0952a7162acffdee24da5d6945383f4a9a0b74b5a6a2ddd90cd769f6a0f2a9",
+    "artifacts/glassbox_book/s3_check/m0r0_L1.book.json": "388974d69788ec27ebfad31a1c71ab0630173404caf3a8ad2b9cdfad69e7c600",
+    "artifacts/glassbox_book/s3_check/tr87_L1.book.json": "306e4577667f60c389d6d2cf2c5ba42cc75e8002378bf1b9e10045794bf506d2",
+    "artifacts/glassbox_book/s3_check/tu93_L1.book.json": "81ba4f6d3fff7481b766d79bbf60240b8050e12ed9901f308a819d33cb4043bf",
+    "artifacts/glassbox_book/s3_check/vc33_L1.book.json": "b53aaf9f2cf7ebdc307821f67b1e32b3d483940650e1f181b7e5d9fc67daae08"
+   }
   }
  ],
  "events": [

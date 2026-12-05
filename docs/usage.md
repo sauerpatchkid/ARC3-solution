@@ -125,8 +125,8 @@ uv run python compute_metrics.py results/runs/<ts>/ft09/transitions \
 - Cross-game curriculum (one brain across a game list):
   `uv run python run_curriculum.py --games ft09,dc22,ls20`.
 - Glassbox has its own commands, one per stage: `make gb-help`. The guided
-  agent is `mb_gated_att` with `EVAL_GB=1 EVAL_GB_BOOK=<an offline run>`; the
-  book lives under `results/glassbox/`, outside git.
+  agent is `mb_gated_att` with `EVAL_GB=1 EVAL_GB_BOOK=$PWD/artifacts/glassbox_book`,
+  the rule book G4 ran with (registered in `artifacts/registry.json`).
 - The Knowledge Planner: `EVAL_KP=1` on a `--agent goose` run. Its test:
   `uv run python experiments/kp/kp_test.py plan` (also `status`, `verdict`);
   what it does on recordings, on the CPU: `uv run python tools/kp_offline.py takeover`.
