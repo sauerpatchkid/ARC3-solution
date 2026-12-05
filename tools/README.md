@@ -1,9 +1,9 @@
-# tools/: checks, verdicts and offline drivers
+# Tools: checks, verdicts and offline drivers
 
-Commands that read finished runs or recordings, or check the code. Most need
-no GPU. What starts a run is in [`experiments/`](../experiments/README.md) or
-the root `Makefile`; each tool's first lines say the problem it fixes and how
-to call it.
+Commands that read finished runs or recordings, or check the code; most need no GPU. Two
+also run the agent: `cpu_check.py` (on the CPU) and `gb_sweep.py` (Glassbox's online
+sweeps, on the GPU). The other launchers are in [`experiments/`](../experiments/README.md)
+and the root `Makefile`. Each tool's first lines say what it is for and how to call it.
 
 ## For any agent
 

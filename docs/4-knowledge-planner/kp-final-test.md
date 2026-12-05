@@ -6,8 +6,8 @@ of the project complete in 5,000 actions, and does upgrade screen 3's step
 
 **Status: written and frozen on 4 Dec 2026, before any run.** Nothing under
 "The test" is edited once the first run starts; corrections go under "Changes
-after the start". It runs at Matt's word (4 Dec: one last run for the report,
-the shorter option of two seeds).
+after the start". Requested on 4 Dec as one last run for the report, with two seeds
+(the shorter of two options).
 
 Why it is run: the report's headline figure (`docs/reports/impact_levels.png`,
 5,000-action panel) mixes seeds from separate tests, its last column rests on

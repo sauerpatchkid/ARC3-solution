@@ -1,4 +1,4 @@
-# docs/reports/
+# Reports: figures and tables
 
 Figures and tables for the final report, and the scripts that make them. Each script reads
 finished runs under `results/` (not in git) and writes here.
@@ -10,6 +10,6 @@ finished runs under `results/` (not in git) and writes here.
 | `impact_efficiency.png` | levels against actions spent | `make_impact_charts.py` |
 | `impact_by_game.png` | every game at every step | `make_impact_charts.py` |
 | `impact_seed_totals.csv`, `impact_by_game.csv` | the numbers behind the four figures (each figure also has a PDF) | `make_impact_charts.py` |
-| `runs.csv` | one row per run of every registered test, with the action at which each level was completed | `make_runs_table.py` |
+| `runs.csv` | one row per run of the registered online tests and the other runs the figures read, with the action at which each level was completed | `make_runs_table.py` |
 | `report-notes.md` | the report's outline, evidence and cost tables, limits, outside numbers and credits | written by hand |
 | `Goose_Semester2_Progress.docx`, `Goose_Upgrade_Options.docx`, `goose_options_comparison.png` | progress documents for the advisor, September 2026 | `make_progress_doc.py`, `make_upgrade_doc.py`, `make_options_chart.py` |

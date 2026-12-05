@@ -6,21 +6,24 @@ runs. The results are in the [README](../README.md); the rules for changing shar
 
 ## Install
 
-Prereqs: WSL2 + Ubuntu, an NVIDIA GPU with the Windows driver, `uv`, and `make`.
+Needs Linux or WSL2 (Ubuntu), an NVIDIA GPU, `uv` and `make`; under WSL2 the NVIDIA
+driver is the Windows one.
 
 ```bash
-git clone --recurse-submodules <your-fork-url> ARC3-solution
+git clone --recurse-submodules https://github.com/sauerpatchkid/ARC3-solution.git
 cd ARC3-solution
 git submodule update --init --recursive   # if you forgot --recurse-submodules
 make install
-uv pip install arc-agi                    # the local engine; not on PyPI mirrors
+uv pip install arc-agi==0.9.9             # the local game engine, installed on its own
 make check                                # verifies deps, agents, isolation
-make bench-fg SUITE=smoke                 # ~30 s end-to-end proof it works
+make bench-fg SUITE=smoke                 # about 30 s: proves it all runs
 ```
 
-Put an ARC API key in `ARC-AGI-3-Agents/.env` (needed for the hosted API and for
-the local engine's one-time game download). Copy `.env.example` (dot, not hyphen).
-`make help` lists everything.
+Local runs need no API key: the engine asks the ARC API for an anonymous one and
+downloads each game into `environment_files/` the first time it is played. Only the
+hosted API path (`make action`) needs your own key: copy
+`ARC-AGI-3-Agents/.env.example` to `ARC-AGI-3-Agents/.env` and set `ARC_API_KEY`.
+`make help` lists every command.
 
 ## Add your own agent
 
@@ -30,8 +33,8 @@ No file outside `custom_agents/` needs to change.
 cp custom_agents/TEMPLATE.py custom_agents/my_agent.py
 ```
 
-`TEMPLATE.py` is a working random agent with the whole contract wired up; its
-docstring documents the surface the runner drives. Add one line to `REGISTRY`
+`TEMPLATE.py` is a working random agent with the whole interface wired up; its
+docstring lists what the runner calls. Add one line to `REGISTRY`
 in `custom_agents/__init__.py`:
 
 ```python
@@ -55,9 +58,9 @@ Seeding, the action cap, the transition corpus, metrics, the benchmark suites
 and the comparison table all work for your agent once it is registered, because
 they go through `eval_common.py` and the corpus.
 
-**The one hard rule:** log every transition, before any filtering of your own.
-All metrics are computed from the corpus. `inspect_corpus.py` is the schema
-authority: if it loads your shards, you are in contract.
+One rule: log every transition, before any filtering of your own, because every
+metric is computed from the recorded moves. If `inspect_corpus.py` can load your
+`.npz` files, the format is right.
 
 ## The frozen benchmark
 
@@ -73,35 +76,33 @@ make compare M1=<reference manifest> M2=<your manifest>
 
 | Suite | What | Cost |
 |---|---|---|
-| `smoke` | ft09, 1 seed, 2k actions | ~30 s: does it run at all |
-| `quick` | 3 games × 2 seeds × 20k | ~15 min: for iterating, **not for reporting** |
-| `standard` | 6 games × 3 seeds × 100k | ~3.8 h: **report this one** |
-| `full` | all 25 games × 1 seed × 100k | ~5.3 h: breadth, not statistical power |
+| `smoke` | ft09, 1 seed, 2k actions | about 30 s: does it run at all |
+| `quick` | 3 games x 2 seeds x 20k | about 15 min: for iterating, not for reporting |
+| `standard` | 6 games x 3 seeds x 100k | about 3.8 h: the one to report |
+| `full` | all 25 games x 1 seed x 100k | about 5.3 h: breadth, not statistical power |
 
 The project's own headline numbers use none of these suites: the
-100,000-action comparisons ran all 25 games × seeds 0, 1 and 2 (54 → 79 → 101
-to 112; G4's 110 vs 101), and the planner's three tests 25 games × 2 seeds ×
+100,000-action comparisons ran all 25 games x seeds 0, 1 and 2 (54 → 79 → 101
+to 112; G4's 110 vs 101), and the planner's three tests 25 games x 2 seeds x
 5,000 actions. `standard` stays the suite for comparing your agent with a
 teammate's.
 
-**Changing a suite invalidates every comparison already made with it.** Add a
+Changing a suite invalidates every comparison already made with it, so add a
 new suite instead. `make compare` refuses manifests that did not run the same
 games and seeds.
 
-**Reading a comparison.** Never read one exploration metric alone: a high
+When reading a comparison, never judge by one exploration metric alone: a high
 `meaningful` change rate only means the frame keeps changing. Judge by `levels`
 and `uniq/act`, with `redundancy` and `act/s` as the cost side, and report
-`k/n seeds reached` next to any level median. **Runs are not reproducible
-seed-for-seed on the GPU** (two runs with the same seed first differ anywhere
-from the first moves to a few thousand actions: in upgrade screen 3's 25 pairs
-the median was action 482, and 7 differed before action 300), so compare
-distributions across seeds.
+`k/n seeds reached` next to any level median. GPU runs are not reproducible seed
+for seed ([Measurement caveats](#measurement-caveats)), so compare distributions
+across seeds.
 
 ## Run, score, compare
 
 ```bash
 EVAL_SEED=0 EVAL_MAX_ACTIONS=10000 PYTHONHASHSEED=0 \
-    uv run python run_local.py --game ft09 --agent mb_gated_att     # ~120 act/s
+    uv run python run_local.py --game ft09 --agent mb_gated_att     # about 120 act/s
 uv run python compute_metrics.py results/runs/<ts>/ft09/transitions \
     --game ft09 --agent mb_gated_att --seed 0 --suite results/local_suite.csv
 ```
@@ -117,8 +118,8 @@ uv run python compute_metrics.py results/runs/<ts>/ft09/transitions \
 - `tools/levels_by_budget.py --base <manifest>:<arm> --new <manifest>:<arm>`
   compares two arms on *when* levels were completed: levels by action budget,
   AULC, and which arm finished each level in fewer actions. No verdict.
-- **Did my change alter the agent?** GPU runs can't answer that. Record 2,000
-  moves on the CPU before and after and compare them move for move:
+- Did a change alter the agent? GPU runs can't answer that. Record 2,000 moves
+  on the CPU before and after and compare them move for move with
   `tools/cpu_check.py`.
 - Ad-hoc sweeps you won't report: `make sweep`, `make long`, `make random`.
   Anything compared against a teammate goes through `make bench`.
@@ -127,13 +128,15 @@ uv run python compute_metrics.py results/runs/<ts>/ft09/transitions \
 - Glassbox has its own commands, one per stage: `make gb-help`. The guided
   agent is `mb_gated_att` with `EVAL_GB=1 EVAL_GB_BOOK=$PWD/artifacts/glassbox_book`,
   the rule book G4 ran with (registered in `artifacts/registry.json`).
-- The Knowledge Planner: `EVAL_KP=1` on a `--agent goose` run. Its test:
-  `uv run python experiments/kp/kp_test.py plan` (also `status`, `verdict`);
-  what it does on recordings, on the CPU: `uv run python tools/kp_offline.py takeover`.
-  A word in front of `kp_test.py` picks another run set (`LADDER=1`, `E21=1`,
-  `E21TEST=1`, `FIX=1`, `FIXTEST=1`: the table in
-  [`experiments/README.md`](../experiments/README.md)). Figures and tables of
-  several agents at one budget: `experiments/kp/ladder_chart.py` and
+- The Knowledge Planner runs behind `SOT`, as in every test: `EVAL_KP=1` with
+  `EVAL_LABEL=novel EVAL_RETURN_MAP=1 EVAL_UPGRADES=bars,map_sched,attempt,objclick
+  EVAL_TRAIN_EVERY=1 EVAL_TRAIN_RECENT=16` on a `--agent goose` run. Its tests:
+  `uv run python experiments/kp/kp_test.py plan` (also `status`, `verdict`); an
+  environment variable before the command picks the run set (`DEV=1`, `LADDER=1`,
+  `FINAL=1` and others: the table in [`experiments/README.md`](../experiments/README.md)).
+  What the planner does on recordings, on the CPU:
+  `uv run python tools/kp_offline.py takeover`. Figures and tables of several
+  agents at one budget: `experiments/kp/ladder_chart.py` and
   `experiments/kp/sweep_table.py`.
 - The four figures of the whole project, each as PNG and PDF:
   `uv run python docs/reports/make_impact_charts.py` (it reads finished runs
@@ -143,9 +146,9 @@ uv run python compute_metrics.py results/runs/<ts>/ft09/transitions \
   `docs/reports/runs.csv`.
 - The planned levels on the benchmark's own action-efficiency scale (RHAE,
   against each level's human baseline): `experiments/kp/rhae_table.py`.
-- Hosted API path (unchanged, slower): `make action`. It needs
-  `git -C ARC-AGI-3-Agents apply ../harness_patches.patch` once. Don't mix API
-  and local numbers: the game seed differs.
+- Hosted API path (unchanged, slower): `make action`. It needs your
+  `ARC_API_KEY` (see Install) and `git -C ARC-AGI-3-Agents apply ../harness_patches.patch`
+  once. Don't mix API and local numbers: the game seed differs.
 
 ## The evaluation contract (`eval_common.py`)
 
@@ -181,6 +184,8 @@ index: `0-4` = ACTION1–5, `5 + 64*y + x` = ACTION6 at column x, row y.
 ```
 ARC3-solution/
 ├── README.md, CONTRIBUTING.md # the overview; the rules for changing shared code
+├── Makefile                   # make help lists every command
+├── requirements.txt           # pinned dependencies (arc-agi is installed on its own)
 │
 ├── custom_agents/             # all live agents (README.md inside)
 │   ├── __init__.py            #   the agent registry: add yours here
@@ -195,12 +200,11 @@ ARC3-solution/
 │   ├── kp_bridge.py, kp_fixes.py, kp_ref/   # the Knowledge Planner: bridge, repairs, a groupmate's files (unedited)
 │   ├── gridtools.py, random_agent.py, view_utils.py   # shared helpers, the random floor
 │   └── gb/                    #   Glassbox: one file per stage (README.md inside)
-├── legacy/                    # earlier methods, frozen (README.md inside)
+├── legacy/                    # earlier methods and finished launchers, frozen; nothing
+│                              #   live imports it, and make check enforces that
 ├── future/                    # ideas not built yet (README.md inside)
-├── docs/                      # every write-up: README.md (the map), usage.md, 1-goose-upgrades/,
-│                              #   2-llm-history/, 3-glassbox/, 4-knowledge-planner/,
-│                              #   reports/ (the figures of the whole project, report-notes.md: the
-│                              #   report's notes, runs.csv: one row per run, the advisor's documents)
+├── docs/                      # the write-ups (README.md is the map) and this guide;
+│                              #   reports/: the figures, runs.csv and the report's notes
 │
 ├── run_local.py               # run one agent on one game (the local engine)
 ├── run_curriculum.py          # several games in a row, one persistent brain
@@ -237,29 +241,13 @@ ARC3-solution/
 └── results/                   # all run output (not in git)
 ```
 
-## Why `legacy/` cannot affect your runs
-
-`legacy/` holds the previously tried methods (index: `legacy/README.md`). You
-can ignore it. It is isolated by three mechanisms, all enforced by
-`make check`:
-
-1. **No live file imports it.** The arrow points one way: archived code may
-   read the baseline, nothing live reads archived code. Glassbox *copied* what
-   it reuses from Rulebook v2 into `custom_agents/gb/core/`.
-2. **No baseline tooling runs it.** The root Makefile and `sweep.sh` never call
-   into `legacy/` or the LLM's environment.
-3. **Separate virtualenv.** The LLM server runs in `.venv-llm` (vLLM and its
-   own torch), built by `experiments/llm/make_env.sh`, so it never touches the
-   baseline's pinned torch.
-
 ## Comparing agents
 
-The random agent samples uniformly over the *same* masked 5 + 64×64 action
+The random agent samples uniformly over the same masked 5 + 64×64 action
 space Goose samples from, so it is a matched floor for a click-heavy agent.
 Its uplift ratios make change rate, redundancy and coverage comparable across
-games. **Every agent's corpus must be scored by this `compute_metrics.py`**, not
-by its own tooling, or the canonicalizer differs and the comparison means
-nothing.
+games. Score every agent's recordings with this `compute_metrics.py`, not with its own
+tooling: a different canonicalizer makes the comparison meaningless.
 
 ## Measurement caveats
 
@@ -276,8 +264,9 @@ nothing.
   so per-action rates are not strictly comparable across that date.
 - **September's won runs are one level short.** Runs before 3 Oct have no `run_end.json`
   (the engine's level count), so a level finished on a run's final move is missing. Eleven
-  September runs won lp85 and count 7 of its 8 levels, one each in the 54, 79 and 112
-  totals. No verdict changes.
+  September runs won lp85 and count 7 of its 8 levels: one in each of the 54, 79 and 112
+  totals, six in Plan B's dev sweep and two in the return map's dev test (its 45 would be
+  47). No verdict changes.
 - **The ARC-AGI-3 action-efficiency score (RHAE)** is not what `analyze_curves.py
   --human-baselines` prints (that divides by actions since the run's start).
   `experiments/kp/rhae_table.py` uses the official scorer.

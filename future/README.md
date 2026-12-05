@@ -1,6 +1,6 @@
 # Future work
 
-Ideas that are not built yet. Most come from the review of 10 Nov 2026,
+Ideas not built or not fully tested yet. Most come from the review of 10 Nov 2026,
 [improvement-lists-2026-11-10.md](improvement-lists-2026-11-10.md), which also compares the
 project with published work. The rest come from what the planner's tests left open.
 
@@ -19,9 +19,10 @@ project with published work. The rest come from what the planner's tests left op
 | The LLM proposes goal rules where the planner has none | 2 to 3 days | no game yet where it would act: the planner's rules fitted at every clear it reached |
 | Level 1 by planning, with Goose as the fallback | not sized | the planner starts only after a level is cleared |
 | A planner for games whose pieces move | not sized | the groupmate's E22 learned pieces and moves on four of six games but cleared no level by planning, and cost levels on tu93 |
-| The explorer on level 1, handing back to Goose after 1,500 moves | built, off by default | clears level 1 sooner on tu93 and ls20, gains no level by 5,000 actions, and lost g50t's level 1 at one seed |
-| Two fixes inside Goose: the return map marks a first-tried move dead on any game over; a key can be sent on a frame of the wrong shape | each its own switch and test | kept as notes |
-| Goose's progress-bar mask for the planner | small | would put dc22 on the planner's slots in 73% of screens, against 42%; the planner needs 95% |
+| The explorer on level 1, in a longer run | built (`kp_fix_l1.toml`), off by default | at 5,000 actions it clears level 1 sooner on tu93 and ls20, gains no level, and lost g50t's level 1 at one seed |
+| Two bugs in Goose: the return map marks a first-tried move dead after any game over, and a key can be sent on a frame of the wrong shape | each needs its own switch and test | noted, not fixed |
+| Goose's progress-bar mask for the planner | small | by estimate, 73% of dc22's level-1 screens would fit the planner's object slots, against 42% now; the planner needs 95% |
+| A clean port of the planner into separate, tested files | 2 to 3 days | worth it only if the planner stays, or for runs much longer than 5,000 actions; it cost 4% per action |
 
 ## Notes for building
 

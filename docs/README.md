@@ -13,8 +13,10 @@ figures and the notes for the final report.
 | [4-knowledge-planner](4-knowledge-planner/) | a groupmate's planner for the levels after the first; no LLM |
 | [reports](reports/) | the figures, one row per run ([runs.csv](reports/runs.csv)), the report's notes ([report-notes.md](reports/report-notes.md)) |
 
-Levels are counted on the 25 public games: 3 seeds x 100,000 actions a game up to G4, and
-1 to 3 seeds x 5,000 actions from upgrade screen 3 on.
+Unless a row says otherwise, levels are summed over the 25 public games: 3 seeds x 100,000
+actions a game up to G4, and 1 to 3 seeds x 5,000 actions from upgrade screen 3 on. Some
+rows (the dev sweeps, G2, A0 run again, the carry test) used fewer games; their pages say
+which.
 
 ## 1. Goose upgrades
 
@@ -27,13 +29,13 @@ Levels are counted on the 25 public games: 3 seeds x 100,000 actions a game up t
 | Input probes | 10 Nov | a reset watchdog and ACTION7 have little to act on | [probes](1-goose-upgrades/input-probes.md) |
 | Carry between levels | 12-13 Nov | **failed** its registered test: later levels no sooner (23 races against 22) | [design](1-goose-upgrades/carry-inside-goose.md), [results](1-goose-upgrades/carry-results.md) |
 | Upgrade screen 3 (`SOT`) | 16-17 Nov | exploratory: 22 against 15 at seed 0 | [plan](1-goose-upgrades/upgrade-screen3.md), [results](1-goose-upgrades/upgrade-screen3-results.md) |
-| `SOT` confirm | 4-5 Dec | registered; running | [test](1-goose-upgrades/sot-confirm-test.md) |
+| `SOT` confirm | 4-5 Dec | registered; runs after the final ladder | [test](1-goose-upgrades/sot-confirm-test.md) |
 
 ## 2. Earlier LLM methods
 
 | Method | Result | What it taught | Pages |
 |---|---|---|---|
-| Judge and heuristics (semester 1) | at chance; never beat a one-line rule | judging single moves does not help | `legacy/llm_track/README.md` |
+| Judge and heuristics (semester 1) | at chance; never beat a one-line rule | judging single moves does not help | [README](../legacy/llm_track/README.md) |
 | Coach | 21 hits against 21.2 expected by chance | advice from a text summary is not enough | [plan](2-llm-history/plan-A-llm-advisor.md), [Coach](2-llm-history/llm-coach.md), [results](2-llm-history/coach-probe-results.md) |
 | Rulebook v1 | 2 of 8 games; rules did not carry to the next level | replay checking works; rules must carry | [plan](2-llm-history/llm-rulebook.md), [Stage A](2-llm-history/rulebook-stageA.md), [Tier 0a](2-llm-history/rulebook-tier0a.md) |
 | Rulebook v2 | 2 of 8 games; 0.0% wrong after re-fitting | carrying is fixed; too few exact rules | [plan](2-llm-history/rulebook-v2.md), [pre-registration](2-llm-history/rulebook-v2-prereg.md), [CP0](2-llm-history/rulebook-v2-cp0-results.md), [CP1](2-llm-history/rulebook-v2-cp1-results.md) |
@@ -63,8 +65,9 @@ Glassbox is split into stages, each fixing one problem
 
 ## 4. Knowledge Planner
 
-Goose plays level 1. At each level clear the planner learns what is clickable, what a click
-does and which rule holds only on the solved board, then plans the next level to that rule.
+Goose plays level 1. Each time a level is cleared, the planner learns what is clickable,
+what a click does and which rule holds only on the solved board, then plans the next level
+to that rule.
 It is a groupmate's agent (their E20), run unedited through a bridge
 (`custom_agents/kp_bridge.py`). Every run is at 5,000 actions; the planner runs on top of
 Goose with upgrade screen 3's upgrades (`SOT`).
@@ -83,9 +86,14 @@ Goose with upgrade screen 3's upgrades (`SOT`).
 ## Notes
 
 - Ideas not built yet are in [future/](../future/README.md).
-- Older pages cite file paths as they were when written. Plans lived in `docs/plans/` until
-  16 Oct; `custom_agents/wm/` is now `legacy/rulebook/wm/` (copied to
-  `custom_agents/gb/core/`); `experiments/upgrade_*` and `experiments/rulebook/` are under
-  `legacy/`; the project's working notes, cited as `CLAUDE.md`, are in `.claude/CLAUDE.md`.
+- Older pages cite paths as they were when written:
+
+  | Cited as | Now |
+  |---|---|
+  | `docs/plans/` | the numbered folders here |
+  | `custom_agents/wm/` | `legacy/rulebook/wm/` (copied to `custom_agents/gb/core/`) |
+  | `experiments/upgrade_*`, `experiments/rulebook/` | `legacy/goose_experiments/`, `legacy/rulebook/experiments/` |
+  | `CLAUDE.md` | the team's working notes (not published) |
+
 - `2-llm-history/plan update.docx` is the outside review of 14 Oct 2026 that
   `rulebook-v2.md` answers in its section 10.5.

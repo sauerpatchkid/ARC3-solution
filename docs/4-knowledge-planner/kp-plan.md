@@ -1,7 +1,6 @@
 # Knowledge Planner (KP): the groupmate's E20 behind Goose with the screen 3 upgrades (`SOT`)
 
-*Implementation plan · 19 Nov 2026, third version: 5,000 actions a run, 2 seeds, `SOT` as the base agent · written for Matt, to be carried out with Claude Code · nothing in it is built yet.*
-*Suggested home in the repo: `docs/4-knowledge-planner/kp-plan.md`. Read from branch `goose-screen3` at `170d117`.*
+*Implementation plan · 19 Nov 2026, third version: 5,000 actions a run, 2 seeds, `SOT` as the base agent · written before any of it was built, against commit `170d117`.*
 
 ## In one line
 
@@ -27,8 +26,7 @@ Matt, 19 Nov: every run is at most 5,000 actions, on all the games, with 2 seeds
 
 ## How to use this file
 
-- The repo's rules apply to everything here (section 12 lists the ones that bite). Do the phases of section 5 in order. Every phase ends in a **STOP**: show Matt the output named there and wait.
-- **Never start a GPU run, or any run over 30 minutes, without asking Matt.** Commit and push only when asked.
+- The phases of section 5 are done in order. Each ends at a STOP, where its output is reviewed before the next begins; section 12 lists the repo rules that apply.
 - Numbers marked *expected* are predictions. Everything else is quoted from the report, the four source files, the repo, or a source in Appendix E.
 - The four source files from the groupmate (`e18_knowledge_planner.py`, `e19_adaptive_planner.py`, `e20_learned_knowledge.py`, `knowledge_bank.py`) are needed in Phase 0. Appendix C has their hashes.
 
@@ -359,7 +357,7 @@ Days are working days; the dates in section 11 assume a start on Fri 20 Nov.
 | # | Task |
 |---|---|
 | 1.1 | `custom_agents/kp_bridge.py` (4.3), `experiments/kp/kp.toml` (4.5), the tagged lines of 4.4, the `check_repo.py` additions, and `tests/test_kp_bridge.py`: the reference plans Toggle's level 2 through the bridge; index conversion both ways; dormancy without clicks; `plan = false` never proposes; an exception inside the reference leaves the run alive and counts one error; a skipped step drops the pending click; the states of torch's global generator and of `np.random` are the same before and after the bridge is built and a level is cleared; `EVAL_KP` with `EVAL_GB` is refused |
-| 1.2 | CPU checks with `tools/cpu_check.py` (**ask Matt first**), kept in `results/cpu_check/<date>_kp/` with a `RESULT.md`, as the earlier checks are. **(a) Off**, the repo's standard pair, 2,000 actions and about 20 minutes a run: before and after the change, `goose` on ft09 and the adopted Goose's flags on tu93. **(b) Dormant, under `SOT`'s flags**, 500 actions: `SOT` with `EVAL_KP=1` on tu93 against `SOT` on tu93. **(c) Passive, under `SOT`'s flags**, 500 actions: `SOT` with `EVAL_KP=1 EVAL_KP_PLAN=0` on cd82 against `SOT` on cd82. cd82 is a click game whose first level is cleared at action 10 (fact 20), so the reference's click recording and its level-clear code both run inside the check; this is the proof that the bridge leaves `SOT`'s random numbers alone. A 500-action `SOT` run takes about 480 training steps, where a standard 2,000-action check takes about 400: expect 20 to 30 minutes each, time the first one, and tell Matt before the rest |
+| 1.2 | CPU checks with `tools/cpu_check.py`, kept in `results/cpu_check/<date>_kp/` with a `RESULT.md`, as the earlier checks are. **(a) Off**, the repo's standard pair, 2,000 actions and about 20 minutes a run: before and after the change, `goose` on ft09 and the adopted Goose's flags on tu93. **(b) Dormant, under `SOT`'s flags**, 500 actions: `SOT` with `EVAL_KP=1` on tu93 against `SOT` on tu93. **(c) Passive, under `SOT`'s flags**, 500 actions: `SOT` with `EVAL_KP=1 EVAL_KP_PLAN=0` on cd82 against `SOT` on cd82. cd82 is a click game whose first level is cleared at action 10 (fact 20), so the reference's click recording and its level-clear code both run inside the check; this is the proof that the bridge leaves `SOT`'s random numbers alone. A 500-action `SOT` run takes about 480 training steps, where a standard 2,000-action check takes about 400: expect 20 to 30 minutes each, time the first one, and tell Matt before the rest |
 | 1.3 | CPU, end to end, with planning: `EVAL_KP=1` on ft09 under **the adopted Goose's flags**, seed 0, cap 5,000 actions (**ask first**; under an hour, less if the game is won). The bridge is the same code under either set of flags, and the adopted Goose trains a fifth as often, which is what makes a CPU run of this length affordable |
 | 1.4 | **The bridge against the reference.** Feed 1.3's own recording to Phase 0.4's driver in `--whole` mode: the recording stands in for the explorer for the whole run. At every step the reference in its own harness must do what the bridge did: propose the same click where the bridge's move was a planned one, and ask the explorer where it was Goose's. The count of planned clicks must equal the one in the run's `kp_stats.json`. Both sides are deterministic, so any difference is a bridge bug |
 | 1.5 | GPU smoke (**ask first**): `kp_test.py smoke` = ft09, lp85, tu93 x seed 14 x 5,000 actions x the arms `SOT` and `SOT-KP` of section 6.1; six runs, about 15 minutes |
@@ -629,7 +627,6 @@ From `CLAUDE.md`. None of these is new.
 - **The rule comes first.** Nothing in `kp-test.md`'s rule is edited after the first run starts; corrections go under "Changes after the start". No commit while the test runs.
 - **A preset name means one thing forever.** This plan creates none.
 - **Never claim a byte-identical comparison of two GPU runs.** Report `k/n` runs reached beside any actions-to-level median. Never report an exploration metric alone.
-- **Ask Matt before any GPU run or any run over 30 minutes. Commit and push only when asked.**
 - **Write-ups:** plain words, one per result, the numbers next to every claim, "exploratory" where no rule was written first.
 
 ---

@@ -1,4 +1,4 @@
-# Notes for the final report (3 Dec 2026)
+# Notes for the final report
 
 This page holds what the final report (Mon 7 Dec 2026) takes from the repo: an
 outline, the claims as they hold, every test with its noise yardstick, the
@@ -8,7 +8,7 @@ new registered result:** the re-scorings dated 3 Dec (the September intervals,
 `SOT` paired at new seeds, the scores on the benchmark's own scale) are
 descriptive or exploratory. One row per run of the project's tests is in
 [`runs.csv`](runs.csv) (1,488 runs in fifteen run sets: the twelve registered
-online tests of section 5, the two exploratory sets the figures also read,
+online tests of section 4, the two exploratory sets the figures also read,
 upgrade screen 3 and the ladder, and A0 run again of 19 Oct; written by
 [`make_runs_table.py`](make_runs_table.py)). Screen rounds 1 and 2 and the
 planner's three dev sweeps are not in it. The figures are
@@ -22,41 +22,7 @@ planner's three dev sweeps are not in it. The figures are
 Two terms used below. "Levels a seed" is the levels completed on the 25 games
 by one run of each game. "Better / same / worse" counts (game, seed) pairs.
 
-## 1. The review of 3 Dec
-
-An outside review proposed 16 changes before the report. Each was checked
-against the repo by two separate passes (its facts recomputed from the runs,
-its merit judged against the repo's rules). All 16 are worth doing; 9 needed
-a change first (1, 2, 4, 5, 6, 7, 10, 13 and 16), and the others gained a
-detail (3, 8, 9, 11, 12, 14, 15). The changes are folded in below. "Done"
-means done, committed and pushed on 3 Dec at Matt's word. Most of it was
-text; 1, 6, 8, 9, 10, 13 and 15 (the docstrings' AST check) also needed a
-short CPU run.
-
-| # | The proposal | What the check changed | State on 3 Dec |
-|---|---|---|---|
-| 1 | Give the adopted Goose as 101 to 112 | 54 and 79 are one sweep, so only 79 → 112 lacked a same-day control; 101 still passes the same rule against 79 (+22 [+1, +46]); "checked move for move" means each code change, on the CPU | Done: the README, the docs map, custom_agents/README.md, the adoption page |
-| 2 | Word Glassbox as a null result, with the funnel as diagnosis | Keep the registered verdict ("passed its rule"); say no effect of the *guide* was shown, with or without the LLM's rules | Done as a proposed sentence (section 3); the wording is Matt's to confirm |
-| 3 | The planner as a tuned-tier demonstration, and its credit | The repo already framed it so; credit splits three ways | Done (section 3, README); naming waits on the groupmate |
-| 4 | Say what "held out" means for each result | The 10 games never in a Goose dev sweep or screen are not held out (their recordings shaped `bars` and the novelty label); "the explorer" means E21 here, so "Goose's upgrades" | Done (section 4, README, the tier figure) |
-| 5 | An outline built on the results | Leave glassbox-plan.md section 11 as the 16 Oct record; the September baseline replaces "the level-2/3 ceiling" | Done (section 2; a dated pointer in the plan) |
-| 6 | One limits paragraph | The 1.4x is measured on ft09 only; added: 112 then 101 on the same code, games without ACTION7, levels not RHAE, and September's won runs counted one level short (found while checking) | Done (section 8, README) |
-| 7 | Refresh the outside numbers after 4 Dec | 4 Dec is the Kaggle competition only; the leaderboard can be dated now, and its 96-100% are the provider-adapter harness | Done (section 9): the leaderboard read on 3 Dec, the competition's results on 4 Dec |
-| 8 | The held-out split as the lead figure, with intervals; September's intervals | A dot per seed, no per-column interval (the paired ones are in section 6); the bottom row is held out from Glassbox and the planner, not from Goose | Done: `impact_tiers.png` and a PDF of every figure; the intervals on the two adoption pages |
-| 9 | Pool the `SOT` runs that exist | Lead with seeds 11 and 12, which did not choose `SOT`: +12 [+3, +22]; exploratory | Done (kp-ladder.md, section 3) |
-| 10 | The planned levels as RHAE | `analyze_curves.py` divides by the actions since the run's start (150 to 740 times too small on ft09's planned levels); scored instead with the official scorer, and 0 under the 5x cut-off | Done: `experiments/kp/rhae_table.py`, section 10, kp-results.md |
-| 11 | One evidence table, one cost table | Four README tables, not three; the noise yardstick named per row; `g1-offline-rules.md`'s "CP1: 9.66M" corrected to 7.66M | Done (sections 5 and 7) |
-| 12 | Point the report's link at `glassbox`; tag the commit | A commit permalink needs no GitHub change | Section 12 says how; a tag and GitHub's default branch are Matt's |
-| 13 | Put the numbers in git; back up `results/` | The book needs 16 files (4.9 MB), not the whole folder (189 MB); this PC has one physical disk (D: holds the WSL disk image), so a copy there is not a backup | Done: `runs.csv` (1,488 runs: the 12 registered online tests, the 2 exploratory sets the figures read, and A0 run again). The backup, and the book in git or registered, are Matt's |
-| 14 | Credit the origin; check the groupmate's files | The files match the groupmate's hand-in byte for byte; no licence is added | Done: README section 9, section 11 here. Asking the groupmate is Matt's |
-| 15 | Three places where text and code disagree | `action.py` had two more stale texts, and a test forbids the letters "kp" outside tagged lines; ls20's note lives in `benchmark.py`, which stays untouched | Done: the docstrings (no code token changed, checked by comparing the AST), a README note on the protocols, "current" dropped. Matt accepted the AST proof in place of `cpu_check` (3 Dec) |
-| 16 | Run the `SOT` confirm (one night of GPU) | Its gain already repeated at seeds 11-12 (exploratory); the confirm needs a launcher change, a registration and a commit first | Not run on 3 Dec; registered and run on 4-5 Dec (sot-confirm-test.md). The 100,000-action cost is stated as a limit |
-
-Checks run on 3 Dec after the edits: `pytest tests` 387 passed (and the one
-known expected failure), `make check` passed, and the figures and tables
-rebuild byte for byte (`impact_efficiency.png` and both CSVs unchanged).
-
-## 2. An outline that fits the evidence
+## 1. An outline that fits the evidence
 
 [`glassbox-plan.md`](../3-glassbox/glassbox-plan.md) section 11 is the outline
 of 16 Oct, kept as written. The carry test, upgrade screen 3 and the Knowledge
@@ -69,7 +35,7 @@ Planner came after it, so the report follows this one.
      semi-private and private sets (55 games each; arXiv 2603.24621, Table 1)
      were not played here.
    - Goose: StochasticGoose, built at Tufa Labs for the ARC-AGI-3 Agent
-     Preview Competition (section 11). A small CNN that learns, while it
+     Preview Competition (section 10). A small CNN that learns, while it
      plays, which moves change the screen, and samples its moves from that.
    - The problem, stated with the September baseline (not "the level-2/3
      ceiling"). Goose as run in semester 1 completed 54 of the 549 levels
@@ -77,7 +43,7 @@ Planner came after it, so the report follows this one.
      25 games completed a level. The best level per game was none on 14
      games, 1 on 7, 2 on 3 (ar25, cd82, ft09), and lp85 was won outright (all
      8 levels) at one seed, which its September recording counts as 7
-     (section 8)
+     (section 7)
      ([`plan-B-confirm-sweep-results.md`](../1-goose-upgrades/plan-B-confirm-sweep-results.md)).
      In semester 1's July sweep (25 games x 1 seed x 100,000) no game
      completed more than 2 levels: 11 completed one, and 4 of them a second
@@ -91,7 +57,7 @@ Planner came after it, so the report follows this one.
    54 → 79 (the novelty label) → 101 to 112 (`mb_gated_att`), each step
    adopted by a rule written before its run. The return map alone did not
    meet its rule. Then the carry test (registered, FAIL, 13 Nov) and upgrade
-   screen 3 (exploratory, 16-17 Nov). Where the gains are: section 4.
+   screen 3 (exploratory, 16-17 Nov). Where the gains are: section 3.
 3. **What the LLM added, and why not.** The judge (at chance), the Coach (21
    hits against 21.2 expected by chance), Rulebook v1 (2 of 8; rules did not
    carry to the next level) and Rulebook v2 (0.0% wrong after re-fitting, but
@@ -108,9 +74,9 @@ Planner came after it, so the report follows this one.
    repairs switched on, four to the planner and two to the explorer (six of
    the levels on lp85, two Goose's level 1, which is chance). The groupmate's explorer stayed inside the noise. The held-out games are flat.
    On the benchmark's own scale ft09 scores 77.01% and lp85 46.95%, and 0
-   under the 5x cut-off (section 10). How the method is named and credited is
-   Matt's open decision (`kp-plan.md` section 2.3).
-5. **Limits** (section 8).
+   under the 5x cut-off (section 9). How the method is named and credited is
+   still open (`kp-plan.md` section 2.3).
+5. **Limits** (section 7).
 6. **What next** ([`future/README.md`](../../future/README.md)). A confirm of
    `SOT` with a registered rule at 5,000 actions (225 runs, about 5 hours), and
    `SOT` at 100,000 (about 56 GPU-hours). The explorer on level 1 in a longer
@@ -119,16 +85,15 @@ Planner came after it, so the report follows this one.
    screen of sb26 and sc25 sat on the slots, and no arm cleared their level 1). An LLM that proposes goal rules
    where no built-in rule fits (the planner's Phase 5). "LLM plays first,
    Goose takes over" (on hold; it needs the instructor's OK). A stronger,
-   hosted rule writer (an exception to using only local models, Matt's
-   call).
+   hosted rule writer (an exception to using only local models).
 
 Two notes for the writing. In this repo **"the explorer" means the
 groupmate's E21**. **Whether the Knowledge Planner becomes a fifth part is
-Matt's decision**; until then the four parts stand (Goose's upgrades,
+still open**; until then the four parts stand (Goose's upgrades,
 Glassbox, the previously tried methods, future methods) and the planner is
 written up beside them.
 
-## 3. The claims as they hold
+## 2. The claims as they hold
 
 Drafts in the report's voice.
 
@@ -156,7 +121,7 @@ descriptive, not part of any rule): 54 → 79 is +25 [+12, +39]; 79 → 112 is
 worse on every seed in the first four. Games with at least one level went
 from 11 to 18 to 22 of 25. The tool was written on 24 Sep, after Plan B's
 verdict of 22 Sep, and has printed intervals since 3 Oct. As recorded, 54,
-79 and 112 are each one level short (a won lp85 run in each, section 8); no
+79 and 112 are each one level short (a won lp85 run in each, section 7); no
 verdict changes. Two later Goose
 upgrades were not adopted: carrying colour no-ops and goal hints between
 levels failed its registered test (13 Nov), and screen 3's three upgrades are
@@ -187,8 +152,8 @@ main loss; writing exact, trusted rules is. Online, 92% of the rules
 re-fitted to a new level were never demoted, and what steered Goose was
 almost all the LLM-free colour rule: the LLM's no-op rules added at most 3.6
 points of covered moves (ft09). The 83% is the seeing stage's "explained"
-measure, which Matt has not yet confirmed as the perception number. The G4
-wording is Matt's open decision; this paragraph is the proposed text.
+measure, not yet confirmed as the perception number. The G4
+wording is still open; this paragraph is the proposed text.
 
 **The planner.** The Knowledge Planner is a Team B groupmate's planner (their
 E20), run unedited behind Goose through a small bridge. Goose plays level 1.
@@ -235,7 +200,7 @@ launcher change, a registration and a commit first. Pages:
 [`upgrade-screen3-results.md`](../1-goose-upgrades/upgrade-screen3-results.md),
 [`kp-ladder.md`](../4-knowledge-planner/kp-ladder.md).
 
-## 4. What "held out" means, result by result
+## 3. What "held out" means, result by result
 
 "Held out" on the pages means the 15 games that `tiers.py` sets aside. The
 tiers were drawn and registered on 7 Oct 2026 (Rulebook v2's
@@ -259,7 +224,7 @@ was run on ARC-AGI-3's semi-private or private sets.
 | The novelty label (registered; adopted 22 Sep; 100,000 actions) | Plan B's dev sweep: dc22, ft09, g50t, lp85, ls20, tu93 x 3 seeds. Its diagnosis read semester 1's sweeps of all 25 games | the 19 games outside its dev sweep | Levels a seed at 100,000 actions: its 6 dev games 7.67 → 11.00 (+43%), the other 19 games 10.33 → 15.33 (+48%). It carried. On tiers.py's 15: 18 → 28 over 3 seeds, +10 [+3, +19] |
 | The adopted Goose, `mb_gated_att` (registered; adopted 28 Sep; 100,000 actions) | 15 games: Plan B's 6; + re86, wa30 (the return map's dev test); + ar25, su15, tr87, vc33 (screen round 1); + bp35, cn04, sp80 (screen round 2) | no game is held out; 10 games were in no dev sweep or screen (below) | Novelty → adopted (27 Sep): the 15 swept games 19.33 → 28.33 (+47%); the 10 in no dev sweep or screen 7.00 → 9.00 (+29%; up on ka59, lf52, m0r0, s5i5, down on cd82, sb26). It carried less. On tiers.py's 15: 28 → 39, +11 [+0, +22] |
 | Glassbox (G4: ADOPT, 8 Nov, inside the noise; 100,000 actions) | built and tuned on the 8 dev games; the 2 seen games for smoke tests | tiers.py's 15. The 8 A/B-offline games were run offline once (G3), the 7 untouched only inside G4. The book has no rules for them, so the guide used no LLM output there | G4, 3 seeds: 36 against 32 for the same-day Goose (A/B-offline 22 against 19, untouched 14 against 13). The same unguided code made 39 there on 27 Sep. The funnel on the 8 A/B-offline games: 78% / 40% / 5%, against 83% / 57% / 28% on the dev games |
-| Screen 3's `SOT` (exploratory; not adopted; 5,000 actions) | all 25 games at seed 0, the best of seven arms | none: every game was played in the choice (prereg section 11, entry 10) | At seeds 11 and 12, which did not choose it, against the adopted Goose: 44 against 32 on all 25, and 17 against 11 on tiers.py's 15, +6 [+0, +12] (7 / 22 / 1; with `SOT2` +7 [+1, +13]; section 6 gives the command). Pooled with seed 0, where it was chosen: section 6 |
+| Screen 3's `SOT` (exploratory; not adopted; 5,000 actions) | all 25 games at seed 0, the best of seven arms | none: every game was played in the choice (prereg section 11, entry 10) | At seeds 11 and 12, which did not choose it, against the adopted Goose: 44 against 32 on all 25, and 17 against 11 on tiers.py's 15, +6 [+0, +12] (7 / 22 / 1; with `SOT2` +7 [+1, +13]; section 5 gives the command). Pooled with seed 0, where it was chosen: section 5 |
 | The planner (E20), and the six repairs switched on in their test (registered tests, 19 and 21 Nov; 5,000 actions) | the groupmate built E20 on ft09 and lp85, with those games' source code read ([`kp-plan.md`](../4-knowledge-planner/kp-plan.md) section 1.3). The bridge and the repairs were built and checked on the 10 dev and seen games | tiers.py's 15: no run or recording of them was made or read for it before its test (prereg section 11, entry 11) | It made no click on any of the 15. Held-out levels: the planner's test 18 against 17 and 18; the repairs' test 17 against 16 and 16 |
 | The explorer, E21 (registered test, 20 Nov; 5,000 actions) | chosen by this project on cd82 and tu93, from 35 recordings | tiers.py's 15, but its author had run it on 5 of them (ar25, bp35, cn04, ka59, lf52) | All 8 of its levels were on cd82 and tu93. Held-out levels 14 against 17 and 15, all of them Goose's (chance): on the 11 held-out games with keys, where E21 plays, every one is a level 1, and r11l's level 2 came once in each arm |
 
@@ -280,7 +245,7 @@ against 13.0; the adopted Goose of 27 Sep 9.0 against 28.3 (+80% against
 +118%); pooled with its 7-8 Nov run, 8.0 against 27.5 (+60% against +112%).
 So the upgrades carried to the games they were not swept on, by less.
 
-## 5. Every test in one table
+## 4. Every test in one table
 
 ### A. Registered online tests
 
@@ -288,7 +253,7 @@ So the upgrades carried to the games they were not swept on, by less.
 |---|---|---|---|---|---|
 | Plan B dev sweep (15-17 Sep) | 6 games x 3 seeds x 100,000, 4 arms: 72 runs | the novelty label cleared a level on ls20, tu93 and g50t, which the baseline never had; the tried-action mask added nothing | none: a bar written before the run (a level a dev game never reached) | the label goes to the confirm; the mask is dropped | [`plan-B-dev-sweep-results.md`](../1-goose-upgrades/plan-B-dev-sweep-results.md) |
 | Plan B confirm (17-19 Sep) | 25 x 3 x 100,000, 2 arms: 150 runs | the novelty label 79, the baseline 54; 23 / 51 / 1; games with a level 18 and 11 | bootstrap over games, computed 3 Dec: +25 [+12, +39] | ADOPT (22 Sep), by the plan's rule | [`plan-B-confirm-sweep-results.md`](../1-goose-upgrades/plan-B-confirm-sweep-results.md) |
-| The return map, dev test (23-24 Sep) | 8 games x 3 seeds x 100,000, 2 arms: 48 runs | 45 against 32 as recorded (47 counting two lp85 wins the old scoring drops; section 8); 6 / 16 / 2; without tu93, 30 against 28 | bootstrap, computed 3 Dec: +13 [-1, +36] | PASS: to the confirm | [`option-1-dev-results.md`](../1-goose-upgrades/option-1-dev-results.md) |
+| The return map, dev test (23-24 Sep) | 8 games x 3 seeds x 100,000, 2 arms: 48 runs | 45 against 32 as recorded (47 counting two lp85 wins the old scoring drops; section 7); 6 / 16 / 2; without tu93, 30 against 28 | bootstrap, computed 3 Dec: +13 [-1, +36] | PASS: to the confirm | [`option-1-dev-results.md`](../1-goose-upgrades/option-1-dev-results.md) |
 | The return map, confirm (24-25 Sep; stopped by choice after 2 of 3 seeds) | 25 x 2 x 100,000: 50 runs, against the novelty label's | 58 against 50; 11 / 30 / 9; ar25 and tr87 worse on both seeds | bootstrap, computed 3 Dec: +8 [-7, +25] | rule NOT MET: not adopted alone | [`option-1-confirm-results.md`](../1-goose-upgrades/option-1-confirm-results.md) |
 | Upgrade confirm (27-28 Sep) | 25 x 3 x 100,000: 75 new runs, against the novelty label's 75 of 17-19 Sep | `mb_gated_att` 112 against 79; 31 / 36 / 8; no game worse on every seed. The same code on 7-8 Nov: 101 | bootstrap, computed 3 Dec: +33 [+8, +60] (101: +22 [+1, +46]). Two sweeps of one agent: SD about 8 levels | ADOPT (28 Sep); 101 passes the same rule | [`upgrade-confirm-results.md`](../1-goose-upgrades/upgrade-confirm-results.md) |
 | G2 (18-19 Oct; prereg 5b) | 8 dev games x 2 seeds x 100,000, GB and GB-free: 32 runs, against A0's 27 Sep runs | GB 34 against 37 (1 / 12 / 3); GB-free 35 | the dev rule only. Measured after: SD about 2.6 levels per 16 runs ([`a0-fresh.md`](../3-glassbox/a0-fresh.md)) | FAIL | [`g2-online.md`](../3-glassbox/g2-online.md) |
@@ -335,9 +300,9 @@ at most 0.05% masked).
 | The explorer's dev sweep (20 Nov) | 10 dev and seen games x seeds 11, 12 x 5,000: 40 runs | 48 against 46, +2 [+0, +6] | [`kp-explorer.md`](../4-knowledge-planner/kp-explorer.md) |
 | The repairs' dev sweep (20-21 Nov) | the same 10 games and seeds: 40 runs | 51 against 48, +3 [-3, +12]; with the explorer on level 1 too, 50 | [`kp-fixes.md`](../4-knowledge-planner/kp-fixes.md) |
 | `SOT` paired at new seeds (3 Dec; post hoc) | `SOT` from the planner's test, the adopted Goose from the ladder | seeds 11, 12: 44 against 32, +12 [+3, +22], 15 / 31 / 4 (with `SOT2`: 47, +15 [+6, +24]). Seeds 0, 11, 12 pooled: 66 against 47, +19 [+5, +34]. The same agent twice, `SOT2` against `SOT`: +3 [-5, +13]. The tool prints "ADOPT"; no rule was registered | [`kp-ladder.md`](../4-knowledge-planner/kp-ladder.md) |
-| The benchmark's own scale (3 Dec) | the planner's ft09 runs, the repairs' lp85 runs | ft09 77.01%, lp85 46.95%, at both seeds; 0 under the 5x cut-off (section 10) | [`kp-results.md`](../4-knowledge-planner/kp-results.md) |
+| The benchmark's own scale (3 Dec) | the planner's ft09 runs, the repairs' lp85 runs | ft09 77.01%, lp85 46.95%, at both seeds; 0 under the 5x cut-off (section 9) | [`kp-results.md`](../4-knowledge-planner/kp-results.md) |
 
-## 6. By tier
+## 5. By tier
 
 Levels a seed: the mean over the runs read, with each run's own total in
 brackets. A 100,000-action run is read at action 5,000 for the lower block.
@@ -384,7 +349,7 @@ Glassbox's guide was +4 on them against its same-day control (36 against 32
 over 3 seeds). That is inside the noise: the same unguided code made 39 and
 32 there on two dates.
 
-## 7. What each test cost
+## 6. What each test cost
 
 All on one machine with one RTX 5090 GPU
 ([`llm-rulebook.md`](../2-llm-history/llm-rulebook.md) section 8).
@@ -427,7 +392,7 @@ second against 140 for one), and so does the agent's speed (`SOT`
 is about 4 times slower per action). The LLM server takes about 90% of the
 GPU while it runs.
 
-## 8. Limits
+## 7. Limits
 
 Only the 25 public games were played, and "held out" is the project's own
 split (`tiers.py`, 7 Oct), not ARC-AGI-3's semi-private or private sets. The
@@ -464,7 +429,7 @@ one (113 against 101 and 110), and 79 → 101 shrinks by one (80 against 101:
 (Qwen3.8-27B, 4-bit); the semester-1 judge used smaller Qwen3.5 models; no
 frontier model was used.
 
-## 9. Outside numbers
+## 8. Outside numbers
 
 *Read on 3 Dec 2026 on arcprize.org and arXiv; check them again before
 quoting.* The official ARC-AGI-3 leaderboard
@@ -482,14 +447,14 @@ leaderboard.
 | Qwen3.8-27B, the model behind every LLM result this semester | | no ARC-AGI-3 score on arcprize.org (a dash) |
 | ARC Prize 2026 Kaggle competition ([arcprize.org/competitions/2026](https://arcprize.org/competitions/2026/)): no internet during evaluation, code open-sourced to be eligible | the private set | Opened 25 Mar, closed 2 Nov. Results published 4 Dec ([results and analysis](https://arcprize.org/blog/arc-prize-2026-results-analysis), read 4 Dec): 1st Tufa Labs 72.56%, 2nd Yi-Chia Chen @ Fields Model 71.16%, 3rd NVARC3 59.30%, 4th xz 56.68%, 5th Grigoriy Zatravkin & co 55.67% (private score); 4,923 teams; the $700k Grand Prize was not claimed. The 10 Nov review's 75.56 was a public-leaderboard number read through a search index: drop it |
 
-**What this project measures, said plainly.** Levels completed on the 25
+**What this project measures.** Levels completed on the 25
 public games within a fixed budget: 100,000 actions a game over 3 seeds for
 Goose's upgrades and Glassbox, 5,000 actions over 2 seeds an arm for `SOT` and
 the planner line (screen 3: 1 seed). It uses no LLM (Goose, the planner) or
 the local Qwen3.8-27B (Glassbox). At 100,000 actions RHAE is about 0 for every
 arm run here, so the two kinds of number are not ranked against each other.
 
-## 10. On the benchmark's own scale
+## 9. On the benchmark's own scale
 
 Exploratory, 3 Dec; not part of any registered test. The benchmark's score
 (docs.arcprize.org/methodology; `arc_agi/scorecard.py` in the installed
@@ -571,7 +536,7 @@ number above: `PYTHONHASHSEED=0 uv run python experiments/kp/rhae_table.py`
 ([`rhae_table.py`](../../experiments/kp/rhae_table.py); it reads `results/`
 and writes nothing).
 
-## 11. Credits
+## 10. Credits
 
 In the report's words:
 
@@ -594,18 +559,16 @@ In the report's words:
   nine repairs, `SOT`, the tests and the runs.
 - Neither this repository nor upstream has a licence file.
 
-Matt is asking the groupmate two questions: may their files stay public in
-this repository, and how do they want to be named? Neither answer is
-recorded yet. The report's naming of the method and of the repaired agents
+Two questions to the groupmate are still open: may their files stay public
+in this repository, and how do they want to be named? The report's naming of the method and of the repaired agents
 waits on the second (`kp-plan.md` section 2.3).
 
-## 12. Citing the code
+## 11. Citing the code
 
 - **Cite a commit permalink**:
   `https://github.com/sauerpatchkid/ARC3-solution/tree/<full hash>`, with the
-  full hash of the commit the report describes. That will be the commit that
-  holds this page, which is newer than today's pushed tip, 4d39403
-  (`4d39403b0afed239df5ee5c6a5b057fb54b777cc`).
+  full hash of the commit the report describes: the one tagged
+  `report-2026-12-07` (below).
 - **Each run set records the commit it ran on**, in a `git_info.txt` beside
   every run. The pages since October name it; the September pages do not.
 
@@ -626,8 +589,42 @@ waits on the second (`kp-plan.md` section 2.3).
 | The explorer's test (20 Nov) | `041e76f` |
 | The repairs' test (21 Nov) | `7c46619` |
 
-- **A tag** for the report's commit is optional, and Matt's call. The repo's
-  tags so far are `upgrade-screen-round1`, `pre-cleanup-2026-10-06`,
+- **The tag** `report-2026-12-07` marks the commit the report describes. The
+  repo's earlier tags are `upgrade-screen-round1`, `pre-cleanup-2026-10-06`,
   `rulebook-v1` and `rulebook-v2`.
-- **Not `main`.** It is 137 commits behind `glassbox` at 4d39403 and still
-  holds the July README.
+- **Not `main`.** It stopped in July and still holds the July README;
+  `glassbox` is GitHub's default branch since 4 Dec.
+
+## Appendix: the review of 3 Dec
+
+An outside review proposed 16 changes before the report. Each was checked
+against the repo by two separate passes (its facts recomputed from the runs,
+its merit judged against the repo's rules). All 16 are worth doing; 9 needed
+a change first (1, 2, 4, 5, 6, 7, 10, 13 and 16), and the others gained a
+detail (3, 8, 9, 11, 12, 14, 15). The changes are folded into the sections above. "Done"
+means done, committed and pushed on 3 Dec. Most of it was
+text; 1, 6, 8, 9, 10, 13 and 15 (the docstrings' AST check) also needed a
+short CPU run.
+
+| # | The proposal | What the check changed | State on 3 Dec |
+|---|---|---|---|
+| 1 | Give the adopted Goose as 101 to 112 | 54 and 79 are one sweep, so only 79 → 112 lacked a same-day control; 101 still passes the same rule against 79 (+22 [+1, +46]); "checked move for move" means each code change, on the CPU | Done: the README, the docs map, custom_agents/README.md, the adoption page |
+| 2 | Word Glassbox as a null result, with the funnel as diagnosis | Keep the registered verdict ("passed its rule"); say no effect of the *guide* was shown, with or without the LLM's rules | Done as a proposed sentence (section 2); the wording is still to be confirmed |
+| 3 | The planner as a tuned-tier demonstration, and its credit | The repo already framed it so; credit splits three ways | Done (section 2, README); naming waits on the groupmate |
+| 4 | Say what "held out" means for each result | The 10 games never in a Goose dev sweep or screen are not held out (their recordings shaped `bars` and the novelty label); "the explorer" means E21 here, so "Goose's upgrades" | Done (section 3, README, the tier figure) |
+| 5 | An outline built on the results | Leave glassbox-plan.md section 11 as the 16 Oct record; the September baseline replaces "the level-2/3 ceiling" | Done (section 1; a dated pointer in the plan) |
+| 6 | One limits paragraph | The 1.4x is measured on ft09 only; added: 112 then 101 on the same code, games without ACTION7, levels not RHAE, and September's won runs counted one level short (found while checking) | Done (section 7, README) |
+| 7 | Refresh the outside numbers after 4 Dec | 4 Dec is the Kaggle competition only; the leaderboard can be dated now, and its 96-100% are the provider-adapter harness | Done (section 8): the leaderboard read on 3 Dec, the competition's results on 4 Dec |
+| 8 | The held-out split as the lead figure, with intervals; September's intervals | A dot per seed, no per-column interval (the paired ones are in section 5); the bottom row is held out from Glassbox and the planner, not from Goose | Done: `impact_tiers.png` and a PDF of every figure; the intervals on the two adoption pages |
+| 9 | Pool the `SOT` runs that exist | Lead with seeds 11 and 12, which did not choose `SOT`: +12 [+3, +22]; exploratory | Done (kp-ladder.md, section 2) |
+| 10 | The planned levels as RHAE | `analyze_curves.py` divides by the actions since the run's start (150 to 740 times too small on ft09's planned levels); scored instead with the official scorer, and 0 under the 5x cut-off | Done: `experiments/kp/rhae_table.py`, section 9, kp-results.md |
+| 11 | One evidence table, one cost table | Four README tables, not three; the noise yardstick named per row; `g1-offline-rules.md`'s "CP1: 9.66M" corrected to 7.66M | Done (sections 4 and 6) |
+| 12 | Point the report's link at `glassbox`; tag the commit | A commit permalink needs no GitHub change | Section 11 says how; the commit is tagged and `glassbox` is GitHub's default branch (4 Dec) |
+| 13 | Put the numbers in git; back up `results/` | The book needs 16 files (4.9 MB), not the whole folder (189 MB) | Done: `runs.csv` (1,488 runs: the 12 registered online tests, the 2 exploratory sets the figures read, and A0 run again), and the rule book in `artifacts/glassbox_book/`, registered 4 Dec. The backup of `results/` is still open |
+| 14 | Credit the origin; check the groupmate's files | The files match the groupmate's hand-in byte for byte; no licence is added | Done: the README's Credits, section 10 here. Asking the groupmate is still open |
+| 15 | Three places where text and code disagree | `action.py` had two more stale texts, and a test forbids the letters "kp" outside tagged lines; ls20's note lives in `benchmark.py`, which stays untouched | Done: the docstrings (no code token changed, checked by comparing the AST), a README note on the protocols, "current" dropped. The AST check was accepted in place of `cpu_check` (3 Dec) |
+| 16 | Run the `SOT` confirm (one night of GPU) | Its gain already repeated at seeds 11-12 (exploratory); the confirm needs a launcher change, a registration and a commit first | Not run on 3 Dec; registered on 4 Dec and run after the final ladder ([`sot-confirm-test.md`](../1-goose-upgrades/sot-confirm-test.md)). The 100,000-action cost is stated as a limit |
+
+Checks run on 3 Dec after the edits: `pytest tests` 387 passed (and the one
+known expected failure), `make check` passed, and the figures and tables
+rebuild byte for byte (`impact_efficiency.png` and both CSVs unchanged).

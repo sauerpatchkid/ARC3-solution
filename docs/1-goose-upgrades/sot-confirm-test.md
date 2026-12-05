@@ -7,7 +7,7 @@ no earlier run used? And how much of it comes without the extra training
 
 **Status: written and frozen on 4 Dec 2026, before any run.** Nothing under
 "The test" is edited once the first run starts; corrections go under "Changes
-after the start". It runs at Matt's word (4 Dec), after the final ladder
+after the start". Requested on 4 Dec; it runs after the final ladder
 (`docs/4-knowledge-planner/kp-final-test.md`).
 
 This is the confirm proposed on 17 Nov in
