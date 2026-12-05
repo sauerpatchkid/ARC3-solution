@@ -20,8 +20,10 @@ bytes), and the numbers behind them as tables: impact_seed_totals.csv and impact
 It makes no run and gives no verdict: it draws what the runs' metrics.json files say (levelup_events, on the
 actions-taken clock). The runs are under results/, outside git, so it works on the machine that made them.
 A column, a line or a cell is the mean over every 25-game run of that agent at that budget; AGENTS below
-names those runs. Colours and marks follow experiments/kp/ladder_chart.py, so an agent keeps its colour from
-one figure to the next (checked for colour-blind separation in the order drawn).
+names those runs. The steps at 5,000 actions all come from one sweep, the final ladder (4-5 Dec, registered:
+five agents on seeds 21 and 22), so they share their seeds; the steps at 100,000 come from their own tests.
+Colours and marks follow experiments/kp/ladder_chart.py, so an agent keeps its colour from one figure to the
+next (checked for colour-blind separation in the order drawn).
 """
 import argparse
 import csv
@@ -47,32 +49,23 @@ EMPTY = "#f1f0ec"                   # a cell with no level
 PLAN_B = "results/sweeps/sweep_20260917_224431.manifest"            # 17 Sep: the baseline, and the novelty label
 CONFIRM = "results/confirm_upgrade/20260927_221915/manifest.tsv"    # 27 Sep: the adopted Goose
 G4 = "results/glassbox/g4/online/manifest.tsv"                      # 7-8 Nov: it again, and with Glassbox's guide
-SCREEN3 = "results/screen3/20261116_235041/manifest.tsv"            # 16-17 Nov: upgrade screen 3
-LADDER = "results/kp/ladder/20261120_102540/manifest.tsv"           # 20 Nov: the baseline and the adopted Goose again
-KP = "results/kp/test/20261119_181131/manifest.tsv"                 # 19 Nov: the planner's test
-E21 = "results/kp/test_e21/20261120_134836/manifest.tsv"            # 20 Nov: the explorer's test
-FIX = "results/kp/test_fix/20261121_003919/manifest.tsv"            # 21 Nov: the repairs' test
+FINAL = "results/kp/final/20261204_185507/manifest.tsv"             # 4-5 Dec: the final ladder, every step at 5,000
 
 # key: (name, name on two lines, colour, the runs played to the full budget, the runs read at the short budget).
-# A run played to 100,000 actions is also read at its 5,000th action.
+# The repairs' step keeps its colour from the earlier figures, where the explorer alone had the one before it.
 AGENTS = {
-    "baseline": ("Baseline Goose", "Baseline\nGoose", SERIES[0],
-                 [PLAN_B + ":A0"], [PLAN_B + ":A0", LADDER + ":goose"]),
+    "baseline": ("Baseline Goose", "Baseline\nGoose", SERIES[0], [PLAN_B + ":A0"], [FINAL + ":goose"]),
     "novelty": ("+ novelty label", "+ novelty\nlabel", GREY, [PLAN_B + ":A1"], []),
     "adopted": ("Adopted Goose", "Adopted\nGoose", SERIES[1],
-                [CONFIRM + ":mb_gated_att", G4 + ":A0-fresh"],
-                [CONFIRM + ":mb_gated_att", G4 + ":A0-fresh", LADDER + ":adopted"]),
+                [CONFIRM + ":mb_gated_att", G4 + ":A0-fresh"], [FINAL + ":adopted"]),
     "glassbox": ("+ Glassbox guide", "+ Glassbox\nguide", VIOLET, [G4 + ":GB"], []),
-    "sot": ("+ 3 more upgrades (SOT)", "+ 3 more\nupgrades\n(SOT)", SERIES[2],
-            [], [SCREEN3 + ":SOT", KP + ":SOT", KP + ":SOT2"]),
-    "planner": ("+ planner (E20)", "+ planner\n(E20)", SERIES[3],
-                [], [KP + ":SOT-KP", E21 + ":SOT-KP", E21 + ":SOT-KP2"]),
-    "explorer": ("+ explorer (E21)", "+ explorer\n(E21)", SERIES[4],
-                 [], [E21 + ":SOT-KP21", FIX + ":SOT-KP21", FIX + ":SOT-KP21B"]),
-    "repairs": ("+ repairs", "+ repairs", SERIES[5], [], [FIX + ":SOT-KP21F"]),
+    "sot": ("+ 3 more upgrades (SOT)", "+ 3 more\nupgrades\n(SOT)", SERIES[2], [], [FINAL + ":SOT"]),
+    "planner": ("+ planner (E20)", "+ planner\n(E20)", SERIES[3], [], [FINAL + ":SOT-KP"]),
+    "repairs": ("+ explorer (E21) and repairs", "+ explorer\n(E21) and\nrepairs", SERIES[5], [],
+                [FINAL + ":SOT-KP21F"]),
 }
 FULL = ("baseline", "novelty", "adopted", "glassbox")                           # the steps measured at 100,000
-FIRST = ("baseline", "adopted", "sot", "planner", "explorer", "repairs")        # the steps measured at 5,000
+FIRST = ("baseline", "adopted", "sot", "planner", "repairs")                    # the steps measured at 5,000
 TIER_NAMES = {"dev": "Dev games\n(built on)", "seen": "Seen", "ab_offline": "Held out:\nA/B-offline",
               "untouched": "Held out:\nuntouched"}
 # figure 4's two rows: (the games, the levels they hold, the row's title). A game holds a level per human baseline
@@ -224,11 +217,12 @@ def draw_levels(data, out):
              "seeds; a dot is one seed (25 games), and a seed run twice is two dots.", ha="left", fontsize=9,
              color=INK2)
     fig.text(0.012, 0.012,
-             "Adopted by a registered rule: the novelty label, the adopted Goose and the Glassbox guide (G4, inside "
-             "the noise: 110 levels against 101 for the same Goose run beside it).\n"
-             "Not adopted: SOT and the three steps after it, run to 5,000 actions only. The explorer's gain is "
-             "inside the noise. The planner's gain is on ft09 and lp85,\nand six of the repairs' eight levels are "
-             "on lp85 (the other two are Goose's level 1, chance): the games the planner was built on.",
+             "Adopted by a registered rule: the novelty label and the adopted Goose. The Glassbox guide passed its "
+             "rule inside the noise (G4: 110 levels against 101 for the adopted Goose in the same sweep).\n"
+             "SOT beat the adopted Goose by the final ladder's registered rule (40 levels against 31 at seeds 21 and "
+             "22; the 5,000-action columns are that one sweep). It is not adopted, nor are the two steps after it.\n"
+             "In their own registered tests the planner's gain was on ft09 and lp85, the games it was built on, and "
+             "the explorer alone stayed inside the noise.",
              ha="left", va="bottom", fontsize=8, color=MUTED, linespacing=1.5)
     fig.savefig(os.path.join(out, "impact_levels.png"), facecolor=SURFACE)
     save_pdf(fig, out, "impact_levels.pdf")
@@ -277,7 +271,7 @@ def draw_efficiency(data, out):
     target = ends["repairs"][1]
     ts, ys = curve(data["adopted"][LONG], LONG)
     reach = next(t for t, y in zip(ts, ys) if y >= target)
-    ax.plot([SHORT * 1.42, reach], [target, target], color=INK2, linewidth=0.8, zorder=3)
+    ax.plot([SHORT * 1.5, reach], [target, target], color=INK2, linewidth=0.8, zorder=3)
     ax.scatter([reach], [target], s=30, facecolor=SURFACE, edgecolor=INK2, linewidth=1.2, zorder=7)
     ax.text(SHORT * 1.5, target + ymax * 0.022,
             f"the adopted Goose's mean reaches {target:.1f} levels\nafter about {round(reach, -3):,} actions",
@@ -294,11 +288,13 @@ def draw_efficiency(data, out):
     fig.suptitle("How soon the levels come: levels completed against actions spent", x=0.012, y=0.975, ha="left",
                  fontsize=13, fontweight="bold", color=INK)
     n = {k: len(data[k][ends[k][0]]) for k in FIRST}
+    kp = mean(levels(run, SHORT, "ft09") + levels(run, SHORT, "lp85") for _, run in data["repairs"][SHORT])
     fig.text(0.012, 0.012,
              f"A line is the mean over an agent's runs of the 25 games ({', '.join(str(n[k]) for k in FIRST)} "
              "of them, in the legend's order).\nThe baseline and the adopted Goose were run to 100,000 actions, "
-             "the four agents after them to 5,000.\nOf the last agent's levels, 14 are ft09 and lp85, the two "
-             "games the planner was built on and now wins: a result at two seeds, not adopted.",
+             "the three agents after them to 5,000 (the final ladder, seeds 21 and 22).\n"
+             f"Of the last agent's {target:.1f} levels, {kp:.1f} are ft09 and lp85, the two games the planner was "
+             "built on: a result at two seeds, not adopted.",
              ha="left", va="bottom", fontsize=8, color=MUTED, linespacing=1.5)
     fig.savefig(os.path.join(out, "impact_efficiency.png"), facecolor=SURFACE)
     save_pdf(fig, out, "impact_efficiency.pdf")
@@ -400,8 +396,9 @@ def draw_by_game(data, out):
              "Tiers as in tiers.py: Glassbox, the planner and the repairs were built and tuned on the ten dev and "
              "seen games only. Each step is added to the one on its left.\nHeld out: tiers.py's split, for the LLM "
              "work and the planner; 7 of the 15 (ar25 bp35 cn04 re86 sp80 su15 wa30) were in Goose's dev sweeps and "
-             "screens.\nThe planner plays ft09 and lp85; the explorer cd82, tu93 and sp80's level 2 (in the repairs' "
-             "test); every other level is Goose's.",
+             "screens.\nThe 5,000-action columns are one sweep, the final ladder (seeds 21 and 22).\nIn it the planner "
+             "cleared levels only on ft09 and lp85, the explorer only on tu93, cd82 and m0r0, never a first level; "
+             "every other level is Goose's.",
              ha="left", va="bottom", fontsize=8, color=MUTED, linespacing=1.5)
     fig.savefig(os.path.join(out, "impact_by_game.png"), facecolor=SURFACE)
     save_pdf(fig, out, "impact_by_game.pdf")
@@ -443,10 +440,9 @@ def draw_tiers(data, out):
     fig.text(0.012, 0.012,
              "The bottom row is held out from Glassbox and the planner only, not from Goose's steps: 7 of the 15 "
              "(ar25 bp35 cn04 re86 sp80 su15 wa30) were in Goose's\nSeptember dev sweeps and screens, the other 8 "
-             "were read when its upgrades were designed, and SOT was chosen on all 25 games at seed 0 (one of its "
-             "dots here).\nE21's author had run it on 5 of the 15. The 5,000-action columns mix seeds (each "
-             "agent's own tests).\nThe paired comparisons, with their intervals, are in "
-             "docs/reports/report-notes.md, section 6.",
+             "were read when its upgrades were designed, and SOT was chosen on all 25 games at seed 0.\nE21's author "
+             "had run it on 5 of the 15. The 5,000-action columns are one sweep, the final ladder (seeds 21 and "
+             "22).\nThe paired comparisons, with their intervals, are in docs/reports/report-notes.md, section 5.",
              ha="left", va="bottom", fontsize=8, color=MUTED, linespacing=1.5)
     fig.savefig(os.path.join(out, "impact_tiers.png"), facecolor=SURFACE)
     save_pdf(fig, out, "impact_tiers.pdf")

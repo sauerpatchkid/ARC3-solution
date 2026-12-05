@@ -20,8 +20,8 @@ semester-1 baseline.
 | `upgrades.py` | `bars` (progress bars masked), `attempt` (credit for a screen new this attempt), `map_gated` (walk back only while it pays), `deadclick` (a click that did nothing 4 times on a level is not chosen again; not adopted) | `EVAL_UPGRADES=bars,map_gated,attempt` | the first three adopted |
 | `presets.py` | `mb_gated_att`, the adopted Goose: the switches above under one name | `--agent mb_gated_att` | 112 levels (101 when run again), adopted |
 | `carry.py` | carry no-op colours and goal hints to the next level | `EVAL_UPGRADES=...,carry_noops,carry_hints` | failed its test |
-| `upgrades.py` | `map_sched` (a bandit over five map schedules) and `objclick` (clicks chosen by shape) | `EVAL_UPGRADES=bars,map_sched,attempt,objclick` | upgrade screen 3, exploratory |
-| `train_more.py` | train every N actions, with the newest moves in every batch | `EVAL_TRAIN_EVERY=1 EVAL_TRAIN_RECENT=16` | upgrade screen 3, exploratory |
+| `upgrades.py` | `map_sched` (a bandit over five map schedules) and `objclick` (clicks chosen by shape) | `EVAL_UPGRADES=bars,map_sched,attempt,objclick` | with `train_more.py`, `SOT`: beat the adopted Goose at 5,000 actions in the final ladder; not adopted |
+| `train_more.py` | train every N actions, with the newest moves in every batch | `EVAL_TRAIN_EVERY=1 EVAL_TRAIN_RECENT=16` | part of `SOT` (above) |
 
 Levels above are on the 25 public games x 3 seeds x 100,000 actions. Write-ups are in
 [docs/1-goose-upgrades/](../docs/1-goose-upgrades/).

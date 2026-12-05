@@ -23,31 +23,33 @@ confirming run; a result marked exploratory had no such rule.
 | Adopted Goose (`mb_gated_att`) | a return map, masked progress bars, map gating, credit within an attempt | 112 (101 when run again) | adopted |
 | + Glassbox guide | rules a local LLM wrote from Goose's recordings, each replay-checked | 110 (the adopted Goose 101 in the same sweep) | passed its rule, inside the noise |
 
-**In the first 5,000 actions** (levels a seed: the mean over every run of each agent, as in
-the figure; nothing after the adopted Goose has been adopted):
+**In the first 5,000 actions** (levels a seed in the final ladder, which ran all five
+agents on the same 25 games and seeds 21 and 22; nothing after the adopted Goose has been
+adopted):
 
 | Agent | What it adds | Levels a seed | Verdict |
 |---|---|---|---|
-| Goose | | 8.2 | baseline |
-| Adopted Goose | | 16.0 | |
-| + three upgrades (`SOT`) | a bandit over map schedules, clicks chosen by shape, more training | 22.6 | exploratory |
-| + Knowledge Planner | a groupmate's planner for the levels after the first | 29.5 | passed: 62 against 44 and 47 (seeds 11, 12), all on ft09 and lp85 |
-| + explorer | the groupmate's explorer, on the later levels of games with keys | 29.7 | inside the noise: 59 against 58 and 57 (seeds 16, 17) |
-| + six repairs | four to the planner, two to the explorer | 33.5 | passed: 67 against 59 and 60 (seeds 18, 19), mostly lp85 |
+| Goose | | 8.0 | baseline |
+| Adopted Goose | | 15.5 | |
+| + three upgrades (`SOT`) | a bandit over map schedules, clicks chosen by shape, more training | 20.0 | passed: 40 against the adopted Goose's 31 (seeds 21, 22); its own confirm runs on seeds 23-25 |
+| + Knowledge Planner | a groupmate's planner for the levels after the first | 31.5 | passed in its own test: 62 against 44 and 47 (seeds 11, 12), all on ft09 and lp85 |
+| + explorer and six repairs | the groupmate's explorer on the later levels of games with keys; four repairs to the planner, two to the explorer | 33.0 | the explorer alone stayed inside the noise (59 against 58 and 57); with the repairs, passed (67 against 59 and 60), mostly lp85 |
 
 What we found:
 
 - **Exploration did most of the work.** Two rounds of upgrades took Goose from 54 to 79 to
   101-112 levels. The same adopted code made 112 levels in one sweep and 101 in another,
-  which is the size of the run-to-run noise.
+  which is the size of the run-to-run noise. A third round (`SOT`) beat the adopted Goose
+  at 5,000 actions under a rule written first: 40 levels against 31.
 - **The LLM's rules did not add levels.** Glassbox passed its pre-registered confirm (110
   levels against 101) inside the noise, and the guide's LLM-free part, tested alone, did
-  not reach later levels sooner (it was faster on 23 levels, the plain agent on 22). The rules were lost at writing, not at seeing: the seeing stage
-  describes 83% of a level's changes, admitted rules predict 57% of them, and the full rule
-  book gets the whole screen right on 28% (5% on held-out games).
+  not reach later levels sooner (it was faster on 23 levels, the plain agent on 22). The
+  rules were lost at writing, not at seeing: the seeing stage describes 83% of a level's
+  changes, admitted rules predict 57% of them, and the full rule book gets the whole
+  screen right on 28% (5% on held-out games).
 - **The planner wins the two games it was built on.** A groupmate's planner, run behind
-  Goose, clears ft09 in under 800 actions and, with six repairs, wins lp85. On the other 23
-  games it adds nothing.
+  Goose, wins ft09 178 actions after Goose clears its first level and, with six repairs,
+  wins lp85. It makes no move on the other 23 games.
 
 Limits: only the 25 public games were played ("held out" is our own split); the steps from
 upgrade screen 3 (16 Nov) on were tested at 5,000 actions, 5% of the earlier budget; GPU
@@ -101,9 +103,9 @@ shared code.
 
 ## Reproducing the figures and verdicts
 
-Run output lives under `results/`, which is not in git. One row per run (1,488 runs: the
-12 registered online tests, upgrade screen 3, the ladder and A0 run again), with the action
-at which each level was completed, is in [docs/reports/runs.csv](docs/reports/runs.csv).
+Run output lives under `results/`, which is not in git. One row per run (1,738 runs: the
+13 registered online tests, upgrade screen 3, the 20 Nov ladder and A0 run again), with the
+action at which each level was completed, is in [docs/reports/runs.csv](docs/reports/runs.csv).
 From a machine that has the runs:
 
 ```bash

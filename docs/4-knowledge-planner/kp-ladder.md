@@ -116,7 +116,11 @@ resamples games):
 The tool prints "ADOPT" for seeds 11 and 12 and for the pool, but no rule was
 registered for this comparison, so it is exploratory. It is 5,000 actions
 only. `SOT` runs about 4 times slower per action (9.3 against 37.6 actions a
-second, the mean over the pooled runs, four sharing the GPU). The runs cross
+second, the mean over the pooled runs, four sharing the GPU). (5 Dec: the
+final ladder, every arm in one sweep, measured 2.7 times, 97 against 36 ms an
+action; the ratio here is higher because the adopted Goose's runs shared the
+GPU with light runs and `SOT`'s with heavy ones;
+[`kp-final-results.md`](kp-final-results.md).) The runs cross
 days: `SOT` at seeds 11 and 12 is from 19 Nov, the adopted Goose from 20 Nov,
 seed 0 from 16-17 Nov.
 

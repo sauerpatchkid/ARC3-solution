@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""make_runs_table.py - runs.csv: a row per run of the registered online tests, the figures' sets and A0 again.
+"""make_runs_table.py - runs.csv: a row per run of the registered online tests, two exploratory sets and A0 again.
 
 The problem it fixes: the report's numbers live under results/, which git does not hold, and only totals are
 typed into the pages. This table puts every run's levels, and the action at which each level came, in git.
 
     PYTHONHASHSEED=0 uv run python docs/reports/make_runs_table.py [--out docs/reports/runs.csv]
 
-It reads the fifteen run sets in TESTS (1,488 runs): the twelve registered online tests, from Plan B's dev
-sweep (15 Sep) to the repairs' test (21 Nov); the two exploratory sets the figures also read (upgrade screen 3,
-the ladder); and A0 run again (19 Oct, exploratory: the noise yardstick for G2). Upgrade screen rounds 1 and 2
-and the planner's three dev sweeps are not in it. It reads them as make_impact_charts.py does, through
-manifest.read_manifest and
-analyze_curves.read_metrics, and makes no run and gives no verdict. It writes nothing, and exits non-zero,
+It reads the sixteen run sets in TESTS (1,738 runs): the thirteen registered online tests, from Plan B's dev
+sweep (15 Sep) to the final ladder (4-5 Dec); two exploratory sets the figures read before the final ladder
+(upgrade screen 3, the 20 Nov ladder); and A0 run again (19 Oct, exploratory: the noise yardstick for G2).
+Upgrade screen rounds 1 and 2 and the planner's three dev sweeps are not in it. It reads them as
+make_impact_charts.py does, through manifest.read_manifest and analyze_curves.read_metrics, and makes no run
+and gives no verdict. It writes nothing, and exits non-zero,
 unless every arm's levels add up to its page's total, each arm has one action cap, and the arms of a run set
 hold the same games at the same seeds, each run once. Plan B's dev sweep is the one set whose page gives no
 totals (it gives levels by game); its arms are checked against the runs' own sums, 25, 32, 27 and 27.
@@ -49,7 +49,7 @@ from manifest import read_manifest  # noqa: E402
 # docs/1-goose-upgrades/: plan-B-dev-sweep-results (no totals: the runs' own sums), plan-B-confirm-sweep-results,
 # option-1-dev-results, option-1-confirm-results, upgrade-confirm-results, carry-results,
 # upgrade-screen3-results; docs/3-glassbox/: g2-online, a0-fresh, dev-sweep-2, g4-confirm;
-# docs/4-knowledge-planner/: kp-results, kp-ladder, kp-explorer-results, kp-fixes-results.
+# docs/4-knowledge-planner/: kp-results, kp-ladder, kp-explorer-results, kp-fixes-results, kp-final-results.
 TESTS = [
     ("plan-B-dev", "results/sweeps/sweep_20260915_200509.manifest", {"A0": 25, "A1": 32, "A2": 27, "A3": 27}),
     ("plan-B-confirm", "results/sweeps/sweep_20260917_224431.manifest", {"A0": 54, "A1": 79}),
@@ -69,6 +69,8 @@ TESTS = [
      {"SOT-KP": 58, "SOT-KP21": 59, "SOT-KP2": 57}),
     ("kp-fixes-test", "results/kp/test_fix/20261121_003919/manifest.tsv",
      {"SOT-KP21": 59, "SOT-KP21F": 67, "SOT-KP21B": 60}),
+    ("kp-final", "results/kp/final/20261204_185507/manifest.tsv",
+     {"goose": 16, "adopted": 31, "SOT": 40, "SOT-KP": 63, "SOT-KP21F": 66}),
 ]
 COLUMNS = ["test", "manifest", "arm", "game", "tier", "seed", "budget", "actions_taken", "levels",
            "levelup_actions", "won", "run_dir"]

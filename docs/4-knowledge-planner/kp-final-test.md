@@ -7,7 +7,9 @@ of the project complete in 5,000 actions, and does upgrade screen 3's step
 **Status: written and frozen on 4 Dec 2026, before any run.** Nothing under
 "The test" is edited once the first run starts; corrections go under "Changes
 after the start". Requested on 4 Dec as one last run for the report, with two seeds
-(the shorter of two options).
+(the shorter of two options). Run from 4 Dec 18:55 to 5 Dec 01:20, 250 of 250
+runs. Result: `SOT` beats the adopted Goose, 40 levels against 31
+([`kp-final-results.md`](kp-final-results.md)).
 
 Why it is run: the report's headline figure (`docs/reports/impact_levels.png`,
 5,000-action panel) mixes seeds from separate tests, its last column rests on
@@ -61,4 +63,8 @@ Nothing is adopted from the test and no preset is created.
 
 ## Changes after the start
 
-None yet.
+1. **5 Dec, after the runs; a wording correction that changes nothing in the
+   test.** The sanity anchors' row says the anchors come from seeds 11 and 12.
+   Four do. `SOT-KP21F`'s 33.5 comes from the repairs' test at seeds 18 and 19
+   ([`kp-fixes-results.md`](kp-fixes-results.md)), the only 25-game runs of
+   that arm before this test.

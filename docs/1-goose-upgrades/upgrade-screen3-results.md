@@ -10,6 +10,14 @@ preset, no changed default.** The plan, the three upgrades, the checks and the
 rule: [`upgrade-screen3.md`](upgrade-screen3.md). All 225 runs finished (16 Nov
 23:50 to 17 Nov 04:46), none failed, all on commit `eefcde8`.
 
+**Added 5 Dec 2026.** The final ladder, registered before its runs, put
+`SOT` against the adopted Goose on seeds 21 and 22: 40 levels against 31,
+which passes its confirm rule
+([`kp-final-results.md`](../4-knowledge-planner/kp-final-results.md)). The
+confirm proposed below started on 5 Dec, on seeds 23 to 25 instead of 1 to 3
+(which G4 and dev sweep 2 had used), with `base` named `adopted`
+([`sot-confirm-test.md`](sot-confirm-test.md)). `SOT` is still not adopted.
+
 ## The answer
 
 | Arm | Levels by 5,000 | vs `base` | 95% interval | Noise |

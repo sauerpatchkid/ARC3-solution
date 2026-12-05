@@ -28,8 +28,8 @@ which.
 | Upgrade confirm (`mb_gated_att`) | 27-28 Sep | **adopted**: 112 against 79; the same code made 101 on 7-8 Nov | [plan](1-goose-upgrades/upgrade-confirm.md), [results](1-goose-upgrades/upgrade-confirm-results.md) |
 | Input probes | 10 Nov | a reset watchdog and ACTION7 have little to act on | [probes](1-goose-upgrades/input-probes.md) |
 | Carry between levels | 12-13 Nov | **failed** its registered test: later levels no sooner (23 races against 22) | [design](1-goose-upgrades/carry-inside-goose.md), [results](1-goose-upgrades/carry-results.md) |
-| Upgrade screen 3 (`SOT`) | 16-17 Nov | exploratory: 22 against 15 at seed 0 | [plan](1-goose-upgrades/upgrade-screen3.md), [results](1-goose-upgrades/upgrade-screen3-results.md) |
-| `SOT` confirm | 4-5 Dec | registered; runs after the final ladder | [test](1-goose-upgrades/sot-confirm-test.md) |
+| Upgrade screen 3 (`SOT`) | 16-17 Nov | exploratory: 22 against 15 at seed 0; then, under the final ladder's registered rule, **`SOT` beat the adopted Goose**, 40 against 31 (section 4) | [plan](1-goose-upgrades/upgrade-screen3.md), [results](1-goose-upgrades/upgrade-screen3-results.md) |
+| `SOT` confirm | 5 Dec | registered; running on seeds 23 to 25 | [test](1-goose-upgrades/sot-confirm-test.md) |
 
 ## 2. Earlier LLM methods
 
@@ -81,7 +81,7 @@ Goose with upgrade screen 3's upgrades (`SOT`).
 | Ladder of four agents | 20 Nov | exploratory: 8.5, 16.0, 22.0, 31.0 levels a seed | [ladder](4-knowledge-planner/kp-ladder.md) |
 | The explorer (E21) | 20 Nov | registered test **inside the noise**: 59 against 58 and 57 | [explorer](4-knowledge-planner/kp-explorer.md), [test](4-knowledge-planner/kp-explorer-test.md), [results](4-knowledge-planner/kp-explorer-results.md) |
 | Repairs | 20-21 Nov | registered test **passed**: 67 against 59 and 60, mostly lp85 | [repairs](4-knowledge-planner/kp-fixes.md), [test](4-knowledge-planner/kp-fixes-test.md), [results](4-knowledge-planner/kp-fixes-results.md) |
-| Final ladder | 4-5 Dec | registered; running: five agents on seeds 21 and 22 | [test](4-knowledge-planner/kp-final-test.md) |
+| Final ladder | 4-5 Dec | registered: **`SOT` beat the adopted Goose**, 40 against 31. The five agents side by side: 8.0, 15.5, 20.0, 31.5 and 33.0 levels a seed | [test](4-knowledge-planner/kp-final-test.md), [results](4-knowledge-planner/kp-final-results.md) |
 
 ## Notes
 

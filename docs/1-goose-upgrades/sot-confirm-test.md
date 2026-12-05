@@ -7,8 +7,9 @@ no earlier run used? And how much of it comes without the extra training
 
 **Status: written and frozen on 4 Dec 2026, before any run.** Nothing under
 "The test" is edited once the first run starts; corrections go under "Changes
-after the start". Requested on 4 Dec; it runs after the final ladder
-(`docs/4-knowledge-planner/kp-final-test.md`).
+after the start". Requested on 4 Dec. It started on 5 Dec at 01:21, after the final ladder
+(`docs/4-knowledge-planner/kp-final-test.md`), in
+`results/kp/sot_confirm/20261205_012113/`.
 
 This is the confirm proposed on 17 Nov in
 [`upgrade-screen3-results.md`](upgrade-screen3-results.md) ("What I would

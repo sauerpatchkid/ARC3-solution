@@ -28,6 +28,7 @@ import argparse
 import csv
 import os
 import sys
+import textwrap
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 for _p in (ROOT, os.path.join(ROOT, "tools")):
@@ -75,7 +76,10 @@ def rounded_column(ax, x, height, width, colour, radius_pts=4):
 
 
 def two_lines(label):
-    """An agent's name for the foot of its column: what follows " + " on a line of its own."""
+    """An agent's name for the foot of its column: what follows " + " on a line of its own. A step named by
+    what it adds ("+ planner (E20)") is wrapped at 12 characters, as in docs/reports/make_impact_charts.py."""
+    if label.startswith("+ "):
+        return textwrap.fill(label, 12)
     return "\n+ ".join(part.replace(" ", "\n", 1) if len(part) > 12 and "+" not in label else part
                        for part in label.split(" + "))
 
@@ -87,7 +91,9 @@ def draw(series, budget, out, title, note, n_games, colours):
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "text.color": INK, "axes.labelcolor": INK2,
                          "xtick.color": MUTED, "ytick.color": MUTED, "axes.edgecolor": AXIS})
-    fig, (left, right) = plt.subplots(1, 2, figsize=(11.5, 4.9), dpi=170, gridspec_kw={"width_ratios": [1, 1.45]})
+    wrapped = any(label.startswith("+ ") for label, _, _ in series)  # names wrapped over three lines (two_lines)
+    wide = max(1, len(series) / 4) if wrapped else 1               # then five columns or more need a wider panel
+    fig, (left, right) = plt.subplots(1, 2, figsize=(11.5, 4.9), dpi=170, gridspec_kw={"width_ratios": [wide, 1.45]})
     fig.patch.set_facecolor(SURFACE)
     longest = max(len(label) for label, _, _ in series) + 6         # a line's end label: its name and its value
     fig.subplots_adjust(left=0.07, right=min(0.84, 0.985 - 0.0066 * longest), top=0.78,
@@ -117,7 +123,7 @@ def draw(series, budget, out, title, note, n_games, colours):
                   fontsize=11, fontweight="bold", color=INK)
     left.set_xticks(range(len(series)))
     left.set_xticklabels([two_lines(label) for label, _, _ in series], color=INK2,
-                         fontsize=9 if len(series) < 6 else 8)       # six columns: one-word labels would touch at 9
+                         fontsize=8 if len(series) >= 6 or (wrapped and len(series) >= 5) else 9)   # else they touch
     left.set_ylabel(f"Levels completed by {budget:,} actions\n(sum over {n_games} games, one seed)")
     left.set_title("By the end of the budget", loc="left", fontsize=11, color=INK, pad=10)
 

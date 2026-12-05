@@ -3,13 +3,15 @@
 This page holds what the final report (Mon 7 Dec 2026) takes from the repo: an
 outline, the claims as they hold, every test with its noise yardstick, the
 costs, the limits, the outside numbers and the credits. Every number was
-checked on 3 Dec against the page or run named beside it. **Nothing here is a
-new registered result:** the re-scorings dated 3 Dec (the September intervals,
-`SOT` paired at new seeds, the scores on the benchmark's own scale) are
-descriptive or exploratory. One row per run of the project's tests is in
-[`runs.csv`](runs.csv) (1,488 runs in fifteen run sets: the twelve registered
-online tests of section 4, the two exploratory sets the figures also read,
-upgrade screen 3 and the ladder, and A0 run again of 19 Oct; written by
+checked on 3 Dec against the page or run named beside it, and the final
+ladder's on 5 Dec. The final ladder (registered, run 4-5 Dec) is the one
+registered result added after 3 Dec; the re-scorings dated 3 Dec (the
+September intervals, `SOT` paired at new seeds, the scores on the benchmark's
+own scale) are descriptive or exploratory. One row per run of the project's
+tests is in [`runs.csv`](runs.csv) (1,738 runs in sixteen run sets: the
+thirteen registered online tests of section 4, two exploratory sets the
+figures read before the final ladder (upgrade screen 3 and the 20 Nov
+ladder), and A0 run again of 19 Oct; written by
 [`make_runs_table.py`](make_runs_table.py)). Screen rounds 1 and 2 and the
 planner's three dev sweeps are not in it. The figures are
 [`impact_levels.png`](impact_levels.png), [`impact_tiers.png`](impact_tiers.png),
@@ -57,7 +59,9 @@ Planner came after it, so the report follows this one.
    54 → 79 (the novelty label) → 101 to 112 (`mb_gated_att`), each step
    adopted by a rule written before its run. The return map alone did not
    meet its rule. Then the carry test (registered, FAIL, 13 Nov) and upgrade
-   screen 3 (exploratory, 16-17 Nov). Where the gains are: section 3.
+   screen 3 (exploratory, 16-17 Nov), whose `SOT` then beat the adopted Goose
+   under a registered rule at 5,000 actions (the final ladder, 4-5 Dec: 40
+   levels against 31). Where the gains are: section 3.
 3. **What the LLM added, and why not.** The judge (at chance), the Coach (21
    hits against 21.2 expected by chance), Rulebook v1 (2 of 8; rules did not
    carry to the next level) and Rulebook v2 (0.0% wrong after re-fitting, but
@@ -72,14 +76,18 @@ Planner came after it, so the report follows this one.
    planner (their E20) behind Goose: +18 at 5,000 actions in its registered test, all of it on
    ft09 and lp85, the games it was built on, and +8 with six of the nine
    repairs switched on, four to the planner and two to the explorer (six of
-   the levels on lp85, two Goose's level 1, which is chance). The groupmate's explorer stayed inside the noise. The held-out games are flat.
+   the levels on lp85, two Goose's level 1, which is chance). The groupmate's
+   explorer stayed inside the noise. The held-out games are flat. The final
+   ladder repeated it on new seeds: the planner +23 over `SOT` (ft09 +9, lp85
+   +10, and +4 of Goose's own where it made no click), the explorer and the
+   repairs +3 more.
    On the benchmark's own scale ft09 scores 77.01% and lp85 46.95%, and 0
    under the 5x cut-off (section 9). How the method is named and credited is
    still open (`kp-plan.md` section 2.3).
 5. **Limits** (section 7).
-6. **What next** ([`future/README.md`](../../future/README.md)). A confirm of
-   `SOT` with a registered rule at 5,000 actions (225 runs, about 5 hours), and
-   `SOT` at 100,000 (about 56 GPU-hours). The explorer on level 1 in a longer
+6. **What next** ([`future/README.md`](../../future/README.md)). `SOT`'s own
+   confirm (registered, seeds 23 to 25) runs on 5 Dec; then `SOT` at 100,000
+   actions (about 56 GPU-hours). The explorer on level 1 in a longer
    run. A planner for games whose pieces move (the groupmate's E22 lost
    levels as it is). Level 1 by planning (in the planner's test, seeds 11 and 12, every
    screen of sb26 and sc25 sat on the slots, and no arm cleared their level 1). An LLM that proposes goal rules
@@ -124,8 +132,8 @@ verdict of 22 Sep, and has printed intervals since 3 Oct. As recorded, 54,
 79 and 112 are each one level short (a won lp85 run in each, section 7); no
 verdict changes. Two later Goose
 upgrades were not adopted: carrying colour no-ops and goal hints between
-levels failed its registered test (13 Nov), and screen 3's three upgrades are
-exploratory (below). Pages: [`plan-B-confirm-sweep-results.md`](../1-goose-upgrades/plan-B-confirm-sweep-results.md),
+levels failed its registered test (13 Nov), and screen 3's three upgrades
+(`SOT`) passed a registered rule at 5,000 actions only (below). Pages: [`plan-B-confirm-sweep-results.md`](../1-goose-upgrades/plan-B-confirm-sweep-results.md),
 [`upgrade-confirm-results.md`](../1-goose-upgrades/upgrade-confirm-results.md).
 
 **Glassbox.** Glassbox adds a local LLM (Qwen3.8-27B, 4-bit) that writes small
@@ -178,9 +186,13 @@ Smit's agent, with our upgrades) plays level 1; the planning is the
 groupmate's E20, and E21 on games with keys; the bridge, the nine repairs,
 `SOT` and the tests are ours. In the planner's test 18 of the 62 levels were
 cleared by planning and 44 by Goose. With the repairs, lp85's behaviour is no
-longer the groupmate's alone. Pages: [`kp-results.md`](../4-knowledge-planner/kp-results.md),
+longer the groupmate's alone. The final ladder (registered, seeds 21 and 22)
+ran every step side by side: the planner added 23 levels to `SOT` (ft09 +9
+and lp85 +10, with no click on any other game), and the explorer with the
+repairs 3 more. Pages: [`kp-results.md`](../4-knowledge-planner/kp-results.md),
 [`kp-explorer-results.md`](../4-knowledge-planner/kp-explorer-results.md),
-[`kp-fixes-results.md`](../4-knowledge-planner/kp-fixes-results.md).
+[`kp-fixes-results.md`](../4-knowledge-planner/kp-fixes-results.md),
+[`kp-final-results.md`](../4-knowledge-planner/kp-final-results.md).
 
 **`SOT`.** Upgrade screen 3 (16-17 Nov) tried three more Goose upgrades at
 5,000 actions: a bandit over five map schedules (S), clicks chosen by shape
@@ -188,17 +200,22 @@ longer the groupmate's alone. Pages: [`kp-results.md`](../4-knowledge-planner/kp
 batch (T). All three together, `SOT`, were the best of seven arms at seed 0:
 22 levels against 15 and 15 for two runs of the adopted Goose (+7, 95%
 interval [+1, +13]). At seeds 11 and 12, which did not choose it, `SOT` led
-the adopted Goose 44 to 32 (+12 [+3, +22]; 15 better, 31 same, 4 worse). That
-comparison was made after the fact with no rule registered, so it is
-exploratory. `SOT` is not adopted and has no preset. It runs about 4 times
-slower per action (9.3 against 37.6 actions a second, four runs sharing the
-GPU). It has never been run past 5,000 actions: one 100,000-action run takes
-about 3 hours, so 25 games x 3 seeds would take about 56 GPU-hours. A confirm
-with a registered rule (`base`, `SO` and `SOT` x 25 games x seeds 1 to 3 x
-5,000 actions: 225 runs, about 5 hours) is proposed and not run; it needs a
-launcher change, a registration and a commit first. Pages:
+the adopted Goose 44 to 32 (+12 [+3, +22]; 15 better, 31 same, 4 worse), but
+with no rule registered. In the final ladder, registered before its runs
+(seeds 21 and 22), `SOT` beat the adopted Goose by the confirm rule: 40
+levels against 31 (+9 [+2, +17]; 12 better, 35 same, 3 worse; no game worse
+at both seeds). Seven of the nine are first levels, and `SOT` also finished
+level 1 sooner: where either arm finished it, `SOT` did so in fewer actions in
+27 of 31 cases. `SOT` is
+not adopted and has no preset; its own confirm (`adopted`, `SO`, `SOT` x 25
+games x seeds 23 to 25: 225 runs) runs on 5 Dec. It takes 2.7 times the
+adopted Goose's time per action (97 against 36 ms in the final ladder, four
+runs at a time), from the extra training. It has never been run past 5,000
+actions: one 100,000-action run takes about 3 hours, so 25 games x 3 seeds
+would take about 56 GPU-hours. Pages:
 [`upgrade-screen3-results.md`](../1-goose-upgrades/upgrade-screen3-results.md),
-[`kp-ladder.md`](../4-knowledge-planner/kp-ladder.md).
+[`kp-ladder.md`](../4-knowledge-planner/kp-ladder.md),
+[`kp-final-results.md`](../4-knowledge-planner/kp-final-results.md).
 
 ## 3. What "held out" means, result by result
 
@@ -224,9 +241,9 @@ was run on ARC-AGI-3's semi-private or private sets.
 | The novelty label (registered; adopted 22 Sep; 100,000 actions) | Plan B's dev sweep: dc22, ft09, g50t, lp85, ls20, tu93 x 3 seeds. Its diagnosis read semester 1's sweeps of all 25 games | the 19 games outside its dev sweep | Levels a seed at 100,000 actions: its 6 dev games 7.67 → 11.00 (+43%), the other 19 games 10.33 → 15.33 (+48%). It carried. On tiers.py's 15: 18 → 28 over 3 seeds, +10 [+3, +19] |
 | The adopted Goose, `mb_gated_att` (registered; adopted 28 Sep; 100,000 actions) | 15 games: Plan B's 6; + re86, wa30 (the return map's dev test); + ar25, su15, tr87, vc33 (screen round 1); + bp35, cn04, sp80 (screen round 2) | no game is held out; 10 games were in no dev sweep or screen (below) | Novelty → adopted (27 Sep): the 15 swept games 19.33 → 28.33 (+47%); the 10 in no dev sweep or screen 7.00 → 9.00 (+29%; up on ka59, lf52, m0r0, s5i5, down on cd82, sb26). It carried less. On tiers.py's 15: 28 → 39, +11 [+0, +22] |
 | Glassbox (G4: ADOPT, 8 Nov, inside the noise; 100,000 actions) | built and tuned on the 8 dev games; the 2 seen games for smoke tests | tiers.py's 15. The 8 A/B-offline games were run offline once (G3), the 7 untouched only inside G4. The book has no rules for them, so the guide used no LLM output there | G4, 3 seeds: 36 against 32 for the same-day Goose (A/B-offline 22 against 19, untouched 14 against 13). The same unguided code made 39 there on 27 Sep. The funnel on the 8 A/B-offline games: 78% / 40% / 5%, against 83% / 57% / 28% on the dev games |
-| Screen 3's `SOT` (exploratory; not adopted; 5,000 actions) | all 25 games at seed 0, the best of seven arms | none: every game was played in the choice (prereg section 11, entry 10) | At seeds 11 and 12, which did not choose it, against the adopted Goose: 44 against 32 on all 25, and 17 against 11 on tiers.py's 15, +6 [+0, +12] (7 / 22 / 1; with `SOT2` +7 [+1, +13]; section 5 gives the command). Pooled with seed 0, where it was chosen: section 5 |
-| The planner (E20), and the six repairs switched on in their test (registered tests, 19 and 21 Nov; 5,000 actions) | the groupmate built E20 on ft09 and lp85, with those games' source code read ([`kp-plan.md`](../4-knowledge-planner/kp-plan.md) section 1.3). The bridge and the repairs were built and checked on the 10 dev and seen games | tiers.py's 15: no run or recording of them was made or read for it before its test (prereg section 11, entry 11) | It made no click on any of the 15. Held-out levels: the planner's test 18 against 17 and 18; the repairs' test 17 against 16 and 16 |
-| The explorer, E21 (registered test, 20 Nov; 5,000 actions) | chosen by this project on cd82 and tu93, from 35 recordings | tiers.py's 15, but its author had run it on 5 of them (ar25, bp35, cn04, ka59, lf52) | All 8 of its levels were on cd82 and tu93. Held-out levels 14 against 17 and 15, all of them Goose's (chance): on the 11 held-out games with keys, where E21 plays, every one is a level 1, and r11l's level 2 came once in each arm |
+| Screen 3's `SOT` (passed the final ladder's registered rule, 5 Dec; not adopted; 5,000 actions) | all 25 games at seed 0, the best of seven arms | none: every game was played in the choice (prereg section 11, entry 10) | The final ladder (seeds 21, 22): 18 against 12 on tiers.py's 15, +6 [+0, +12]; 22 against 19 on the 10 dev and seen games. At seeds 11 and 12 (no rule): 17 against 11 on tiers.py's 15, +6 [+0, +12] (7 / 22 / 1; with `SOT2` +7 [+1, +13]). Pooled with seed 0, where it was chosen: section 5 |
+| The planner (E20), and the six repairs switched on in their test (registered tests, 19 and 21 Nov; 5,000 actions) | the groupmate built E20 on ft09 and lp85, with those games' source code read ([`kp-plan.md`](../4-knowledge-planner/kp-plan.md) section 1.3). The bridge and the repairs were built and checked on the 10 dev and seen games | tiers.py's 15: no run or recording of them was made or read for it before its test (prereg section 11, entry 11) | It made no click on any of the 15. Held-out levels: the planner's test 18 against 17 and 18; the repairs' test 17 against 16 and 16; the final ladder 18 against `SOT`'s 18, then 15 with the explorer and the repairs |
+| The explorer, E21 (registered test, 20 Nov; 5,000 actions) | chosen by this project on cd82 and tu93, from 35 recordings | tiers.py's 15, but its author had run it on 5 of them (ar25, bp35, cn04, ka59, lf52) | All 8 of its levels were on cd82 and tu93. Held-out levels 14 against 17 and 15, all of them Goose's (chance): on the 11 held-out games with keys, where E21 plays, every one is a level 1, and r11l's level 2 came once in each arm. In the final ladder it played ar25's level 2 at both seeds and cleared it at neither |
 
 **The 10 games never in a Goose dev sweep or screen** (cd82, ka59, lf52, m0r0, r11l, s5i5,
 sb26, sc25, sk48, tn36) are the nearest thing to held-out games for Goose's
@@ -263,6 +280,7 @@ So the upgrades carried to the games they were not swept on, by less.
 | The planner's test (19 Nov) | 25 x seeds 11, 12 x 5,000; `SOT-KP`, `SOT`, `SOT2`: 150 runs | 62 against 44 and 47: ft09 +9, lp85 +10, the other 23 games -1 | chance bar 10 (the 97.5th percentile of the gap between the two control runs); bootstrap [-4, +48] | clears the noise | [`kp-results.md`](../4-knowledge-planner/kp-results.md) |
 | The explorer's test (20 Nov) | 25 x seeds 16, 17 x 5,000; `SOT-KP21`, `SOT-KP`, `SOT-KP2`: 150 runs | 59 against 58 and 57; level races +3 | chance bars: 9 for levels, 4 for races | inside the noise on both rules | [`kp-explorer-results.md`](../4-knowledge-planner/kp-explorer-results.md) |
 | The repairs' test (21 Nov) | 25 x seeds 18, 19 x 5,000; `SOT-KP21F`, `SOT-KP21`, `SOT-KP21B`: 150 runs | 67 against 59 and 60: lp85 +6, Goose's level 1 +2 | chance bar 6; bootstrap [-3, +23] | clears the noise: a narrow pass on one tuned-tier game | [`kp-fixes-results.md`](../4-knowledge-planner/kp-fixes-results.md) |
+| The final ladder (4-5 Dec) | 25 x seeds 21, 22 x 5,000; `goose`, `adopted`, `SOT`, `SOT-KP`, `SOT-KP21F`: 250 runs | `SOT` 40 against the adopted Goose's 31 (12 / 35 / 3; no game worse at both seeds). All five arms: 16, 31, 40, 63 and 66 levels (only `SOT` against `adopted` has a rule) | none: the confirm rule alone (no arm was run twice); bootstrap [+2, +17] | PASS (confirm rule): `SOT` beats the adopted Goose; nothing adopted | [`kp-final-results.md`](../4-knowledge-planner/kp-final-results.md) |
 
 The bootstrap intervals resample games and are descriptive in every row: no
 rule uses them. A chance bar is built from the test's own two control runs.
@@ -305,9 +323,9 @@ at most 0.05% masked).
 ## 5. By tier
 
 Levels a seed: the mean over the runs read, with each run's own total in
-brackets. A 100,000-action run is read at action 5,000 for the lower block.
-From [`impact_seed_totals.csv`](impact_seed_totals.csv) and
-`make_impact_charts.py`'s printout (3 Dec); the figure is
+brackets. The lower block is the final ladder (seeds 21 and 22, all five
+agents in one sweep). From [`impact_seed_totals.csv`](impact_seed_totals.csv)
+and `make_impact_charts.py`'s printout (5 Dec); the figure is
 [`impact_tiers.png`](impact_tiers.png) ([PDF](impact_tiers.pdf)), a dot per
 run.
 
@@ -318,16 +336,16 @@ run.
 | + novelty label | 3 (17-19 Sep) | 17.0 [15, 17, 19] | 9.3 [9, 9, 10] | 26.3 |
 | Adopted Goose | 6 (27 Sep; 7-8 Nov) | 23.7 [26, 27, 20; 22, 25, 22] | 11.8 [14, 12, 13; 13, 10, 9] | 35.5 |
 | + Glassbox guide | 3 (7-8 Nov) | 24.7 [25, 26, 23] | 12.0 [11, 10, 15] | 36.7 |
-| **By 5,000 actions** | | | | |
-| Baseline Goose | 5 (the 3 above; the ladder's 2) | 4.8 [6, 4, 4, 4, 6] | 3.4 [4, 3, 3, 4, 3] | 8.2 |
-| Adopted Goose | 8 (the 6 above; the ladder's 2) | 9.6 [9, 8, 10, 9, 10, 10, 8, 13] | 6.4 [7, 7, 6, 6, 8, 6, 5, 6] | 16.0 |
-| + `SOT` | 5 (screen 3; `SOT`, `SOT2` at seeds 11, 12) | 14.0 [14, 15, 12, 13, 16] | 8.6 [8, 9, 8, 9, 9] | 22.6 |
-| + planner | 6 (seeds 11, 12, 16, 17) | 21.2 [20, 24, 19, 22, 22, 20] | 8.3 [8, 10, 9, 8, 8, 7] | 29.5 |
-| + explorer | 6 (seeds 16, 17, 18, 19) | 22.0 [22, 23, 22, 21, 22, 22] | 7.7 [7, 7, 9, 7, 7, 9] | 29.7 |
-| + repairs | 2 (seeds 18, 19) | 25.0 [25, 25] | 8.5 [9, 8] | 33.5 |
+| **By 5,000 actions** (the final ladder) | | | | |
+| Baseline Goose | 2 (seeds 21, 22) | 4.5 [4, 5] | 3.5 [5, 2] | 8.0 |
+| Adopted Goose | 2 | 9.5 [9, 10] | 6.0 [7, 5] | 15.5 |
+| + `SOT` | 2 | 11.0 [11, 11] | 9.0 [8, 10] | 20.0 |
+| + planner | 2 | 22.5 [24, 21] | 9.0 [10, 8] | 31.5 |
+| + explorer and repairs | 2 | 25.5 [25, 26] | 7.5 [7, 8] | 33.0 |
 
 Paired by tier, levels summed over the test's seeds. The intervals resample
-games (`tools/levels_by_budget.py --games ...`, computed 3 Dec; descriptive).
+games (`tools/levels_by_budget.py --games ...`, computed 3 Dec, the final
+ladder's rows on 5 Dec in its `verdict.md`; descriptive).
 
 | Comparison | 15 held-out games | 10 dev and seen games | Page |
 |---|---|---|---|
@@ -340,11 +358,14 @@ games (`tools/levels_by_budget.py --games ...`, computed 3 Dec; descriptive).
 | The planner's test (seeds 11, 12): `SOT`, `SOT2` → `SOT-KP` | 17, 18 → 18 | 27, 29 → 44 | `kp-results.md` |
 | The explorer's test (seeds 16, 17): `SOT-KP`, `SOT-KP2` → `SOT-KP21` | 17, 15 → 14 | 41, 42 → 45 | `kp-explorer-results.md` |
 | The repairs' test (seeds 18, 19): `SOT-KP21`, `SOT-KP21B` → `SOT-KP21F` | 16, 16 → 17 | 43, 44 → 50 | `kp-fixes-results.md` |
+| The final ladder (seeds 21, 22): baseline → adopted → `SOT` | 7 → 12, +5 [+1, +10]; → 18, +6 [+0, +12] | 9 → 19, +10 [-1, +24]; → 22, +3 [-2, +8] | `kp-final-results.md` |
+| The final ladder: `SOT` → `SOT-KP` → `SOT-KP21F` | 18 → 18, +0 [-6, +6]; → 15, -3 [-8, +0] | 22 → 45, +23 [+4, +49]; → 51, +6 [-1, +15] | `kp-final-results.md` |
 
-**What it shows.** At 5,000 actions the held-out games are flat after `SOT`:
-8.6, 8.3, 7.7 and 8.5 levels a seed, while the dev and seen games climb from
-14.0 to 25.0. `SOT` is the only step after September that moves them (6.4 →
-8.6), and `SOT` was chosen on all 25 games at seed 0. At 100,000 actions
+**What it shows.** At 5,000 actions the held-out games gain nothing after
+`SOT`: in the final ladder 9.0, 9.0 and then 7.5 levels a seed (the explorer
+and the repairs -3 [-8, +0]: ar25 -2, sk48 -1), while the dev and seen games
+climb from 11.0 to 25.5. `SOT` is the only step after September that raises
+them (6.0 → 9.0), and `SOT` was chosen on all 25 games at seed 0. At 100,000 actions
 Glassbox's guide was +4 on them against its same-day control (36 against 32
 over 3 seeds). That is inside the noise: the same unguided code made 39 and
 32 there on two dates.
@@ -370,6 +391,7 @@ All on one machine with one RTX 5090 GPU
 | The ladder (20 Nov) | 100 x 5,000 | 4 | 54 min | none | `kp-ladder.md` |
 | The explorer's test (20 Nov) | 150 x 5,000 | 4 | 5 h 33 min | none | `kp-explorer-results.md` |
 | The repairs' test (21 Nov) | 150 x 5,000 | 4 | 5 h 30 min | none | `kp-fixes-results.md` |
+| The final ladder (4-5 Dec) | 250 x 5,000 | 4 | 6 h 25 min | none | `kp-final-results.md` |
 
 The LLM stages, offline, all with Qwen3.8-27B at 4 bits on the same GPU:
 
@@ -389,7 +411,7 @@ million until it was corrected on 3 Dec.
 **Hours are not one unit.** The budget differs (5,000 or 100,000 actions a
 run), so do the runs at once (1 or 4: four at once total about 162 actions a
 second against 140 for one), and so does the agent's speed (`SOT`
-is about 4 times slower per action). The LLM server takes about 90% of the
+takes 2.7 times the adopted Goose's time per action in the final ladder). The LLM server takes about 90% of the
 GPU while it runs.
 
 ## 7. Limits
@@ -401,15 +423,16 @@ ARC-AGI-3's action-efficiency score (RHAE), which is about 0 for every arm at
 100,000 actions. Everything since 16 Nov (`SOT`, the planner, the explorer,
 the repairs) ran at 5,000 actions, 5% of the earlier budget, with two seeds an
 arm (screen 3: one). The adopted Goose alone reaches the repaired agent's
-33.5 levels a seed at about 78,000 actions (`make_impact_charts.py` prints
-77,983). A GPU seed is not a replay: screen 3's 25 pairs of same-seed runs
+33.0 levels a seed at about 72,000 actions (`make_impact_charts.py` prints
+72,444). A GPU seed is not a replay: screen 3's 25 pairs of same-seed runs
 first differed at a median of action 482, 7 of the 25 before action 300
 (counted 3 Dec from the recordings of `base` and `base2`). The same code on
 the same seeds made 112 and then 101 levels (-11), more than G4's +9. The
 planner's gains are all on ft09 and lp85, and six of the repairs' eight
 levels are on lp85 (the other two are Goose's level 1, chance); both games
-were built on with their source code read. `SOT`, the base of every planner test, is not
-adopted and was chosen on all 25 games at one seed. Six games (ar25, bp35,
+were built on with their source code read. `SOT`, the base of every planner
+test, passed the final ladder's rule but is not adopted, and it was chosen on
+all 25 games at one seed. Six games (ar25, bp35,
 lf52, sb26, sk48, su15) are played without ACTION7, which neither the harness
 nor Goose can send (`run_local.py` says to disclose this). The scorer's
 decoration mask is empty on six games (ft09, ls20, ar25, lp85, dc22, g50t).
@@ -588,6 +611,7 @@ waits on the second (`kp-plan.md` section 2.3).
 | The ladder (20 Nov) | `16ce338` |
 | The explorer's test (20 Nov) | `041e76f` |
 | The repairs' test (21 Nov) | `7c46619` |
+| The final ladder (4-5 Dec) and the SOT confirm (5 Dec) | `747fb79` |
 
 - **The tag** `report-2026-12-07` marks the commit the report describes. The
   repo's earlier tags are `upgrade-screen-round1`, `pre-cleanup-2026-10-06`,
