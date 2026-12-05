@@ -55,6 +55,28 @@ def test_the_dev_sweep_is_28_runs_on_the_carry_tests_seven_games(monkeypatch):
     assert T.OUT_ROOT == "results/kp/test"
 
 
+@pytest.mark.parametrize("word, n, seeds, arms, root", [
+    ("FINAL", 250, {21, 22}, ("goose", "adopted", "SOT", "SOT-KP", "SOT-KP21F"), "results/kp/final"),
+    ("SOTCONF", 225, {23, 24, 25}, ("adopted", "SO", "SOT"), "results/kp/sot_confirm")])
+def test_the_final_ladder_and_the_sot_confirm(monkeypatch, word, n, seeds, arms, root):
+    monkeypatch.setenv(word, "1")
+    run_set = importlib.reload(T)
+    try:
+        jobs = run_set.sweep_jobs()
+        assert len(jobs) == n == len(set(jobs)) and {j.seed for j in jobs} == seeds and {j.cap for j in jobs} == {5000}
+        assert run_set.ARM_NAMES == arms and len({j.game for j in jobs}) == 25 and run_set.OUT_ROOT == root
+        assert not seeds & set(range(21))           # 0 to 20: every earlier test, sweep and smoke
+        no_seed = lambda env: {k: v for k, v in env.items() if k != "EVAL_SEED"}
+        assert no_seed(run_set.arm_env("adopted", 23)) == no_seed(screen3.arm_env("base", 5000))
+        assert no_seed(run_set.arm_env("SO", 23)) == no_seed(screen3.arm_env("SO", 5000))
+        assert no_seed(run_set.arm_env("SOT", 23)) == no_seed(screen3.arm_env("SOT", 5000))
+        assert run_set.arm_env("SOT-KP21F", 21)["EVAL_KP_CONFIG"] == "experiments/kp/kp_fix.toml"
+    finally:
+        monkeypatch.delenv(word)
+        importlib.reload(T)
+    assert T.OUT_ROOT == "results/kp/test"
+
+
 def test_no_seed_of_these_runs_was_used_before():
     used = {11, 12, 14, 15}                 # the test, the dev sweep and the smoke
     assert set(T.SEEDS) | {T.SMOKE_SEED} <= used and not used & set(range(11))      # 0 to 10: G4, dev sweep 2, the carry test, screen 3

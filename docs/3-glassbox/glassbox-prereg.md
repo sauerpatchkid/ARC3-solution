@@ -1140,3 +1140,27 @@ started.)*
     already played at seeds 16 and 17 (entry 12): the test's two control arms
     are a repeat on new seeds. After it, the held-out games are no longer
     unseen for the repairs.
+14. **4 Dec 2026, sections 2 and 7 (no change to a registered text or
+    number), written before any run of it.** The final ladder, at Matt's word
+    (4 Dec: one last run for the report, the shorter option of two seeds;
+    its page, `docs/4-knowledge-planner/kp-final-test.md`, holds its rule):
+    `goose`, `adopted`, `SOT`, `SOT-KP` and `SOT-KP21F` (each the agent an
+    earlier entry ran under that name) on all 25 games x seeds 21 and 22 x
+    5,000 actions, 250 runs. Its one rule is `SOT` against `adopted`, the
+    confirm rule of `tools/paired_compare.py`. It plays the A/B-offline and
+    untouched tiers outside a confirm, allowed as for entries 10 to 13 because
+    every Glassbox gate has been run. It uses no Glassbox code, no LLM and no
+    cross-game artifact. Nothing is changed after its results are seen,
+    nothing is adopted from it and no preset is created. Results are reported
+    by tier.
+15. **4 Dec 2026, sections 2 and 7 (no change to a registered text or
+    number), written before any run of it.** The SOT confirm, at Matt's word
+    (4 Dec; its page, `docs/1-goose-upgrades/sot-confirm-test.md`, holds its
+    rule): `adopted`, `SO` and `SOT` (upgrade screen 3's `base`, `SO` and
+    `SOT`) on all 25 games x seeds 23, 24 and 25 x 5,000 actions, 225 runs,
+    after entry 14's runs. It is the confirm screen 3's results page proposed
+    on 17 Nov, moved from seeds 1 to 3 (used by G4 and dev sweep 2) to seeds no
+    earlier run used. Its rule is the confirm rule for `SOT` against
+    `adopted`. As for entry 14: the held-out tiers outside a confirm, no
+    Glassbox code, no LLM, nothing changed after its results are seen. A pass
+    creates no preset; adopting `SOT` is Matt's decision.

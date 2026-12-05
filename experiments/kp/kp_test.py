@@ -58,6 +58,20 @@ again (SOT-KP21B, to measure chance) x all 25 games x seeds 18 and 19 = 150
 runs, under results/kp/test_fix/. It starts only from committed code; its rule
 is experiments/kp/kp_fix_verdict.py.
 
+With FINAL=1 they act on THE FINAL LADDER (registered 4 Dec,
+docs/4-knowledge-planner/kp-final-test.md): five agents on the same games and
+seeds, for the report's headline figure: `goose`, `adopted`, `SOT`, `SOT-KP`
+and `SOT-KP21F` x all 25 games x seeds 21 and 22 = 250 runs, under
+results/kp/final/. Its one rule is upgrade screen 3's step, SOT against the
+adopted Goose (tools/paired_compare.py --rule confirm); the other steps are
+reported with no rule.
+
+With SOTCONF=1 they act on THE SOT CONFIRM (registered 4 Dec,
+docs/1-goose-upgrades/sot-confirm-test.md): `adopted`, `SO` (map_sched and
+objclick, no extra training) and `SOT` x all 25 games x seeds 23, 24 and 25 =
+225 runs, under results/kp/sot_confirm/: the confirm upgrade screen 3's
+results page proposed, on seeds no earlier run used. Its rule is the same.
+
 The arms, all on Goose with upgrade screen 3's three upgrades (`SOT`), set by
 flags as screen 3 set them (no preset exists, and a preset refuses other flags):
 
@@ -119,6 +133,8 @@ SOT = {"EVAL_LABEL": "novel", "EVAL_RETURN_MAP": "1", "EVAL_UPGRADES": "bars,map
 PLAIN = {"PYTHONHASHSEED": "0"}                                     # `goose` as it is with no flag
 ADOPTED = {"EVAL_LABEL": "novel", "EVAL_RETURN_MAP": "1", "EVAL_UPGRADES": "bars,map_gated,attempt",
            "PYTHONHASHSEED": "0"}                                   # presets.MB_GATED_ATT, as screen 3's `base` set it
+SO = {"EVAL_LABEL": "novel", "EVAL_RETURN_MAP": "1", "EVAL_UPGRADES": "bars,map_sched,attempt,objclick",
+      "PYTHONHASHSEED": "0"}                                        # screen 3's `SO`: SOT without the extra training
 KP_CONFIG = "experiments/kp/kp.toml"
 KP_E21_CONFIG = "experiments/kp/kp_e21.toml"                        # kp.toml with the explorer on
 KP_FIX_CONFIG = "experiments/kp/kp_fix.toml"                        # kp_e21.toml with the repairs on
@@ -129,8 +145,10 @@ ARMS = {"SOT": {}, "SOT-KP": {"EVAL_KP": "1", "EVAL_KP_CONFIG": KP_CONFIG}, "SOT
         "SOT-KP2": {"EVAL_KP": "1", "EVAL_KP_CONFIG": KP_CONFIG},   # SOT-KP again, in the explorer's test
         "SOT-KP21F": {"EVAL_KP": "1", "EVAL_KP_CONFIG": KP_FIX_CONFIG},     # the repairs (custom_agents/kp_fixes.py)
         "SOT-KP21X": {"EVAL_KP": "1", "EVAL_KP_CONFIG": KP_FIX_L1_CONFIG},  # ... and the explorer on level 1 too
-        "SOT-KP21B": {"EVAL_KP": "1", "EVAL_KP_CONFIG": KP_E21_CONFIG}}     # SOT-KP21 again, in the repairs' test
-BASES = {"goose": PLAIN, "adopted": ADOPTED}                        # arms that are not built on SOT
+        "SOT-KP21B": {"EVAL_KP": "1", "EVAL_KP_CONFIG": KP_E21_CONFIG},     # SOT-KP21 again, in the repairs' test
+        "SO": {}}                                                   # the SOT confirm's middle arm
+BASES = {"goose": PLAIN, "adopted": ADOPTED, "SO": SO}              # arms that are not built on SOT
+MINUTES = {"goose": 2.8, "adopted": 2.8, "SO": 3.3}                 # a run, 4 at a time (screen 3); the rest 8.5
 
 DEV = os.getenv("DEV", "0") == "1"
 DEV_GAMES = ("vc33", "ft09", "cd82", "dc22", "m0r0", "lp85", "tu93")    # the carry test's seven; tu93 has no clicks
@@ -139,6 +157,8 @@ E21 = os.getenv("E21", "0") == "1"
 E21TEST = os.getenv("E21TEST", "0") == "1"
 FIX = os.getenv("FIX", "0") == "1"
 FIXTEST = os.getenv("FIXTEST", "0") == "1"
+FINAL = os.getenv("FINAL", "0") == "1"
+SOTCONF = os.getenv("SOTCONF", "0") == "1"
 if DEV:
     NAME, OUT_ROOT, SEEDS, ARM_NAMES = "the dev sweep", "results/kp/dev", (14, 15), ("SOT", "SOT-KP")
 elif LADDER:
@@ -153,6 +173,11 @@ elif FIX:
     DEV_GAMES = tuple(tiers.BUILD_FROM)     # dev and seen
 elif FIXTEST:
     NAME, OUT_ROOT, SEEDS, ARM_NAMES = "THE REPAIRS' TEST", "results/kp/test_fix", (18, 19), ("SOT-KP21", "SOT-KP21F", "SOT-KP21B")
+elif FINAL:
+    NAME, OUT_ROOT, SEEDS, ARM_NAMES = ("THE FINAL LADDER", "results/kp/final", (21, 22),
+                                        ("goose", "adopted", "SOT", "SOT-KP", "SOT-KP21F"))
+elif SOTCONF:
+    NAME, OUT_ROOT, SEEDS, ARM_NAMES = "THE SOT CONFIRM", "results/kp/sot_confirm", (23, 24, 25), ("adopted", "SO", "SOT")
 else:
     NAME, OUT_ROOT, SEEDS, ARM_NAMES = "THE TEST", "results/kp/test", (11, 12), ("SOT", "SOT-KP", "SOT2")
 SMOKE_ROOT, SMOKE_GAMES, SMOKE_SEED, SMOKE_ARMS = "results/kp/smoke", ("ft09", "lp85", "tu93"), 14, ("SOT", "SOT-KP")
@@ -396,9 +421,9 @@ def launch(out):
                      cwd=ROOT, env=clean_env(), stdout=logf, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
     time.sleep(1.5)
     print(f"started detached (pid {worker_pid(out)}); log: {rel(out)}/worker.log")
-    print("  status, pause and resume: the same command with that word"
-          + ("  (keep DEV=1)" if DEV else "  (keep LADDER=1)" if LADDER else "  (keep E21=1)" if E21
-             else "  (keep E21TEST=1)" if E21TEST else "  (keep FIX=1)" if FIX else "  (keep FIXTEST=1)" if FIXTEST else ""))
+    word = ("DEV" if DEV else "LADDER" if LADDER else "E21" if E21 else "E21TEST" if E21TEST else "FIX" if FIX
+            else "FIXTEST" if FIXTEST else "FINAL" if FINAL else "SOTCONF" if SOTCONF else "")
+    print("  status, pause and resume: the same command with that word" + (f"  (keep {word}=1)" if word else ""))
 
 
 # ---- the commands ----------------------------------------------------------------------------------
@@ -408,15 +433,15 @@ def cmd_plan(a):
     print(f"{NAME}: {len(ARM_NAMES)} arms x {len(games)} games x seeds {', '.join(map(str, SEEDS))} x {CAP:,} actions "
           f"= {len(jobs)} runs, {a.jobs} at a time, under {OUT_ROOT}/")
     print(f"every run: run_local.py --agent goose{' --offline' if OFFLINE else ''}, with EVAL_SEED=<seed> "
-          f"EVAL_MAX_ACTIONS={CAP}" + ("" if LADDER else " " + " ".join(f"{k}={v}" for k, v in SOT.items())))
+          f"EVAL_MAX_ACTIONS={CAP} and its arm's flags:")
     for arm in ARM_NAMES:
-        flags = dict(BASES.get(arm, {}), **ARMS[arm])
-        print(f"  {arm:<7} " + (" ".join(f"{k}={v}" for k, v in flags.items()) or "nothing more"))
+        flags = {k: v for k, v in arm_env(arm, "<seed>").items() if k not in ("EVAL_SEED", "EVAL_MAX_ACTIONS")}
+        print(f"  {arm:<9} " + " ".join(f"{k}={v}" for k, v in flags.items()))
     print(f"planner settings: {KP_CONFIG}, hash {kp_config_hash()}   code the runs depend on: hash {code_hash()}")
     print(f"run order: games outside ({' '.join(games)}), then seeds, then arms ({' '.join(ARM_NAMES)})")
-    mins = 2.8 if LADDER else 8.5       # screen 3, 4 at a time: its adopted Goose made 30 actions a second, SOT 9.8
-    print(f"time: about {mins} minutes a run with 4 at a time (upgrade screen 3's runs): "
-          f"about {len(jobs) * mins / a.jobs / 60:.1f} h")
+    mins = sum(MINUTES.get(j.arm, 8.5) for j in jobs)   # screen 3, 4 at a time: adopted 30 actions a second, SOT 9.8
+    print(f"time: about {mins / len(jobs):.1f} minutes a run with 4 at a time (upgrade screen 3's runs): "
+          f"about {mins / a.jobs / 60:.1f} h")
 
 
 def cmd_start(a):
@@ -506,6 +531,11 @@ def cmd_verdict(a):
     if LADDER or E21 or FIX:
         sys.exit("the rule and its tables are the test's and the first dev sweep's (SOT, SOT-KP, SOT2). For this "
                  "sweep: tools/levels_by_budget.py --base <manifest>:<arm> --new <manifest>:<arm> --by-game")
+    if FINAL or SOTCONF:                    # one registered pair, the confirm rule; the other steps without a rule
+        print(paired_verdict(current(), ("adopted", "SOT"),
+                             [("goose", "adopted"), ("SOT", "SOT-KP"), ("SOT-KP", "SOT-KP21F")] if FINAL
+                             else [("adopted", "SO"), ("SO", "SOT")], a.partial))
+        return
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     if E21TEST:                             # the explorer's test has its own rule
         import kp_explorer_verdict
@@ -517,6 +547,44 @@ def cmd_verdict(a):
         return
     import kp_verdict
     print(kp_verdict.write(current(), a.partial))
+
+
+def paired_verdict(out, rule_pair, other_pairs, partial=False):
+    """The final ladder's and the SOT confirm's verdict: tools/paired_compare.py with the confirm rule on the
+    registered pair, then the other steps with no rule, and levels by tier (tools/levels_by_budget.py).
+    Written once to verdict.md in the sweep's folder; --partial prints tables and never a verdict."""
+    man = os.path.join(rel(out), "manifest.tsv")
+    n = len(SEEDS) * len(game_order())
+    left = [j for j in sweep_jobs() if key(j) not in done_runs(out)]
+    if left and not partial:
+        sys.exit(f"{len(left)} runs are not in the manifest yet: no verdict (use --partial for the tables)")
+    if os.path.exists(os.path.join(out, "verdict.md")) and not partial:
+        sys.exit(f"the verdict was already written ({rel(out)}/verdict.md): it is run once")
+
+    def tool(*args):
+        return subprocess.run([sys.executable, *args], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+
+    def compare(base, new, rule):
+        args = ["tools/paired_compare.py", "--base", f"{man}:{base}", "--new", f"{man}:{new}"]
+        return tool(*args, *(["--rule", "confirm", "--expect", str(n)] if rule and not partial else []))
+
+    held = ",".join(tiers.HELD_OUT)
+    built = ",".join(tiers.BUILD_FROM)
+    parts = [f"# {NAME}: {'tables (partial: not a verdict)' if partial else 'verdict'}\n",
+             f"Sweep {rel(out)}, {len(done_runs(out))} runs; seeds {', '.join(map(str, SEEDS))}; {CAP:,} actions.\n",
+             f"## The registered rule: {rule_pair[1]} against {rule_pair[0]} (confirm)\n", "```", compare(*rule_pair, True), "```"]
+    for base, new in other_pairs:
+        parts += [f"\n## {new} against {base} (no rule)\n", "```", compare(base, new, False), "```"]
+    for base, new in [rule_pair] + list(other_pairs):
+        for label, games in (("the 10 dev and seen games", built), ("the 15 held-out games", held)):
+            parts += [f"\n## {new} against {base}, {label} (no rule)\n", "```",
+                      tool("tools/levels_by_budget.py", "--base", f"{man}:{base}", "--new", f"{man}:{new}",
+                           "--games", games, "--budgets", str(CAP)), "```"]
+    text = "\n".join(parts) + "\n"
+    if not partial:
+        with open(os.path.join(out, "verdict.md"), "w") as f:
+            f.write(text)
+    return text
 
 
 # ---- the smoke (Phase 1.5 of the plan) ---------------------------------------------------------------
